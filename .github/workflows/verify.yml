@@ -10,12 +10,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - run: sh scripts/verify.sh
       - run: sh scripts/evaluate.sh
-      - name: Compare all regenerated reviewer case tables with the frozen Docker reference
+      - name: Check reviewer tables against the original and hosted ARM results
         run: |
-          python3 scripts/case_parity.py --cross-platform benchmarks/reviewer benchmark-runs/latest || {
-            diff -u benchmarks/reviewer/language.csv benchmark-runs/latest/language.csv
-            exit 1
-          }
+          python3 scripts/case_parity.py benchmarks/reviewer benchmark-runs/latest responses.csv judgments.csv errors.csv application-groups.csv comparison-cases.csv
+          python3 scripts/case_parity.py benchmarks/reviewer/github-arm64 benchmark-runs/latest language.csv
       - name: Replay the paired challenge and nine-control transitions
         run: sh scripts/evaluate_distinction.sh
       - name: Check distinction case tables

@@ -1,3 +1,4 @@
+import csv
 import hashlib
 import json
 import tempfile
@@ -19,29 +20,22 @@ class DistinctionTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "12.*nli.*outcome"):
                 case_parity.compare_table(base / "one.csv", base / "two.csv")
 
-    def test_runner_scores_preserve_labels_and_decision_thresholds(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            reference = Path(tmp) / "language.csv"
-            actual = Path(tmp) / "result.csv"
+    def test_hosted_language_reference_preserves_all_decisions(self):
+        root = Path(__file__).resolve().parents[1] / "benchmarks" / "reviewer"
 
-            def write(path, score, label="entailment"):
-                path.write_text(f"label,score\n{label},{score}\n")
+        def decisions(path):
+            with path.open(newline="") as stream:
+                rows = list(csv.DictReader(stream))
+            for row in rows:
+                score = float(row.pop("score"))
+                self.assertTrue(0 <= score <= 1)
+                eligible = row["truncated"] == "False" and row["label"] != "neutral"
+                row["accepted"] = [eligible and score >= t for t in (0.70, 0.80, 0.90, 0.95)]
+            return rows
 
-            write(reference, "0.9865")
-            write(actual, "0.9869")
-            with self.assertRaisesRegex(ValueError, "score"):
-                case_parity.compare_table(reference, actual)
-            case_parity.compare_table(reference, actual, cross_platform=True)
-            for score, label in [("0.9900", "entailment"), ("0.9865", "neutral"),
-                                 ("nan", "entailment")]:
-                write(actual, score, label)
-                with self.assertRaises(ValueError):
-                    case_parity.compare_table(reference, actual, cross_platform=True)
-            for cutoff in (0.70, 0.80, 0.90, 0.95):
-                write(reference, cutoff)
-                write(actual, cutoff - 0.0001)
-                with self.assertRaisesRegex(ValueError, "score"):
-                    case_parity.compare_table(reference, actual, cross_platform=True)
+        original = decisions(root / "language.csv")
+        self.assertEqual(len(original), 18)
+        self.assertEqual(original, decisions(root / "github-arm64" / "language.csv"))
 
     def test_comparison_protocol(self):
         rows = study.transitions()

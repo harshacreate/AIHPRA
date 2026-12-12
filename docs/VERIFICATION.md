@@ -43,3 +43,10 @@ The release manifest lists supported claim IDs separately from withheld observat
 Within assurance/2 reports that carry an evidence manifest, snapshot validation checks the finding-to-claim, capture-to-observation and claim-to-observation edges. It replays the submitted trace and verifies the stored judgment, release decision and partition of released and withheld claims. A manifest can detect inconsistent data against a trusted copy; it is not a signature establishing the author of an imported report.
 
 The public collection method is fixed to GET. Anonymous context, route key, collector settings, successful response status, media, completeness, rules, corpus and verifier determine comparability. The selected header value is allowed to change. For unlisted media types, comparisons now use an installation-keyed normalized media token. A legacy unlisted type without a token has insufficient identity for comparison. Capture-level compatibility and control-level coverage are evaluated separately.
+
+Model scores on GitHub Actions
+------------------------------
+
+The local Docker run and the [GitHub ARM run](https://github.com/harshacreate/AIHPRA/actions/runs/49028153996) produced different confidence scores on 6 of the 18 language examples. The largest difference was 0.0253. All labels and acceptance decisions were identical. The study excludes neutral predictions at every cutoff.
+
+The local comparison uses the [original scores](../benchmarks/reviewer/language.csv). GitHub Actions checks the [hosted scores](../benchmarks/reviewer/github-arm64/language.csv) exactly. A regression test also checks that both tables agree on every field except the scores and give the same decisions at all four cutoffs.
