@@ -23,7 +23,7 @@ Install Docker with Docker Compose, then run this command from the project folde
 
 Open [AIHPRA](http://127.0.0.1:8713) and create an account. Open the verification link in the [local inbox](http://127.0.0.1:8714), set a password and sign in.
 
-The included Atlas demo lets you try a review without connecting to an external website. In Projects and comparisons, assess the original release, save it as the baseline and compare it with the repaired release.
+Open the [guided Atlas demo](http://127.0.0.1:8713/demo) without an account to compare three local responses. In Projects and comparisons, assess the original release, save it as the baseline and compare it with the repaired release.
 
 To stop the services, run this command.
 
@@ -32,10 +32,19 @@ To stop the services, run this command.
 Tests
 -----
 
-With Docker, Python 3 and Node.js installed, run the checks from the project folder.
+With Docker Compose, Python 3.12 and a recent Node.js release installed, run the checks from the project folder.
 
-    sh scripts/verify.sh
+    sh scripts/verify_all.sh
 
 The tests use controlled examples. Use live checks only on sites you own or have permission to review.
 
 [Verification guide](docs/VERIFICATION.md) · [Sources and licenses](docs/SOURCES.md)
+
+Project materials
+-----------------
+
+[Engineering report](docs/FINAL_REPORT.pdf) · [Presentation](docs/Presentation.pdf) · [Editable slides](docs/Presentation.pptx) · [Contribution summary](docs/Contribution.pdf)
+
+[Benchmark results](BENCHMARK_RESULTS.md) · [Research protocol](RESEARCH_VALIDATION.md) · [Evaluation](FINAL_EVALUATION.md) · [Viva guide](VIVA_PREPARATION.md)
+
+The current results come from controlled examples. Independent application reviews and usability observations are pending. See the [field guide](docs/FIELD-GUIDE.md), [contribution register](CONTRIBUTION_REGISTER.md) and [remaining tasks](PENDING_HUMAN_TASKS.md).

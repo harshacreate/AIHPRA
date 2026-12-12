@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlas guided review | AIHPRA</title>
+  <link rel="stylesheet" href="/assets/studio.css">
+  <link rel="stylesheet" href="/assets/demo.css">
+  <script type="module" src="/assets/demo.mjs"></script>
+</head>
+<body class="atlas">
+  <header><a href="/"><img src="/assets/mark.svg" alt=""> AIHPRA</a><a href="/">Open studio</a></header>
+  <main>
+    <p class="eyebrow">Atlas / Guided review</p>
+    <h1>Can we confirm a change?</h1>
+    <p>Follow one Content Security Policy (CSP) header across three local examples. No account or external website is needed.</p>
+    <p id="notice" role="status">Loading the examples…</p>
+    <noscript>Enable JavaScript to step through the examples.</noscript>
+    <section hidden id="review" aria-labelledby="stage">
+      <ol aria-label="Review steps"><li>Baseline</li><li>Update</li><li>Missing page</li></ol>
+      <article>
+        <p id="count" class="eyebrow"></p>
+        <h2 id="stage" tabindex="-1" aria-describedby="count"></h2>
+        <p id="meaning"></p>
+        <dl>
+          <div><dt>Response</dt><dd id="status"></dd></div>
+          <div><dt>Evidence</dt><dd id="observation"></dd></div>
+          <div><dt>Claim</dt><dd id="judgment"></dd></div>
+          <div><dt>Decision</dt><dd id="decision"></dd></div>
+          <div><dt>Compared with baseline</dt><dd id="change"></dd></div>
+        </dl>
+        <p class="lesson" id="lesson"></p>
+        <footer><button class="secondary" id="back">Back</button><button class="primary" id="next">Next</button></footer>
+      </article>
+    </section>
+    <a id="retry" hidden href="/demo">Reload examples</a>
+  </main>
+</body>
+</html>

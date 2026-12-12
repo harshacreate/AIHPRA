@@ -224,7 +224,7 @@ def protect():
         if origin not in allowed:
             return jsonify(error="This request must come from the studio."), 403
     if (
-        request.endpoint in ("health", "consume", "assets")
+        request.endpoint in ("health", "consume", "assets", "atlas_demo")
         or request.blueprint == "accounts"
     ):
         return None

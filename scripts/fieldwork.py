@@ -123,8 +123,8 @@ def checked_response(raw, original):
 
 def prepare_parser(parent, source, dest):
     require(
-        review.read(parent / "commitment.json").get("schema") == "field/2",
-        "Use a consented field/2 cohort.",
+        review.read(parent / "commitment.json").get("schema") in {"field/2", "field/3"},
+        "Use a consented field/2 or field/3 cohort.",
     )
     require(
         not any(
@@ -186,6 +186,7 @@ def prepare_parser(parent, source, dest):
         dest / "commitment.json",
         {
             "schema": "parser/1",
+            "external": review.read(parent / "commitment.json").get("external", False),
             "rosterSha256": review.digest(rows),
             "parentSha256": review.digest(parents),
             "eligibleNaturalTestCases": sum(
@@ -216,6 +217,7 @@ def score_parser(dest, adjudicator):
         "Use a parser pack and an adjudicator code.",
     )
     rows, a, b = review.paired(dest)
+    review.check_adjudicator(dest, adjudicator)
     resolutions = review.load_labels(dest / "adjudication.csv", parser=True)
     require(
         set(resolutions) == set(review.disputed(a, b, ("evidence_value",))),
@@ -277,7 +279,7 @@ def score_parser(dest, adjudicator):
 def initialize(folder):
     folder.mkdir(parents=True, mode=0o700, exist_ok=True)
     (folder / "consents").mkdir(mode=0o700, exist_ok=True)
-    for name in ("intake.json", "responses.json"):
+    for name in ("intake.json", "responses.json", "development.json"):
         try:
             review.save(folder / name, [])
         except FileExistsError:
@@ -459,7 +461,17 @@ def field_report(wave, parser=None, observations=None):
         and len(held) == len(release["cases"]),
         "Held-out case IDs differ from the scored release cases.",
     )
-    strata = review.release_study(release["cases"])["strata"]
+    by_id = {r["id"]: r for r in held}
+    for case in release["cases"]:
+        source = by_id[case["id"]]
+        require(case["app"] == source["app"]
+                and case["claimProvenance"] == source.get("claimProvenance", "unclassified")
+                and case["claimValue"] == source["trace"]["claim"]["value"]
+                and case["goldRelease"] == lock["labels"][case["id"]]["release"],
+                "Scored cases differ from the locked reference.")
+    replayed = review.release_study(release["cases"])
+    require(replayed["cases"] == release["cases"], "Release decision changed.")
+    strata = replayed["strata"]
     require(
         strata == release["strata"], "Release totals differ from the paired decisions."
     )
@@ -480,6 +492,13 @@ def field_report(wave, parser=None, observations=None):
         stat = review.agreement(*ratings)
         kappa = f"{stat['kappa']:.3f}" if stat["kappa"] is not None else "undefined"
         lines.append(f"| {key} | {fraction(stat['agreed'], stat['n'])} | {kappa} |")
+    if review.read(wave / "commitment.json").get("external"):
+        lines += ["", "## Ordinary claims only", "",
+                  "Exploratory 95% intervals from 2,000 application resamples. "
+                  "One owner and one family per application. Small samples can give misleadingly narrow intervals.", ""]
+        for key, bounds in review.paired_intervals(release["cases"], labels_a, labels_b).items():
+            value = f"{bounds[0]:.3f} to {bounds[1]:.3f}" if bounds else "fewer than two eligible applications"
+            lines.append(f"- {key}: {value}")
     result_name = (
         "test-results-v2.json"
         if review.read(wave / "commitment.json").get("schema") == "field/1"

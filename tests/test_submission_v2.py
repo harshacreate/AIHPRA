@@ -244,6 +244,10 @@ class DistributionTests(unittest.TestCase):
             root = Path(folder)
             study = root / "research/assessment"
             study.mkdir(parents=True)
+            (root / "docs").mkdir()
+            (root / "docs/private-interview.md").write_text("participant-private")
+            (root / "docs/private-owners.json").write_text("participant-private")
+            (root / "docs/FINAL_REPORT.md").write_text("Reviewed public report")
             for name in ("enrollment.csv", "labels.csv", "usability.csv"):
                 (study / name).write_text(
                     "id,rationale\nparticipant-private,private answer\n"
@@ -258,6 +262,7 @@ class DistributionTests(unittest.TestCase):
             ):
                 packaging.main()
             with ZipFile(archive) as z:
+                self.assertIn("AIHPRA/docs/FINAL_REPORT.md", z.namelist())
                 self.assertFalse(
                     any("returned-A" in n or "owner-consent" in n for n in z.namelist())
                 )

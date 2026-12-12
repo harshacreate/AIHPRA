@@ -10,7 +10,7 @@ COPY benchmarks benchmarks
 COPY model model
 RUN sha256sum -c model/SHA256SUMS
 COPY tests tests
-COPY scripts/evaluate_language.py scripts/replay_archive.py scripts/generate_archive.py scripts/benchmark.py scripts/capstone_eval.py scripts/comparison_study.py scripts/distinction_study.py scripts/independent_review.py scripts/case_parity.py scripts/submission_eval.py scripts/frozen_eval.py scripts/package_portfolio.py scripts/fieldwork.py scripts/
+COPY scripts/evaluate_language.py scripts/replay_archive.py scripts/generate_archive.py scripts/benchmark.py scripts/capstone_eval.py scripts/comparison_study.py scripts/distinction_study.py scripts/independent_review.py scripts/case_parity.py scripts/submission_eval.py scripts/frozen_eval.py scripts/package_portfolio.py scripts/fieldwork.py scripts/review_study.py scripts/profile_local.py scripts/
 RUN install -d -m 700 -o analyst -g analyst /var/lib/aihpra /run/aihpra-lab
 USER analyst
 EXPOSE 8080

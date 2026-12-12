@@ -1,6 +1,8 @@
 """One-process execution and owner-scoped, explicitly saved observation baselines."""
 
 import json
+import logging
+import sqlite3
 import secrets
 import threading
 import time
@@ -355,33 +357,47 @@ def atoms():
     )
 
 
+def record_failure(uid: str, phase: str) -> None:
+    logger = logging.getLogger(__name__)
+    logger.error(json.dumps({"event": "job_failed", "phase": phase}))
+    try:
+        with db() as conn:
+            conn.execute("UPDATE assurance_jobs SET state='failed' WHERE id=?", (uid,))
+    except sqlite3.Error:
+        logger.error('{"event":"job_state_unavailable"}')
+
+
 @api.post("/api/jobs")
 def submit():
     try:
         config = plan(request.json)
     except InputError as exc:
         return jsonify(error=str(exc)), 400
-    prune()
     owner = g.account["id"]
-    if not SLOTS.acquire(False):
-        return jsonify(error="Job capacity reached."), 429
     uid = secrets.token_hex(16)
     app = current_app._get_current_object()
-    with db() as conn:
-        conn.execute("BEGIN IMMEDIATE")
-        if (
-            conn.execute(
+    if not SLOTS.acquire(False):
+        return jsonify(error="Job capacity reached."), 429
+    try:
+        prune()
+        with db() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            count = conn.execute(
                 "SELECT count(*) FROM assurance_jobs WHERE owner=? AND created>?",
                 (owner, int(time.time()) - 60),
             ).fetchone()[0]
-            >= 6
-        ):
-            SLOTS.release()
-            return jsonify(error="Assessment start limit reached."), 429
-        conn.execute(
-            "INSERT INTO assurance_jobs VALUES(?,?,?,?,?)",
-            (uid, owner, BOOT, "queued", int(time.time())),
-        )
+            if count < 6:
+                conn.execute(
+                    "INSERT INTO assurance_jobs VALUES(?,?,?,?,?)",
+                    (uid, owner, BOOT, "queued", int(time.time())),
+                )
+    except sqlite3.Error:
+        SLOTS.release()
+        logging.getLogger(__name__).error('{"event":"job_storage_unavailable"}')
+        return jsonify(error="Job storage is busy. Please try again later."), 503
+    if count >= 6:
+        SLOTS.release()
+        return jsonify(error="Assessment start limit reached."), 429
     item = {
         "type": "job",
         "owner": owner,
@@ -424,15 +440,21 @@ def submit():
                         (result["state"], uid),
                     )
         except Exception:
-            event("worker failed", None)
-            with app.app_context(), db() as conn:
-                conn.execute(
-                    "UPDATE assurance_jobs SET state='failed' WHERE id=?", (uid,)
-                )
+            with LOCK:
+                MEM.pop(uid, None)
+            with app.app_context():
+                record_failure(uid, "execution")
         finally:
             SLOTS.release()
 
-    POOL.submit(run)
+    try:
+        POOL.submit(run)
+    except RuntimeError:
+        with LOCK:
+            MEM.pop(uid, None)
+        SLOTS.release()
+        record_failure(uid, "submission")
+        return jsonify(error="Worker unavailable. Try again later."), 503
     return jsonify(id=uid, state="queued"), 202
 
 

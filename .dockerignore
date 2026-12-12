@@ -53,3 +53,5 @@
 !benchmarks/submission-v2/frozen-evaluator-v1.zip
 !scripts/package_portfolio.py
 !scripts/fieldwork.py
+!scripts/profile_local.py
+!scripts/review_study.py

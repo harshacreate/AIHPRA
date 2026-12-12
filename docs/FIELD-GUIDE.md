@@ -9,14 +9,14 @@ The recruitment messages, consent template and reviewer rubrics are in the [stud
 | Who | Action requested | Record privately |
 |---|---|---|
 | Supervisor | Approve the study arrangements and identify an authorized departmental channel for the existing opt-in invitation. | Approval, contact, recruitment dates and participant information. |
-| Application owners | Enroll at least three independent consenting owners. Prefer six owners with one unrelated application each if available. | Receipt per app, owner code, allowed uses, retention/deletion date, withdrawal route, exclusions. |
+| Application owners | Enroll at least five consenting owners, each with one independently developed application from a different family. | Receipt per app, owner code, allowed uses, retention/deletion date, withdrawal route, exclusions. |
 | Independent reviewers | Recruit two people who understand HTTP semantics and did not author the cases or labels. They work separately before seeing AIHPRA outputs. | Private reviewer codes, eligibility, independence declaration and return dates. |
-| Adjudicator | Name an HTTP-competent third person, ideally the supervisor. If the two reviewers jointly adjudicate, disclose that arrangement. | The resolution of each disagreement, evidence cited and rationale. Keep both original ratings. |
+| Adjudicator | Name an HTTP-competent third person, ideally the supervisor. Use a separate adjudicator for this wave. | The resolution of each disagreement, evidence cited and rationale. Keep both original ratings. |
 | Usability participants | Aim for six developers new to AIHPRA for a formative study. An example allocation is two standard, two keyboard-only and two regular Safari VoiceOver users. At least one regular VoiceOver user can provide an informative qualitative session. | Opt-in, usual tools, prior exposure, OS/browser, condition and permitted data collection. |
 
 These are recruitment targets. Report the achieved sample and reasons for missing groups. Seek approval for the actual plan through your institution before recruitment. The coordinator and supervisor forward the existing invitations through the channels they authorize. Keep the identity key separate from the coded study folder.
 
-**Sampling plan.** Choose a release window before looking at results. For each application, aim to take the first four eligible, naturally occurring response-scoped claims from a developer's release review and two predeclared alterations for a separate stress test. A natural claim must already exist; record when it was made and where it originated. If four do not occur, keep the shortfall in the register. Example alterations are changing the cited response or widening a response claim to the whole site. The curator records only one deliberate change per planned single-fault case. Preserve the source version and record exclusions. Six owners at this target would yield 24 natural and 12 altered claims before the split. These are planning numbers.
+**Sampling plan.** Choose a release window before looking at results. For each application, aim to take the first four eligible, naturally occurring response-scoped claims from a developer's release review and two predeclared alterations for a separate stress test. A natural claim must already exist; record when it was made and where it originated. If four do not occur, keep the shortfall in the register. Example alterations are changing the cited response or widening a response claim to the whole site. The curator records only one deliberate change per planned single-fault case. Preserve the source version and record exclusions. Five owners at this target would yield 20 natural and 10 altered claims in the external test wave. These are planning numbers.
 
 **Primary questions to date and freeze.** On natural held-out claims, how many incorrect releases did gating prevent, and how many correct claims did it withhold? On replayable responses, how often did the parser recover the independently labeled control value? For developers, how many independently identified both the repair and the unresolved 404 on their first attempts? Keep the three denominators separate.
 
@@ -25,7 +25,7 @@ These are recruitment targets. Report the achieved sample and reasons for missin
 From the project directory on the Mac:
 
 ```sh
-cd ~/Desktop/AIHPRA
+cd ~/Documents/AIHPRA
 docker compose up -d --build --wait
 STUDY_DIR="$HOME/Documents/AIHPRA-Private-Wave-01"
 sh scripts/fieldwork.sh "$STUDY_DIR" init
@@ -35,10 +35,10 @@ The wrapper runs the study CLI inside the Studio image with external networking 
 
 1. Put the dated permission for each app in `consents/app-01.txt`, replacing the example code per app. Record its digest using `shasum -a 256 "$STUDY_DIR/consents/app-01.txt"`. Copy the blank enrollment register into the private directory and record eligible, excluded and withdrawn cases there.
 2. Fill `intake.json` using the intake specification. Record the owner code, consent digest, owner permission and redaction confirmations. Every case includes `natural` or `altered`, the candidate claim, retrieved control IDs, typed evidence and the underlying redacted excerpt. Keep hostnames, account details, tokens, cookies and personal content out of the packet. A second person checks that redaction preserved the security-relevant facts.
-3. Run the prepare command below. Whole owners and applications stay on one side of the development/test split. Do not tune on held-out cases or reassign an inconvenient split. Record any post-freeze correction as a new wave.
+3. Run the prepare command below. First record all prior development identities in development.json as an array of objects with app, familyCode and ownerCode. Review common ancestry and aliases manually. Include familyCode and independentlyDeveloped in each intake record. Every enrolled application is held out. Do not tune on held-out cases or reassign an inconvenient split. Record any post-freeze correction as a new wave.
 
 ```sh
-sh scripts/fieldwork.sh "$STUDY_DIR" prepare intake.json claims
+sh scripts/fieldwork.sh "$STUDY_DIR" prepare intake.json claims --external development.json
 ```
 
 **Optional but valuable parser study.** Ask owners for specific permission to use sanitized replayable responses. Select all eligible natural response-scoped cases for which permission and faithful replay are available. Record every exclusion and its reason. For each distinct response/control pair, copy its anonymous case ID from `claims/roster.json` into `responses.json`. Use the format below. The sample ID and body are illustrative. Replace them with authorized material. The program checks status and completeness against the frozen excerpt. It preserves headers in order and accepts only supported response fields. Do not declare a response complete if omitted bytes could change the designated observation.

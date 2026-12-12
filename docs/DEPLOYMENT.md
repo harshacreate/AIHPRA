@@ -66,3 +66,20 @@ Upgrading creates the assurance_history table in the existing SQLite volume. Pre
 Extract the archive and open a terminal in the directory containing compose.yaml. Docker with Compose v2 is required. Run `docker compose up -d --build --wait` and visit http://127.0.0.1:8713. Port 8714 is the local development inbox. This workflow was verified on Apple Silicon with a Linux arm64 container. The first build needs registry and package access. Later, fixed fixtures and the bundled NLI model operate locally. Live domain collection and real SMTP require connectivity.
 
 For an examiner demonstration, the static fixture starts from its original data on each approved trial. Each developer can remove test baselines in Projects. `docker compose stop` preserves existing accounts and promoted captures. Use a separate Compose project for disposable test accounts. If the lab is unavailable, check `docker compose ps` and `docker compose logs --tail 30 config-lab` before retrying.
+
+Full local verification
+-----------------------
+
+Use Docker Compose with the wait option, Python 3.12 and Node.js with its test runner. On macOS, install the Swift command line tools for the WebKit workflow. From a clean checkout run the following command.
+
+    sh scripts/verify_all.sh
+
+The runner builds a separate project named aihpra-review3, checks model hashes during the build and compares ten tables. It runs the synthetic field rehearsal, writes analysis and performance JSON under benchmark-runs/review-v3 and leaves a loopback studio at http://127.0.0.1:18713/demo. The QA inbox uses 18714. To release both ports, use the following command from the project directory.
+
+    COMPOSE_PROJECT_NAME=aihpra-review3 AIHPRA_PORT=18713 AIHPRA_INBOX_PORT=18714 docker compose stop
+
+If a port is occupied, set AIHPRA_VERIFY_PORT and AIHPRA_VERIFY_INBOX before running the suite. For the optional accessibility run, set AIHPRA_AXE to the absolute local path of axe-core 4.10.3 axe.min.js. The hosted ARM workflow selects its own archived language scores. Report platform mismatches before considering a new reference. The workflow does not silently relax equality checks.
+
+For normal use, build with `docker compose up -d --build --wait` and check `curl -fsS http://127.0.0.1:8713/api/health`. After the initial build, `docker compose up -d --no-build --pull never --wait` uses local images. Open http://127.0.0.1:8713/demo in Safari. The guide uses local assets and fixture responses. The PDF slides provide a fallback if Docker is unavailable.
+
+If the studio fails, inspect `docker compose ps` and `docker compose logs --tail 30 studio` locally. Confirm the model files match model/SHA256SUMS, Docker has enough memory and the two loopback ports are available. Restore missing model files from the verified checkout. Do not regenerate hashes to bypass an error. Keep local mail, databases, consent and study folders private.

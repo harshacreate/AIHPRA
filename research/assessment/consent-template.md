@@ -4,6 +4,7 @@ Complete privately before contributing any evidence. Replace brackets before the
 
 - Application code and authorized owner or delegate: [code and confirmation of authority]
 - Coordinator and private contact: [name/channel]; applicable institutional review reference: [reference or documented determination].
+- Origin and independence [owner code, family code, shared templates or upstream projects, past participation and conflicts]
 - Permitted source: [application, release window and selected response properties]. Only already supplied, redacted excerpts enter the reviewer packet.
 - Permitted use: [allow or decline independent labeling, project assessment, publication of aggregates, and separate publication of excerpts]. Declining publication of excerpts does not prevent private review when the other terms allow it.
 - Data access and retention: [which roles can see receipts, anonymized evidence and aggregate results; storage location and deletion date].

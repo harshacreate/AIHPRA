@@ -8,21 +8,5 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - run: sh scripts/verify.sh
-      - run: sh scripts/evaluate.sh
-      - name: Check reviewer tables against the original and hosted ARM results
-        run: |
-          python3 scripts/case_parity.py benchmarks/reviewer benchmark-runs/latest responses.csv judgments.csv errors.csv application-groups.csv comparison-cases.csv
-          python3 scripts/case_parity.py benchmarks/reviewer/github-arm64 benchmark-runs/latest language.csv
-      - name: Replay the paired challenge and nine-control transitions
-        run: sh scripts/evaluate_distinction.sh
-      - name: Check distinction case tables
-        run: python3 scripts/case_parity.py benchmarks/distinction/docker benchmark-runs/distinction transitions.csv paired.csv family-holdout.csv
-      - name: Reproduce submission v2 fresh partial-capture measurements
-        run: |
-          sh scripts/evaluate_submission.sh
-          python3 scripts/case_parity.py benchmarks/submission-v2 benchmark-runs/submission-v2 fresh-cases.csv
-      - name: Rehearse offline field study commands with temporary synthetic records
-        run: |
-          docker compose up -d --build --wait
-          python3 scripts/rehearse_fieldwork.py
+      - name: Check application, study parity and field rehearsal
+        run: sh scripts/verify_all.sh hosted-arm

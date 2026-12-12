@@ -1,0 +1,38 @@
+{
+  "os": "macOS-27.2.1-arm64-arm-64bit",
+  "cpu": "Apple M5",
+  "logicalCores": 10,
+  "python": "3.12.16",
+  "versions": {
+    "numpy": "2.5.5",
+    "tokenizers": "0.23.3",
+    "onnxruntime": "1.32.0"
+  },
+  "lookup": {
+    "n": 3000,
+    "medianMs": 0.05492,
+    "p95Ms": 0.06033,
+    "p99Ms": 0.07067,
+    "callsPerSecond": 17895.91,
+    "percentOfOneCPU": 99.92,
+    "processPeakMiB": 31.8
+  },
+  "atlas": {
+    "n": 500,
+    "medianMs": 1.17142,
+    "p95Ms": 1.22433,
+    "p99Ms": 1.24638,
+    "callsPerSecond": 850.11,
+    "percentOfOneCPU": 105.51,
+    "processPeakMiB": 32.41
+  },
+  "case240": {
+    "n": 120,
+    "medianMs": 4.20812,
+    "p95Ms": 4.25762,
+    "p99Ms": 4.32992,
+    "callsPerSecond": 237.55,
+    "percentOfOneCPU": 199.33,
+    "processPeakMiB": 528.17
+  }
+}

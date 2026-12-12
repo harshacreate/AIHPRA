@@ -29,3 +29,9 @@ SESSION_HANDOFF.md
 .envrc
 .vscode/
 .idea/
+
+/consents/
+/private-study/
+/field-data/
+/SESSION_HANDOFF.md
+.coverage*

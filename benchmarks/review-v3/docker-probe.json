@@ -1,0 +1,45 @@
+{
+  "inputDigest": "b76456a785e44987201c5ac26c9e156d1a282e8608ae81a41f72ec62402de48a",
+  "settings": [
+    {
+      "threads": 1,
+      "optimized": false,
+      "repeats": 5,
+      "labels": [
+        "contradiction"
+      ],
+      "min": 0.715583,
+      "max": 0.715583
+    },
+    {
+      "threads": 2,
+      "optimized": false,
+      "repeats": 5,
+      "labels": [
+        "contradiction"
+      ],
+      "min": 0.715583,
+      "max": 0.715583
+    },
+    {
+      "threads": 1,
+      "optimized": true,
+      "repeats": 5,
+      "labels": [
+        "contradiction"
+      ],
+      "min": 0.697167,
+      "max": 0.697167
+    },
+    {
+      "threads": 2,
+      "optimized": true,
+      "repeats": 5,
+      "labels": [
+        "contradiction"
+      ],
+      "min": 0.697167,
+      "max": 0.697167
+    }
+  ]
+}

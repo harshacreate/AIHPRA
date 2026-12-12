@@ -135,7 +135,7 @@ function render() {
       notice("Reopen the email link or request a new one.", true);
   } else {
     area.innerHTML = `${tabs}${heading("Sign in to AIHPRA", "Open your developer workspace to assess a public domain and track changes between deployments.")}
-    <form>${emailInput}<div class="pass-label"><label for="password">AIHPRA password</label>${href("forgot", "Forgot password?")}</div><input class="control" id="password" name="password" type="password" autocomplete="current-password" maxlength="128" required><button type="submit" class="primary">Sign in ${icon("arrow", 15)}</button></form>${message}`;
+    <form>${emailInput}<div class="pass-label"><label for="password">AIHPRA password</label>${href("forgot", "Forgot password?")}</div><input class="control" id="password" name="password" type="password" autocomplete="current-password" maxlength="128" required><button type="submit" class="primary">Sign in ${icon("arrow", 15)}</button></form>${message}<p><a class="textlink" href="/demo">Try the Atlas demo without signing in</a></p>`;
     bindForm(async () => {
       await api("auth/login", {
         email: $("#email").value,

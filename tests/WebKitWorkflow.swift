@@ -161,6 +161,20 @@ import WebKit
         try png.write(to:URL(fileURLWithPath:path).appendingPathComponent(name+".png"))
     }
     func run() async throws {
+        web.load(URLRequest(url:URL(string:origin+"/demo")!))
+        try await waitFor("document.querySelector('#change')?.textContent==='Starting point'")
+        for width in [375,768,1440] {
+            window.setContentSize(NSSize(width:width,height:900))
+            try await waitFor("innerWidth==\(width) && document.documentElement.scrollWidth<=innerWidth+1")
+        }
+        window.makeFirstResponder(web)
+        for expected in ["improved", "incomparable", "Starting point"] {
+            try await activateByKeyboard("#next")
+            try await waitFor("document.querySelector('#change').textContent==='\(expected)'")
+            try await waitFor("document.activeElement.id==='stage'")
+        }
+        try await auditAccessibility("guided review")
+        print("PASS three guide widths, keyboard, comparison, focus and restart")
         web.load(URLRequest(url:URL(string:origin)!))
         try await accountJourney()
         try await waitFor("document.querySelector('#target')")

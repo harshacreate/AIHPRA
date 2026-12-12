@@ -5,6 +5,7 @@ import json
 import math
 import re
 from collections import Counter
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -22,25 +23,36 @@ TOKENS = {
 AVG = sum(sum(c.values()) for c in TOKENS.values()) / len(TOKENS)
 
 
+LENGTH_FACTOR = {
+    key: 1.2 * (0.25 + 0.75 * sum(counts.values()) / AVG)
+    for key, counts in TOKENS.items()
+}
+FREQUENCY = Counter(term for counts in TOKENS.values() for term in counts)
+WEIGHTS = {
+    term: math.log1p((len(CORPUS) - df + 0.5) / (df + 0.5))
+    for term, df in FREQUENCY.items()
+}
+
+
+@lru_cache(maxsize=256)
+def rank_guidance(terms: tuple[str, ...]) -> tuple[str, ...]:
+    """Cache corpus vocabulary and document IDs only. Ties keep corpus order."""
+    scores = {}
+    for key, counts in TOKENS.items():
+        score = sum(
+            WEIGHTS[term] * counts[term] * 2.2 / (counts[term] + LENGTH_FACTOR[key])
+            for term in terms if term in counts
+        )
+        if score > 0:
+            scores[key] = score
+    return tuple(sorted(scores, key=scores.__getitem__, reverse=True))
+
+
 def retrieve(query, limit=3):
-    terms = set(re.findall(r"[a-z0-9]+", query.lower()))
+    words = set(re.findall(r"[a-z0-9]+", query.lower()))
+    terms = tuple(sorted(words.intersection(WEIGHTS)))
+    return [DOCS[key] for key in rank_guidance(terms)[:limit]]
 
-    def score(doc):
-        counts = TOKENS[doc["id"]]
-        k = 1.2 * (0.25 + 0.75 * sum(counts.values()) / AVG)
-        value = 0.0
-        for term in terms:
-            df = sum(term in tokens for tokens in TOKENS.values())
-            value += (
-                math.log1p((len(CORPUS) - df + 0.5) / (df + 0.5))
-                * counts[term]
-                * 2.2
-                / (counts[term] + k)
-            )
-        return value
-
-    ranked = sorted(CORPUS, key=score, reverse=True)
-    return [d for d in ranked if score(d) > 0][:limit]
 
 
 def fingerprint(trace, cause=None):

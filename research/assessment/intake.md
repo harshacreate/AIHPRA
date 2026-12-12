@@ -2,6 +2,8 @@
 
 The intake is a JSON array. One object represents an application, with keys `app` (opaque code), `ownerCode` (stable private owner pseudonym), `ownerAuthorized` and `redactionReviewed` (both true only after verification), `receiptSha256` (digest of the actual receipt), and `cases` (nonempty array). The distributed [intake template](intake.json) intentionally contains no cases or approvals.
 
+For the external wave include `familyCode` and `independentlyDeveloped` (true only after checking shared code and provenance). Use stable codes starting with a letter, at most 40 letters, digits, hyphens or underscores. Record every development identity in private `development.json`, for example `[{"app":"priorA","familyCode":"familyA","ownerCode":"ownerA"}]`. Use an empty array only when the roster genuinely contains no prior applications. Include prior pilots and aliases. Require at least five distinct apps with separate owners, families and consent receipts. Each needs a natural claim. Match all codes against the private identity key before running the command. Digests cannot establish consent or true independence.
+
 Each new case includes `claimProvenance` (`natural` for the unedited original assertion or `altered` for a deliberately modified one), `artifacts` and `trace`. Record the source before labeling. The classifier stays in the private coordinator roster. Owner codes keep all applications of an owner on one side of the partition. Artifacts are independent source material against which the curator's transcription can be checked.
 
 | Artifact field | Record |

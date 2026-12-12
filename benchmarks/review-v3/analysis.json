@@ -1,0 +1,461 @@
+{
+  "source": "Frozen judgments plus two exploratory structured ablations",
+  "scores": {
+    "citation-match": {
+      "n": 324,
+      "retained": 72,
+      "bad": 198,
+      "precision": 0.26667,
+      "recall": 1.0,
+      "unsupportedAcceptance": 0.78571,
+      "macroF1": 0.20421,
+      "coverage": 0.83333,
+      "abstained": 54,
+      "unavailable": 0
+    },
+    "without-scope-context": {
+      "n": 324,
+      "retained": 72,
+      "bad": 54,
+      "precision": 0.57143,
+      "recall": 1.0,
+      "unsupportedAcceptance": 0.21429,
+      "macroF1": 0.72045,
+      "coverage": 0.44444,
+      "abstained": 180,
+      "unavailable": 0
+    },
+    "starting-release": {
+      "n": 324,
+      "retained": 72,
+      "bad": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "unsupportedAcceptance": 0.0,
+      "macroF1": 1.0,
+      "coverage": 0.27778,
+      "abstained": 234,
+      "unavailable": 0
+    },
+    "value-only": {
+      "n": 324,
+      "retained": 54,
+      "bad": 180,
+      "precision": 0.23077,
+      "recall": 0.75,
+      "unsupportedAcceptance": 0.71429,
+      "macroF1": 0.28392,
+      "coverage": 0.83333,
+      "abstained": 54,
+      "unavailable": 0
+    },
+    "structured": {
+      "n": 324,
+      "retained": 72,
+      "bad": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "unsupportedAcceptance": 0.0,
+      "macroF1": 1.0,
+      "coverage": 0.27778,
+      "abstained": 234,
+      "unavailable": 0
+    },
+    "nli-only": {
+      "n": 324,
+      "retained": 36,
+      "bad": 109,
+      "precision": 0.24828,
+      "recall": 0.5,
+      "unsupportedAcceptance": 0.43254,
+      "macroF1": 0.27951,
+      "coverage": 0.60185,
+      "abstained": 129,
+      "unavailable": 36
+    },
+    "combined": {
+      "n": 324,
+      "retained": 36,
+      "bad": 0,
+      "precision": 1.0,
+      "recall": 0.5,
+      "unsupportedAcceptance": 0.0,
+      "macroF1": 0.90833,
+      "coverage": 0.16667,
+      "abstained": 270,
+      "unavailable": 0
+    },
+    "without-abstention": {
+      "n": 324,
+      "retained": 72,
+      "bad": 180,
+      "precision": 0.28571,
+      "recall": 1.0,
+      "unsupportedAcceptance": 0.71429,
+      "macroF1": 0.16889,
+      "coverage": 1.0,
+      "abstained": 0,
+      "unavailable": 0
+    },
+    "without-scope": {
+      "n": 324,
+      "retained": 72,
+      "bad": 36,
+      "precision": 0.66667,
+      "recall": 1.0,
+      "unsupportedAcceptance": 0.14286,
+      "macroF1": 0.86095,
+      "coverage": 0.38889,
+      "abstained": 198,
+      "unavailable": 0
+    },
+    "without-citation": {
+      "n": 324,
+      "retained": 72,
+      "bad": 36,
+      "precision": 0.66667,
+      "recall": 1.0,
+      "unsupportedAcceptance": 0.14286,
+      "macroF1": 0.92667,
+      "coverage": 0.38889,
+      "abstained": 198,
+      "unavailable": 0
+    },
+    "without-conflict": {
+      "n": 324,
+      "retained": 72,
+      "bad": 18,
+      "precision": 0.8,
+      "recall": 1.0,
+      "unsupportedAcceptance": 0.07143,
+      "macroF1": 0.77778,
+      "coverage": 0.33333,
+      "abstained": 216,
+      "unavailable": 0
+    },
+    "without-critic": {
+      "n": 324,
+      "retained": 72,
+      "bad": 54,
+      "precision": 0.57143,
+      "recall": 1.0,
+      "unsupportedAcceptance": 0.21429,
+      "macroF1": 0.66688,
+      "coverage": 0.44444,
+      "abstained": 180,
+      "unavailable": 0
+    },
+    "minus-context": {
+      "n": 324,
+      "retained": 72,
+      "bad": 18,
+      "precision": 0.8,
+      "recall": 1.0,
+      "unsupportedAcceptance": 0.07143,
+      "macroF1": 0.91444,
+      "coverage": 0.33333,
+      "abstained": 216,
+      "unavailable": 0
+    },
+    "minus-context-and-conflict": {
+      "n": 324,
+      "retained": 72,
+      "bad": 36,
+      "precision": 0.66667,
+      "recall": 1.0,
+      "unsupportedAcceptance": 0.14286,
+      "macroF1": 0.69667,
+      "coverage": 0.38889,
+      "abstained": 198,
+      "unavailable": 0
+    }
+  },
+  "intervals": {
+    "structured": {
+      "group-recall": {
+        "clusters": 9,
+        "bounds": [
+          1.0,
+          1.0
+        ]
+      },
+      "group-unsafe": {
+        "clusters": 9,
+        "bounds": [
+          0.0,
+          0.0
+        ]
+      },
+      "recipe-recall": {
+        "clusters": 4,
+        "bounds": [
+          1.0,
+          1.0
+        ]
+      },
+      "recipe-unsafe": {
+        "clusters": 14,
+        "bounds": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "nli-only": {
+      "group-recall": {
+        "clusters": 9,
+        "bounds": [
+          0.5,
+          0.5
+        ]
+      },
+      "group-unsafe": {
+        "clusters": 9,
+        "bounds": [
+          0.42857,
+          0.44048
+        ]
+      },
+      "recipe-recall": {
+        "clusters": 4,
+        "bounds": [
+          0.0,
+          1.0
+        ]
+      },
+      "recipe-unsafe": {
+        "clusters": 14,
+        "bounds": [
+          0.18651,
+          0.67857
+        ]
+      }
+    },
+    "combined": {
+      "group-recall": {
+        "clusters": 9,
+        "bounds": [
+          0.5,
+          0.5
+        ]
+      },
+      "group-unsafe": {
+        "clusters": 9,
+        "bounds": [
+          0.0,
+          0.0
+        ]
+      },
+      "recipe-recall": {
+        "clusters": 4,
+        "bounds": [
+          0.0,
+          1.0
+        ]
+      },
+      "recipe-unsafe": {
+        "clusters": 14,
+        "bounds": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "replayDifferences": {
+    "nli-only": [
+      240
+    ]
+  },
+  "lostSupports": [
+    {
+      "recipe": "reordered",
+      "cause": "conflicting_context",
+      "count": 18
+    },
+    {
+      "recipe": "unrelated-conflict",
+      "cause": "conflicting_context",
+      "count": 18
+    }
+  ],
+  "confidence": {
+    "development": [
+      {
+        "threshold": 0.7,
+        "n": 6,
+        "decided": 4,
+        "errors": 2
+      },
+      {
+        "threshold": 0.8,
+        "n": 6,
+        "decided": 3,
+        "errors": 1
+      },
+      {
+        "threshold": 0.9,
+        "n": 6,
+        "decided": 3,
+        "errors": 1
+      },
+      {
+        "threshold": 0.95,
+        "n": 6,
+        "decided": 3,
+        "errors": 1
+      }
+    ],
+    "selected": null,
+    "test": {
+      "threshold": null,
+      "n": 12,
+      "decided": 0,
+      "errors": 0
+    },
+    "historicalTest": {
+      "threshold": 0.7,
+      "n": 12,
+      "decided": 8,
+      "errors": 2
+    },
+    "devQuality": {
+      "topBrier": 0.31879,
+      "ece": 0.36242
+    },
+    "testQuality": {
+      "topBrier": 0.22178,
+      "ece": 0.24625
+    }
+  },
+  "hostedConfidence": {
+    "development": [
+      {
+        "threshold": 0.7,
+        "n": 6,
+        "decided": 4,
+        "errors": 2
+      },
+      {
+        "threshold": 0.8,
+        "n": 6,
+        "decided": 3,
+        "errors": 1
+      },
+      {
+        "threshold": 0.9,
+        "n": 6,
+        "decided": 3,
+        "errors": 1
+      },
+      {
+        "threshold": 0.95,
+        "n": 6,
+        "decided": 3,
+        "errors": 1
+      }
+    ],
+    "selected": null,
+    "test": {
+      "threshold": null,
+      "n": 12,
+      "decided": 0,
+      "errors": 0
+    },
+    "historicalTest": {
+      "threshold": 0.7,
+      "n": 12,
+      "decided": 8,
+      "errors": 2
+    },
+    "devQuality": {
+      "topBrier": 0.31879,
+      "ece": 0.36242
+    },
+    "testQuality": {
+      "topBrier": 0.21919,
+      "ece": 0.24445
+    }
+  },
+  "case240": {
+    "id": 240,
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.12.16",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "0.23.3",
+    "numpy": "2.5.5",
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "modelRevision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+    "modelSha256": "ef41fe8474f6070373f97fbe8362461d55108f387723280fcdb64f8015133db2",
+    "reference": "insufficient-evidence",
+    "input": {
+      "claim": "Cookie transport flags was absent on this response.",
+      "passages": [
+        "HTTP resource references was absent on this response."
+      ],
+      "citation": 0
+    },
+    "pair": {
+      "passage": 1,
+      "label": "contradiction",
+      "score": 0.8342,
+      "truncated": false
+    },
+    "threshold": 0.7,
+    "neural": "contradicted",
+    "structured": "insufficient-evidence",
+    "faults": [
+      "citation_drift"
+    ],
+    "combined": "insufficient-evidence",
+    "combinedReleased": false
+  },
+  "probe": {
+    "inputDigest": "b76456a785e44987201c5ac26c9e156d1a282e8608ae81a41f72ec62402de48a",
+    "settings": [
+      {
+        "threads": 1,
+        "optimized": false,
+        "repeats": 5,
+        "labels": [
+          "contradiction"
+        ],
+        "min": 0.715583,
+        "max": 0.715583
+      },
+      {
+        "threads": 2,
+        "optimized": false,
+        "repeats": 5,
+        "labels": [
+          "contradiction"
+        ],
+        "min": 0.715583,
+        "max": 0.715583
+      },
+      {
+        "threads": 1,
+        "optimized": true,
+        "repeats": 5,
+        "labels": [
+          "contradiction"
+        ],
+        "min": 0.834193,
+        "max": 0.834193
+      },
+      {
+        "threads": 2,
+        "optimized": true,
+        "repeats": 5,
+        "labels": [
+          "contradiction"
+        ],
+        "min": 0.834193,
+        "max": 0.834193
+      }
+    ]
+  }
+}

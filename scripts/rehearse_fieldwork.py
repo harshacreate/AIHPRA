@@ -24,9 +24,9 @@ def rehearsal(folder):
     (folder / "json.py").write_text("# Synthetic study file; intentionally empty.\n")
     run("init")
     apps = []
-    for i in range(4):
+    for i in range(5):
         app = f"app-{i}"
-        receipt = b"AUTOMATED REHEARSAL ONLY. No participant or owner record."
+        receipt = str(i).encode() + b"AUTOMATED REHEARSAL ONLY. No participant or owner record."
         (folder / "consents" / (app + ".txt")).write_bytes(receipt)
         fact = {
             "control": "nosniff",
@@ -44,6 +44,8 @@ def rehearsal(folder):
             {
                 "app": app,
                 "ownerCode": f"owner-{i}",
+                "familyCode": f"family-{i}",
+                "independentlyDeveloped": True,
                 "ownerAuthorized": True,
                 "redactionReviewed": True,
                 "receiptSha256": hashlib.sha256(receipt).hexdigest(),
@@ -65,7 +67,7 @@ def rehearsal(folder):
             }
         )
     write_json(folder / "intake.json", apps)
-    run("prepare", "intake.json", "claims")
+    run("prepare", "intake.json", "claims", "--external", "development.json")
     parent = json.loads((folder / "claims/roster.json").read_text())
     write_json(
         folder / "responses.json",
@@ -133,7 +135,7 @@ def rehearsal(folder):
         "usability.csv",
     )
     report = (folder / "report.md").read_text()
-    if "Exact designated values: 2/2" not in report or "undefined (n=0)" not in report:
+    if "Exact designated values: 5/5" not in report or "undefined (n=0)" not in report:
         raise RuntimeError("Unexpected rehearsal denominators.")
     if not all(r["id"] not in report for r in parent):
         raise RuntimeError("Case identifiers appeared in the aggregate report.")

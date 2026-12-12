@@ -1,4 +1,5 @@
 import base64
+from functools import lru_cache
 import json
 import secrets
 import threading
@@ -70,6 +71,40 @@ def assets(name):
     if name in ("index.html", "account.html"):
         return fail("Use the studio entry point.", 404)
     return send_from_directory(ROOT / "site", name)
+
+
+@app.get("/demo")
+def guide():
+    return send_from_directory(ROOT / "site", "demo.html")
+
+
+@lru_cache(maxsize=1)
+def atlas_steps() -> tuple[dict, ...]:
+    """Run the bundled examples once per process. Expose only public facts."""
+    from .workspace import demo
+    from .assurance import compare, snapshot
+
+    steps = []
+    baseline = None
+    for stage in ("before", "after", "lost"):
+        report = demo(stage, b"local-atlas-fixture")
+        current = snapshot(report)
+        finding = next(r for r in report["checks"] if r["id"] == "csp")
+        state = None
+        if baseline is None:
+            baseline = current
+        else:
+            changes = compare(baseline, current)["changes"]
+            state = next(c["state"] for c in changes if c["control"] == "csp")
+        steps.append(dict(status=report["httpStatus"], observation=finding["observation"],
+                          judgment=finding["audit"]["judgment"],
+                          decision=finding["audit"]["release"], change=state))
+    return tuple(steps)
+
+
+@app.get("/api/atlas-demo")
+def atlas_demo():
+    return jsonify(atlas_steps())
 
 
 @app.get("/api/health")

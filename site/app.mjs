@@ -136,7 +136,7 @@ function home() {
       "Assessment console",
       "Review a deployed website and compare its security controls across releases.",
     ) +
-    `<section class="hero"><div class="hero-copy"><div class="hero-tag">FLAGSHIP MODULE</div><h2>Halluscope</h2><p>Trace a claim to its source. Inspect the citation, scope and counterevidence.</p><a class="hero-action" href="#lab">Explore Halluscope ${icon("up", 14)}</a></div><div class="sculpt"><canvas aria-label="Interactive three-dimensional violet filament knot" role="img"></canvas></div><button class="motion" aria-label="Pause sculpture"></button></section>
+    `<section class="hero"><div class="hero-copy"><a class="textlink" href="/demo">Guided Atlas demo</a><h2>Halluscope</h2><p>Trace a claim to its source. Inspect the citation, scope and counterevidence.</p><a class="hero-action" href="#lab">Explore Halluscope ${icon("up", 14)}</a></div><div class="sculpt"><canvas aria-label="Interactive three-dimensional violet filament knot" role="img"></canvas></div><button class="motion" aria-label="Pause sculpture"></button></section>
   <div class="home-grid"><section class="card"><div class="ic-title"><span class="small-icon">${icon("scan", 18)}</span><h2>New assessment</h2></div><p class="sub">Enter a public domain or the URL of a deployed page.</p><form class="assessment-form"><label for="target">Website URL</label><div class="urlbox">${icon("link", 17)}<input id="target" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://example.com" maxlength="2048" required></div><div class="form-actions"><button class="primary" type="submit">${icon("scan", 15)} Run assessment</button><button type="button" class="textlink sample-trigger">Try sample ${icon("arrow", 14)}</button></div><div id="scan-status" aria-live="polite"></div><p class="field-note">${icon("lock", 13)} Public domains · One page per assessment</p></form></section>
   <section class="card"><div class="panel-head"><h2>Agent network</h2><a class="textlink" href="#agents" aria-label="View agent directory">${icon("up", 17)}</a></div><div class="agentrows">${agents.map((a, i) => `<div class="agentrow">${glyph(i)}<strong>${a[0]}</strong><small>${a[3]}</small></div>`).join("")}</div></section></div>
   <section class="section"><div class="row-head"><h2>Recent assessments</h2><a class="textlink" href="#reports">View reports ${icon("arrow", 14)}</a></div><div class="recent-list">${reports.length ? reports.slice(0, 2).map(recent).join("") : sampleRow}</div>${renderRecentChart(reports)}</section>`;
@@ -288,7 +288,7 @@ async function route() {
       ) +
       (reports.length
         ? reports.map(recent).join("")
-        : `<div class="empty">Your completed assessments will appear here.</div><div class="section">${sampleRow}</div>`);
+        : `<div class="empty">No saved reports yet. Run a sample below or <a class="textlink" href="/demo">try the guided demo</a>.</div><div class="section">${sampleRow}</div>`);
     attachSamples();
     return;
   }

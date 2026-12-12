@@ -40,7 +40,7 @@ FAULTS = {
 }
 TOKEN = re.compile(r"[A-Za-z][A-Za-z0-9_-]{0,39}\Z")
 SENSITIVE = re.compile(
-    r"(?:https?://(?![\w.-]+\.example(?:/|\b))|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|(?:authorization|api-key|bearer)\s*[: ])",
+    r"(?:https?://(?![\w.-]+\.example(?:/|\b))|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|(?:authorization|api-key|bearer|(?<!-)\bcookie|\btoken|password)\s*[: =])",
     re.IGNORECASE,
 )
 
@@ -176,18 +176,99 @@ def validate_case(case):
             )
 
 
-def prepare(intake, dest):
+def prospective_split(apps, development):
+    """External confirmation only. All development must finish before intake."""
+    require(isinstance(development, list), "Supply an exclusion roster.")
+    require(len(apps) >= 5, "Enroll at least five independently developed applications.")
+    for field in ("app", "ownerCode", "familyCode"):
+        values = []
+        for app in [*apps, *development]:
+            require(isinstance(app, dict) and isinstance(app.get(field), str)
+                    and TOKEN.fullmatch(app[field]), f"Invalid {field} in roster.")
+            values.append(app[field].casefold())
+        current = set(values[:len(apps)])
+        require(len(current) == len(apps), f"Repeated {field} in external wave.")
+        require(current.isdisjoint(values[len(apps):]), f"Development overlap in {field}.")
+    receipts = set()
+    for app in apps:
+        require(app.get("independentlyDeveloped") is True,
+                "Confirm independence for each application.")
+        receipt = app.get("receiptSha256")
+        require(isinstance(receipt, str) and re.fullmatch("[a-f0-9]{64}", receipt)
+                and receipt not in receipts, "Each app needs its own consent receipt.")
+        receipts.add(receipt)
+        cases = app.get("cases")
+        require(isinstance(cases, list) and all(isinstance(c, dict) for c in cases),
+                "Expected an array of claim records.")
+        require(any(c.get("claimProvenance") == "natural" for c in cases),
+                "Include an ordinary unmodified claim per application.")
+    return {a["app"]: "test" for a in apps}
+
+
+def check_adjudicator(dest, adjudicator):
+    if read(dest / "commitment.json").get("external"):
+        for seat in "AB":
+            reviewer = read(dest / f"sealed-{seat}.json")["reviewer"]
+            require(adjudicator.casefold() != reviewer.casefold(),
+                    "External review requires a separate adjudicator.")
+
+
+def cluster_interval(groups, iterations=2000):
+    """Ratio of sums, resampling independent units and keeping all their cases."""
+    import random
+    units = [groups[g] for g in sorted(groups) if groups[g][1]]
+    if len(units) < 2:
+        return None
+    rng = random.Random(814)
+    samples = []
+    for _ in range(iterations):
+        picks = rng.choices(units, k=len(units))
+        samples.append(sum(n for n, _ in picks) / sum(d for _, d in picks))
+    samples.sort()
+    return [round(samples[int(p * (iterations - 1))], 5) for p in (.025, .975)]
+
+
+def paired_intervals(cases, a, b):
+    from collections import defaultdict
+    groups = defaultdict(lambda: defaultdict(lambda: [0, 0]))
+    for row in cases:
+        if row["claimProvenance"] != "natural":
+            continue
+        key, app = row["id"], row["app"]
+
+        def record(measure, value):
+            counts = groups[measure][app]
+            counts[0] += int(value)
+            counts[1] += 1
+
+        record("Initial release agreement", a[key]["release"] == b[key]["release"])
+        if row["ungatedDecision"] == "ineligible":
+            continue
+        valid = row["goldRelease"] == "release"
+        allowed = row["gatedDecision"] == "release"
+        record("Incorrect releases prevented per eligible claim", not valid and not allowed)
+        record("Correct releases lost per eligible claim", valid and not allowed)
+        record("Correct retention" if valid else "Unsupported acceptance", allowed)
+    return {metric: cluster_interval(groups[metric]) for metric in (
+        "Initial release agreement", "Incorrect releases prevented per eligible claim",
+        "Correct releases lost per eligible claim", "Correct retention", "Unsupported acceptance")}
+
+
+def prepare(intake, dest, *, development=None):
     apps = read(intake)
     require(
         isinstance(apps, list) and all(isinstance(a, dict) for a in apps),
         "Expected an application roster.",
     )
+    require(all(isinstance(a.get("app"), str) for a in apps), "Missing app code.")
     ids = [a["app"] for a in apps]
     require(
         all(TOKEN.fullmatch(i) for i in ids) and len(set(ids)) == len(ids),
         "Use distinct anonymous app codes.",
     )
-    parts = owner_split(apps)
+    external = development is not None
+    exclusions = read(development) if external else []
+    parts = prospective_split(apps, exclusions) if external else owner_split(apps)
     rows = []
     seen = set()
     for app in apps:
@@ -197,7 +278,7 @@ def prepare(intake, dest):
         )
         receipt = intake.parent / "consents" / (app["app"] + ".txt")
         require(
-            receipt.stat().st_size > 0
+            not receipt.is_symlink() and receipt.is_file() and receipt.stat().st_size > 0
             and hashlib.sha256(receipt.read_bytes()).hexdigest()
             == app["receiptSha256"],
             "Consent receipt changed.",
@@ -218,7 +299,9 @@ def prepare(intake, dest):
     save(
         dest / "commitment.json",
         {
-            "schema": "field/2",
+            "schema": "field/3" if external else "field/2",
+            "external": external,
+            "developmentSha256": digest(exclusions) if external else None,
             "owners": len({a["ownerCode"] for a in apps}),
             "inputSha256": digest(apps),
             "rosterSha256": digest(rows),
@@ -288,12 +371,13 @@ def load_labels(path, *, parser=False):
 
 
 def seal(dest, seat, reviewer, labels):
+    require(seat in ("A", "B"), "Unknown review seat.")
     require(TOKEN.fullmatch(reviewer), "Use a private reviewer pseudonym.")
     rows = roster(dest)
     other = dest / ("sealed-B.json" if seat == "A" else "sealed-A.json")
     if other.exists():
         require(
-            read(other)["reviewer"] != reviewer, "Two distinct reviewers are required."
+            read(other)["reviewer"].casefold() != reviewer.casefold(), "Two distinct reviewers are required."
         )
     items = load_labels(labels, parser=parser_wave(dest))
     require(
@@ -332,11 +416,13 @@ def paired(dest):
         s = read(dest / f"sealed-{key}.json")
         checksum = s.pop("sha256")
         require(
-            digest(s) == checksum and s["rosterSha256"] == digest(rows),
+            digest(s) == checksum and s["rosterSha256"] == digest(rows)
+            and s["seat"] == key and s["beforeOutputs"] is True
+            and set(s["labels"]) == {r["id"] for r in rows},
             "Sealed packet changed.",
         )
         sealed.append(s)
-    require(sealed[0]["reviewer"] != sealed[1]["reviewer"], "Reviewers must differ.")
+    require(sealed[0]["reviewer"].casefold() != sealed[1]["reviewer"].casefold(), "Reviewers must differ.")
     return rows, sealed[0]["labels"], sealed[1]["labels"]
 
 
@@ -495,6 +581,7 @@ def score(dest, adjudicator):
     require(not parser_wave(dest), "Use score-parser for a parser pack.")
     require(TOKEN.fullmatch(adjudicator), "Record adjudicator code.")
     rows, a, b = paired(dest)
+    check_adjudicator(dest, adjudicator)
     resolved = load_labels(dest / "adjudication.csv")
     require(
         set(resolved) == set(disputed(a, b)),
@@ -566,6 +653,8 @@ def main():
     p = sub.add_parser("prepare")
     p.add_argument("intake", type=Path)
     p.add_argument("folder", type=Path)
+    p.add_argument("--external", type=Path, metavar="DEVELOPMENT_JSON",
+                   help="Freeze a five-family external test wave against a private exclusion roster.")
     p = sub.add_parser("seal")
     p.add_argument("folder", type=Path)
     p.add_argument("seat", choices=["A", "B"])
@@ -579,7 +668,7 @@ def main():
     p.add_argument("adjudicator")
     a = parser.parse_args()
     if a.cmd == "prepare":
-        prepare(a.intake, a.folder)
+        prepare(a.intake, a.folder, development=a.external)
     elif a.cmd == "seal":
         seal(a.folder, a.seat, a.reviewer, a.labels)
     elif a.cmd == "reconcile":
