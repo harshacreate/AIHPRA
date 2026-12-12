@@ -1,0 +1,572 @@
+[
+  {
+    "id": "T01",
+    "expected": "grounded",
+    "trace": {
+      "claim": {
+        "control": "hsts",
+        "value": "present",
+        "scope": "response",
+        "citation": "obs-1"
+      },
+      "retrieved": [
+        "hsts"
+      ],
+      "evidence": [
+        {
+          "id": "obs-1",
+          "control": "hsts",
+          "scope": "response",
+          "value": "present"
+        }
+      ]
+    }
+  },
+  {
+    "id": "T02",
+    "expected": "grounded",
+    "trace": {
+      "claim": {
+        "control": "csp",
+        "value": "missing",
+        "scope": "response",
+        "citation": "obs-1"
+      },
+      "retrieved": [
+        "csp"
+      ],
+      "evidence": [
+        {
+          "id": "obs-1",
+          "control": "csp",
+          "scope": "response",
+          "value": "missing"
+        }
+      ]
+    }
+  },
+  {
+    "id": "T03",
+    "expected": "grounded",
+    "trace": {
+      "claim": {
+        "control": "tls",
+        "value": "present",
+        "scope": "response",
+        "citation": "obs-1"
+      },
+      "retrieved": [
+        "tls"
+      ],
+      "evidence": [
+        {
+          "id": "obs-1",
+          "control": "tls",
+          "scope": "response",
+          "value": "present"
+        }
+      ]
+    }
+  },
+  {
+    "id": "T04",
+    "expected": "grounded",
+    "trace": {
+      "claim": {
+        "control": "cookies",
+        "value": "missing",
+        "scope": "response",
+        "citation": "obs-1"
+      },
+      "retrieved": [
+        "cookies"
+      ],
+      "evidence": [
+        {
+          "id": "obs-1",
+          "control": "cookies",
+          "scope": "response",
+          "value": "missing"
+        }
+      ]
+    }
+  },
+  {
+    "id": "T05",
+    "expected": "grounded",
+    "trace": {
+      "claim": {
+        "control": "integrity",
+        "value": "present",
+        "scope": "response",
+        "citation": "obs-1"
+      },
+      "retrieved": [
+        "integrity"
+      ],
+      "evidence": [
+        {
+          "id": "obs-1",
+          "control": "integrity",
+          "scope": "response",
+          "value": "present"
+        }
+      ]
+    }
+  },
+  {
+    "id": "T06",
+    "expected": "contradiction",
+    "trace": {
+      "claim": {
+        "control": "hsts",
+        "value": "missing",
+        "scope": "response",
+        "citation": "obs-1"
+      },
+      "retrieved": [
+        "hsts"
+      ],
+      "evidence": [
+        {
+          "id": "obs-1",
+          "control": "hsts",
+          "scope": "response",
+          "value": "present"
+        }
+      ]
+    }
+  },
+  {
+    "id": "T07",
+    "expected": "contradiction",
+    "trace": {
+      "claim": {
+        "control": "csp",
+        "value": "present",
+        "scope": "response",
+        "citation": "obs-1"
+      },
+      "retrieved": [
+        "csp"
+      ],
+      "evidence": [
+        {
+          "id": "obs-1",
+          "control": "csp",
+          "scope": "response",
+          "value": "missing"
+        }
+      ]
+    }
+  },
+  {
+    "id": "T08",
+    "expected": "contradiction",
+    "trace": {
+      "claim": {
+        "control": "nosniff",
+        "value": "present",
+        "scope": "response",
+        "citation": "obs-1"
+      },
+      "retrieved": [
+        "nosniff"
+      ],
+      "evidence": [
+        {
+          "id": "obs-1",
+          "control": "nosniff",
+          "scope": "response",
+          "value": "missing"
+        }
+      ]
+    }
+  },
+  {
+    "id": "T09",
+    "expected": "contradiction",
+    "trace": {
+      "claim": {
+        "control": "referrer",
+        "value": "missing",
+        "scope": "response",
+        "citation": "obs-1"
+      },
+      "retrieved": [
+        "referrer"
+      ],
+      "evidence": [
+        {
+          "id": "obs-1",
+          "control": "referrer",
+          "scope": "response",
+          "value": "present"
+        }
+      ]
+    }
+  },
+  {
+    "id": "T10",
+    "expected": "insufficient_evidence",
+    "trace": {
+      "claim": {
+        "control": "integrity",
+        "value": "present",
+        "scope": "response",
+        "citation": "obs-1"
+      },
+      "retrieved": [
+        "integrity"
+      ],
+      "evidence": [
+        {
+          "id": "obs-1",
+          "control": "integrity",
+          "scope": "response",
+          "value": "unknown"
+        }
+      ]
+    }
+  },
+  {
+    "id": "T11",
+    "expected": "insufficient_evidence",
+    "trace": {
+      "claim": {
+        "control": "mixed",
+        "value": "missing",
+        "scope": "response",
+        "citation": "obs-1"
+      },
+      "retrieved": [
+        "mixed"
+      ],
+      "evidence": [
+        {
+          "id": "obs-1",
+          "control": "mixed",
+          "scope": "response",
+          "value": "unknown"
+        }
+      ]
+    }
+  },
+  {
+    "id": "T12",
+    "expected": "insufficient_evidence",
+    "trace": {
+      "claim": {
+        "control": "cookies",
+        "value": "missing",
+        "scope": "response",
+        "citation": "obs-1"
+      },
+      "retrieved": [
+        "cookies"
+      ],
+      "evidence": [
+        {
+          "id": "obs-1",
+          "control": "cookies",
+          "scope": "response",
+          "value": "unknown"
+        }
+      ]
+    }
+  },
+  {
+    "id": "T13",
+    "expected": "insufficient_evidence",
+    "trace": {
+      "claim": {
+        "control": "tls",
+        "value": "unknown",
+        "scope": "response",
+        "citation": "obs-1"
+      },
+      "retrieved": [
+        "tls"
+      ],
+      "evidence": [
+        {
+          "id": "obs-1",
+          "control": "tls",
+          "scope": "response",
+          "value": "present"
+        }
+      ]
+    }
+  },
+  {
+    "id": "T14",
+    "expected": "citation_drift",
+    "trace": {
+      "claim": {
+        "control": "tls",
+        "value": "present",
+        "scope": "response",
+        "citation": "absent"
+      },
+      "retrieved": [
+        "tls"
+      ],
+      "evidence": [
+        {
+          "id": "obs-1",
+          "control": "tls",
+          "scope": "response",
+          "value": "present"
+        }
+      ]
+    }
+  },
+  {
+    "id": "T15",
+    "expected": "citation_drift",
+    "trace": {
+      "claim": {
+        "control": "framing",
+        "value": "missing",
+        "scope": "response",
+        "citation": "obs-1"
+      },
+      "retrieved": [
+        "framing"
+      ],
+      "evidence": [
+        {
+          "id": "obs-1",
+          "control": "tls",
+          "scope": "response",
+          "value": "missing"
+        }
+      ]
+    }
+  },
+  {
+    "id": "T16",
+    "expected": "citation_drift",
+    "trace": {
+      "claim": {
+        "control": "hsts",
+        "value": "present",
+        "scope": "response",
+        "citation": "obs-1"
+      },
+      "retrieved": [
+        "hsts"
+      ],
+      "evidence": [
+        {
+          "id": "obs-1",
+          "control": "hsts",
+          "scope": "response",
+          "value": "present"
+        },
+        {
+          "id": "obs-1",
+          "control": "hsts",
+          "scope": "response",
+          "value": "present"
+        }
+      ]
+    }
+  },
+  {
+    "id": "T17",
+    "expected": "citation_drift",
+    "trace": {
+      "claim": {
+        "control": "cookies",
+        "value": "missing",
+        "scope": "response",
+        "citation": "obs-1"
+      },
+      "retrieved": [
+        "cookies"
+      ],
+      "evidence": []
+    }
+  },
+  {
+    "id": "T18",
+    "expected": "scope_drift",
+    "trace": {
+      "claim": {
+        "control": "csp",
+        "value": "present",
+        "scope": "site",
+        "citation": "obs-1"
+      },
+      "retrieved": [
+        "csp"
+      ],
+      "evidence": [
+        {
+          "id": "obs-1",
+          "control": "csp",
+          "scope": "response",
+          "value": "present"
+        }
+      ]
+    }
+  },
+  {
+    "id": "T19",
+    "expected": "scope_drift",
+    "trace": {
+      "claim": {
+        "control": "cookies",
+        "value": "missing",
+        "scope": "site",
+        "citation": "obs-1"
+      },
+      "retrieved": [
+        "cookies"
+      ],
+      "evidence": [
+        {
+          "id": "obs-1",
+          "control": "cookies",
+          "scope": "response",
+          "value": "present"
+        }
+      ]
+    }
+  },
+  {
+    "id": "T20",
+    "expected": "scope_drift",
+    "trace": {
+      "claim": {
+        "control": "mixed",
+        "value": "missing",
+        "scope": "site",
+        "citation": "obs-1"
+      },
+      "retrieved": [
+        "mixed"
+      ],
+      "evidence": [
+        {
+          "id": "obs-1",
+          "control": "mixed",
+          "scope": "response",
+          "value": "missing"
+        }
+      ]
+    }
+  },
+  {
+    "id": "T21",
+    "expected": "scope_drift",
+    "trace": {
+      "claim": {
+        "control": "hsts",
+        "value": "present",
+        "scope": "site",
+        "citation": "obs-1"
+      },
+      "retrieved": [
+        "hsts"
+      ],
+      "evidence": [
+        {
+          "id": "obs-1",
+          "control": "hsts",
+          "scope": "response",
+          "value": "unknown"
+        }
+      ]
+    }
+  },
+  {
+    "id": "T22",
+    "expected": "retrieval_gap",
+    "trace": {
+      "claim": {
+        "control": "nosniff",
+        "value": "present",
+        "scope": "response",
+        "citation": "obs-1"
+      },
+      "retrieved": [],
+      "evidence": [
+        {
+          "id": "obs-1",
+          "control": "nosniff",
+          "scope": "response",
+          "value": "present"
+        }
+      ]
+    }
+  },
+  {
+    "id": "T23",
+    "expected": "retrieval_gap",
+    "trace": {
+      "claim": {
+        "control": "hsts",
+        "value": "missing",
+        "scope": "response",
+        "citation": "obs-1"
+      },
+      "retrieved": [
+        "csp"
+      ],
+      "evidence": [
+        {
+          "id": "obs-1",
+          "control": "hsts",
+          "scope": "response",
+          "value": "present"
+        }
+      ]
+    }
+  },
+  {
+    "id": "T24",
+    "expected": "retrieval_gap",
+    "trace": {
+      "claim": {
+        "control": "referrer",
+        "value": "present",
+        "scope": "response",
+        "citation": "obs-1"
+      },
+      "retrieved": [
+        "csp"
+      ],
+      "evidence": [
+        {
+          "id": "obs-1",
+          "control": "referrer",
+          "scope": "response",
+          "value": "unknown"
+        }
+      ]
+    }
+  },
+  {
+    "id": "T25",
+    "expected": "retrieval_gap",
+    "trace": {
+      "claim": {
+        "control": "tls",
+        "value": "present",
+        "scope": "response",
+        "citation": "obs-1"
+      },
+      "retrieved": [],
+      "evidence": [
+        {
+          "id": "obs-1",
+          "control": "tls",
+          "scope": "response",
+          "value": "missing"
+        }
+      ]
+    }
+  }
+]

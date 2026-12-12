@@ -1,0 +1,36 @@
+{
+  "id": 240,
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "python": "3.12.16",
+  "onnxruntime": "1.32.0",
+  "tokenizers": "0.23.3",
+  "numpy": "2.5.5",
+  "providers": [
+    "CPUExecutionProvider"
+  ],
+  "modelRevision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+  "modelSha256": "ef41fe8474f6070373f97fbe8362461d55108f387723280fcdb64f8015133db2",
+  "reference": "insufficient-evidence",
+  "input": {
+    "claim": "Cookie transport flags was absent on this response.",
+    "passages": [
+      "HTTP resource references was absent on this response."
+    ],
+    "citation": 0
+  },
+  "pair": {
+    "passage": 1,
+    "label": "contradiction",
+    "score": 0.8342,
+    "truncated": false
+  },
+  "threshold": 0.7,
+  "neural": "contradicted",
+  "structured": "insufficient-evidence",
+  "faults": [
+    "citation_drift"
+  ],
+  "combined": "insufficient-evidence",
+  "combinedReleased": false
+}

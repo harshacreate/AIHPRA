@@ -1,0 +1,46 @@
+id,control,underlying,expected,actual,before,after,beforeCoverage,afterCoverage,reasons
+tls-repair,tls,repair,incomparable,incomparable,review,observed,assessed,assessed,origin|routeKey
+tls-regression,tls,regression,incomparable,incomparable,observed,review,assessed,assessed,origin|routeKey
+tls-missing,tls,missing route,incomparable,incomparable,review,unassessed,assessed,unassessed,status|non-success response
+tls-partial,tls,partial capture,incomparable,incomparable,review,review,assessed,assessed,complete
+tls-persistent,tls,unchanged,persistent,persistent,review,review,assessed,assessed,
+hsts-repair,hsts,repair,improved,improved,review,observed,assessed,assessed,
+hsts-regression,hsts,regression,regressed,regressed,observed,review,assessed,assessed,
+hsts-missing,hsts,missing route,incomparable,incomparable,review,unassessed,assessed,unassessed,status|non-success response
+hsts-partial,hsts,partial capture,incomparable,incomparable,review,review,assessed,assessed,complete
+hsts-persistent,hsts,unchanged,persistent,persistent,review,review,assessed,assessed,
+csp-repair,csp,repair,improved,improved,review,observed,assessed,assessed,
+csp-regression,csp,regression,regressed,regressed,observed,review,assessed,assessed,
+csp-missing,csp,missing route,incomparable,incomparable,review,unassessed,assessed,unassessed,status|non-success response
+csp-partial,csp,partial capture,incomparable,incomparable,review,review,assessed,assessed,complete
+csp-persistent,csp,unchanged,persistent,persistent,review,review,assessed,assessed,
+framing-repair,framing,repair,improved,improved,review,observed,assessed,assessed,
+framing-regression,framing,regression,regressed,regressed,observed,review,assessed,assessed,
+framing-missing,framing,missing route,incomparable,incomparable,review,unassessed,assessed,unassessed,status|non-success response
+framing-partial,framing,partial capture,incomparable,incomparable,review,review,assessed,assessed,complete
+framing-persistent,framing,unchanged,persistent,persistent,review,review,assessed,assessed,
+nosniff-repair,nosniff,repair,improved,improved,review,observed,assessed,assessed,
+nosniff-regression,nosniff,regression,regressed,regressed,observed,review,assessed,assessed,
+nosniff-missing,nosniff,missing route,incomparable,incomparable,review,unassessed,assessed,unassessed,status|non-success response
+nosniff-partial,nosniff,partial capture,incomparable,incomparable,review,review,assessed,assessed,complete
+nosniff-persistent,nosniff,unchanged,persistent,persistent,review,review,assessed,assessed,
+referrer-repair,referrer,repair,improved,improved,review,observed,assessed,assessed,
+referrer-regression,referrer,regression,regressed,regressed,observed,review,assessed,assessed,
+referrer-missing,referrer,missing route,incomparable,incomparable,review,unassessed,assessed,unassessed,status|non-success response
+referrer-partial,referrer,partial capture,incomparable,incomparable,review,review,assessed,assessed,complete
+referrer-persistent,referrer,unchanged,persistent,persistent,review,review,assessed,assessed,
+cookies-repair,cookies,repair,improved,improved,review,observed,assessed,assessed,
+cookies-regression,cookies,regression,regressed,regressed,observed,review,assessed,assessed,
+cookies-missing,cookies,missing route,incomparable,incomparable,review,unassessed,assessed,unassessed,status|non-success response
+cookies-partial,cookies,partial capture,incomparable,incomparable,review,review,assessed,assessed,complete
+cookies-persistent,cookies,unchanged,persistent,persistent,review,review,assessed,assessed,
+mixed-repair,mixed,repair,improved,improved,review,observed,assessed,assessed,
+mixed-regression,mixed,regression,regressed,regressed,observed,review,assessed,assessed,
+mixed-missing,mixed,missing route,incomparable,incomparable,review,unassessed,assessed,unassessed,status|non-success response
+mixed-partial,mixed,partial capture,incomparable,incomparable,review,review,assessed,assessed,complete
+mixed-persistent,mixed,unchanged,persistent,persistent,review,review,assessed,assessed,
+integrity-repair,integrity,repair,improved,improved,review,observed,assessed,assessed,
+integrity-regression,integrity,regression,regressed,regressed,observed,review,assessed,assessed,
+integrity-missing,integrity,missing route,incomparable,incomparable,review,unassessed,assessed,unassessed,status|non-success response
+integrity-partial,integrity,partial capture,incomparable,incomparable,review,review,assessed,assessed,complete
+integrity-persistent,integrity,unchanged,persistent,persistent,review,review,assessed,assessed,

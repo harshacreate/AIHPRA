@@ -1,0 +1,110 @@
+[
+  {
+    "id": "B01",
+    "passage": "All three cookies in this response carried the Secure attribute.",
+    "claim": "Every cookie observed in this response had the Secure attribute.",
+    "expected": "entailment"
+  },
+  {
+    "id": "B02",
+    "passage": "The page returned no Content-Security-Policy header.",
+    "claim": "The response included an enforcing Content-Security-Policy header.",
+    "expected": "contradiction"
+  },
+  {
+    "id": "B03",
+    "passage": "The page sets a referrer policy.",
+    "claim": "The page requires two-factor authentication.",
+    "expected": "neutral"
+  },
+  {
+    "id": "B04",
+    "passage": "The final response used HTTPS.",
+    "claim": "The final response was delivered over an encrypted connection.",
+    "expected": "entailment"
+  },
+  {
+    "id": "B05",
+    "passage": "The endpoint did not issue any cookies.",
+    "claim": "Two cookies were issued in the response.",
+    "expected": "contradiction"
+  },
+  {
+    "id": "B06",
+    "passage": "The captured page did not issue any cookies.",
+    "claim": "Other pages on the same site issue session cookies.",
+    "expected": "neutral"
+  },
+  {
+    "id": "B07",
+    "passage": "The library closes every Sunday.",
+    "claim": "The library is open on Sundays.",
+    "expected": "contradiction"
+  },
+  {
+    "id": "B08",
+    "passage": "The document contains one external script.",
+    "claim": "The document contains at least one external script.",
+    "expected": "entailment"
+  },
+  {
+    "id": "B09",
+    "passage": "The response explicitly declared a referrer policy.",
+    "claim": "Every response on the domain declares that policy.",
+    "expected": "neutral"
+  },
+  {
+    "id": "B10",
+    "passage": "Both fetched scripts included integrity attributes.",
+    "claim": "Neither fetched script included an integrity attribute.",
+    "expected": "contradiction"
+  },
+  {
+    "id": "B11",
+    "passage": "No enforcing CSP header was found in the sample.",
+    "claim": "The sampled response omitted an enforcing CSP header.",
+    "expected": "entailment"
+  },
+  {
+    "id": "B12",
+    "passage": "The service returned a 200 status code.",
+    "claim": "The service encrypted its response body on disk.",
+    "expected": "neutral"
+  },
+  {
+    "id": "B13",
+    "passage": "The train arrives at noon in Kyoto.",
+    "claim": "The train reaches Kyoto at twelve o'clock in the daytime.",
+    "expected": "entailment"
+  },
+  {
+    "id": "B14",
+    "passage": "The archive accepts only digital records.",
+    "claim": "The archive accepts paper records.",
+    "expected": "contradiction"
+  },
+  {
+    "id": "B15",
+    "passage": "The document referenced a remote script.",
+    "claim": "The remote script successfully executed in the browser.",
+    "expected": "neutral"
+  },
+  {
+    "id": "B16",
+    "passage": "A cookie lacked the Secure attribute.",
+    "claim": "At least one issued cookie was missing its Secure flag.",
+    "expected": "entailment"
+  },
+  {
+    "id": "B17",
+    "passage": "The client stopped reading after the first 256 kilobytes.",
+    "claim": "The entire three-megabyte response was read by the client.",
+    "expected": "contradiction"
+  },
+  {
+    "id": "B18",
+    "passage": "The server replied with a 404 page.",
+    "claim": "The server software is out of date.",
+    "expected": "neutral"
+  }
+]

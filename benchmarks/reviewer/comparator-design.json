@@ -1,0 +1,133 @@
+{
+  "version": "comparison-fixtures/1",
+  "control": "nosniff",
+  "provenance": "AI-assisted single-author expected transitions, frozen before evaluating these cases. Diagnostic scenarios exercise shared comparator branches, so counts are descriptive. The prior fixture omits the header and the later fixture declares it unless a case overrides that setting. A removed record models missing observation coverage.",
+  "cases": [
+    {
+      "id": "intended-header",
+      "expect": "improved",
+      "before": {},
+      "after": {}
+    },
+    {
+      "id": "still-missing",
+      "expect": "persistent",
+      "before": {},
+      "after": {
+        "header": false
+      }
+    },
+    {
+      "id": "header-removed",
+      "expect": "regressed",
+      "before": {
+        "header": true
+      },
+      "after": {
+        "header": false
+      }
+    },
+    {
+      "id": "still-declared",
+      "expect": "unchanged",
+      "before": {
+        "header": true
+      },
+      "after": {}
+    },
+    {
+      "id": "removed-page",
+      "expect": "incomparable",
+      "before": {},
+      "after": {
+        "status": 404
+      }
+    },
+    {
+      "id": "changed-response-class",
+      "expect": "incomparable",
+      "before": {},
+      "after": {
+        "status": 201
+      }
+    },
+    {
+      "id": "different-route",
+      "expect": "incomparable",
+      "before": {},
+      "after": {
+        "path": "/guide"
+      }
+    },
+    {
+      "id": "lost-body-coverage",
+      "expect": "incomparable",
+      "before": {},
+      "after": {
+        "complete": false
+      }
+    },
+    {
+      "id": "different-rule",
+      "expect": "incomparable",
+      "before": {},
+      "after": {
+        "rules": "future-test-only"
+      }
+    },
+    {
+      "id": "different-collector-budget",
+      "expect": "incomparable",
+      "before": {},
+      "after": {
+        "limit": 4096
+      }
+    },
+    {
+      "id": "no-current-observation",
+      "expect": "unassessed",
+      "before": {},
+      "after": {
+        "remove": true
+      }
+    },
+    {
+      "id": "no-prior-observation",
+      "expect": "new",
+      "before": {
+        "remove": true
+      },
+      "after": {}
+    },
+    {
+      "id": "different-secondary-media",
+      "expect": "incomparable",
+      "before": {
+        "media": "image/png"
+      },
+      "after": {
+        "media": "application/pdf"
+      }
+    },
+    {
+      "id": "same-secondary-media",
+      "expect": "improved",
+      "before": {
+        "media": "application/pdf"
+      },
+      "after": {
+        "media": "application/pdf; version=1.7"
+      }
+    },
+    {
+      "id": "missing-observed-media",
+      "expect": "incomparable",
+      "before": {
+        "media": ""
+      },
+      "after": {
+        "media": ""
+      }
+    }
+  ]
+}

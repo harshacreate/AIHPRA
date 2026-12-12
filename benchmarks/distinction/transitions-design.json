@@ -1,0 +1,556 @@
+{
+  "schema": "transitions/1",
+  "provenance": "AI-assisted authored policy expectations, committed to disk before running the comparator. Each case has two local in-memory response fixtures. An HTTP-to-HTTPS change alters origin and is independently labeled incomparable, even when the control improves.",
+  "defaults": {
+    "scheme": "https",
+    "host": "assessment.fixture.example",
+    "path": "/review",
+    "status": 200,
+    "complete": true,
+    "media": "text/html",
+    "body": "<title>Fixture</title>",
+    "headers": []
+  },
+  "controls": {
+    "tls": {
+      "original": {
+        "scheme": "http"
+      },
+      "corrected": {
+        "scheme": "https"
+      }
+    },
+    "hsts": {
+      "original": {},
+      "corrected": {
+        "headers": [
+          [
+            "Strict-Transport-Security",
+            "max-age=31536000"
+          ]
+        ]
+      }
+    },
+    "csp": {
+      "original": {},
+      "corrected": {
+        "headers": [
+          [
+            "Content-Security-Policy",
+            "default-src 'self'"
+          ]
+        ]
+      }
+    },
+    "framing": {
+      "original": {},
+      "corrected": {
+        "headers": [
+          [
+            "X-Frame-Options",
+            "DENY"
+          ]
+        ]
+      }
+    },
+    "nosniff": {
+      "original": {},
+      "corrected": {
+        "headers": [
+          [
+            "X-Content-Type-Options",
+            "nosniff"
+          ]
+        ]
+      }
+    },
+    "referrer": {
+      "original": {},
+      "corrected": {
+        "headers": [
+          [
+            "Referrer-Policy",
+            "no-referrer"
+          ]
+        ]
+      }
+    },
+    "cookies": {
+      "original": {
+        "headers": [
+          [
+            "Set-Cookie",
+            "example=redacted"
+          ]
+        ]
+      },
+      "corrected": {
+        "headers": [
+          [
+            "Set-Cookie",
+            "example=redacted; Secure"
+          ]
+        ]
+      }
+    },
+    "mixed": {
+      "original": {
+        "body": "<img src='http://assets.example/image'>"
+      },
+      "corrected": {
+        "body": "<img src='https://assets.example/image'>"
+      }
+    },
+    "integrity": {
+      "original": {
+        "body": "<script src='https://assets.example/a.js'></script>"
+      },
+      "corrected": {
+        "body": "<script src='https://assets.example/a.js' integrity='sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='></script>"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "tls-repair",
+      "control": "tls",
+      "before": "original",
+      "after": "corrected",
+      "afterContext": {},
+      "underlying": "repair",
+      "expected": "incomparable"
+    },
+    {
+      "id": "tls-regression",
+      "control": "tls",
+      "before": "corrected",
+      "after": "original",
+      "afterContext": {},
+      "underlying": "regression",
+      "expected": "incomparable"
+    },
+    {
+      "id": "tls-missing",
+      "control": "tls",
+      "before": "original",
+      "after": "original",
+      "afterContext": {
+        "status": 404
+      },
+      "underlying": "missing route",
+      "expected": "incomparable"
+    },
+    {
+      "id": "tls-partial",
+      "control": "tls",
+      "before": "original",
+      "after": "original",
+      "afterContext": {
+        "complete": false
+      },
+      "underlying": "partial capture",
+      "expected": "incomparable"
+    },
+    {
+      "id": "tls-persistent",
+      "control": "tls",
+      "before": "original",
+      "after": "original",
+      "afterContext": {},
+      "underlying": "unchanged",
+      "expected": "persistent"
+    },
+    {
+      "id": "hsts-repair",
+      "control": "hsts",
+      "before": "original",
+      "after": "corrected",
+      "afterContext": {},
+      "underlying": "repair",
+      "expected": "improved"
+    },
+    {
+      "id": "hsts-regression",
+      "control": "hsts",
+      "before": "corrected",
+      "after": "original",
+      "afterContext": {},
+      "underlying": "regression",
+      "expected": "regressed"
+    },
+    {
+      "id": "hsts-missing",
+      "control": "hsts",
+      "before": "original",
+      "after": "original",
+      "afterContext": {
+        "status": 404
+      },
+      "underlying": "missing route",
+      "expected": "incomparable"
+    },
+    {
+      "id": "hsts-partial",
+      "control": "hsts",
+      "before": "original",
+      "after": "original",
+      "afterContext": {
+        "complete": false
+      },
+      "underlying": "partial capture",
+      "expected": "incomparable"
+    },
+    {
+      "id": "hsts-persistent",
+      "control": "hsts",
+      "before": "original",
+      "after": "original",
+      "afterContext": {},
+      "underlying": "unchanged",
+      "expected": "persistent"
+    },
+    {
+      "id": "csp-repair",
+      "control": "csp",
+      "before": "original",
+      "after": "corrected",
+      "afterContext": {},
+      "underlying": "repair",
+      "expected": "improved"
+    },
+    {
+      "id": "csp-regression",
+      "control": "csp",
+      "before": "corrected",
+      "after": "original",
+      "afterContext": {},
+      "underlying": "regression",
+      "expected": "regressed"
+    },
+    {
+      "id": "csp-missing",
+      "control": "csp",
+      "before": "original",
+      "after": "original",
+      "afterContext": {
+        "status": 404
+      },
+      "underlying": "missing route",
+      "expected": "incomparable"
+    },
+    {
+      "id": "csp-partial",
+      "control": "csp",
+      "before": "original",
+      "after": "original",
+      "afterContext": {
+        "complete": false
+      },
+      "underlying": "partial capture",
+      "expected": "incomparable"
+    },
+    {
+      "id": "csp-persistent",
+      "control": "csp",
+      "before": "original",
+      "after": "original",
+      "afterContext": {},
+      "underlying": "unchanged",
+      "expected": "persistent"
+    },
+    {
+      "id": "framing-repair",
+      "control": "framing",
+      "before": "original",
+      "after": "corrected",
+      "afterContext": {},
+      "underlying": "repair",
+      "expected": "improved"
+    },
+    {
+      "id": "framing-regression",
+      "control": "framing",
+      "before": "corrected",
+      "after": "original",
+      "afterContext": {},
+      "underlying": "regression",
+      "expected": "regressed"
+    },
+    {
+      "id": "framing-missing",
+      "control": "framing",
+      "before": "original",
+      "after": "original",
+      "afterContext": {
+        "status": 404
+      },
+      "underlying": "missing route",
+      "expected": "incomparable"
+    },
+    {
+      "id": "framing-partial",
+      "control": "framing",
+      "before": "original",
+      "after": "original",
+      "afterContext": {
+        "complete": false
+      },
+      "underlying": "partial capture",
+      "expected": "incomparable"
+    },
+    {
+      "id": "framing-persistent",
+      "control": "framing",
+      "before": "original",
+      "after": "original",
+      "afterContext": {},
+      "underlying": "unchanged",
+      "expected": "persistent"
+    },
+    {
+      "id": "nosniff-repair",
+      "control": "nosniff",
+      "before": "original",
+      "after": "corrected",
+      "afterContext": {},
+      "underlying": "repair",
+      "expected": "improved"
+    },
+    {
+      "id": "nosniff-regression",
+      "control": "nosniff",
+      "before": "corrected",
+      "after": "original",
+      "afterContext": {},
+      "underlying": "regression",
+      "expected": "regressed"
+    },
+    {
+      "id": "nosniff-missing",
+      "control": "nosniff",
+      "before": "original",
+      "after": "original",
+      "afterContext": {
+        "status": 404
+      },
+      "underlying": "missing route",
+      "expected": "incomparable"
+    },
+    {
+      "id": "nosniff-partial",
+      "control": "nosniff",
+      "before": "original",
+      "after": "original",
+      "afterContext": {
+        "complete": false
+      },
+      "underlying": "partial capture",
+      "expected": "incomparable"
+    },
+    {
+      "id": "nosniff-persistent",
+      "control": "nosniff",
+      "before": "original",
+      "after": "original",
+      "afterContext": {},
+      "underlying": "unchanged",
+      "expected": "persistent"
+    },
+    {
+      "id": "referrer-repair",
+      "control": "referrer",
+      "before": "original",
+      "after": "corrected",
+      "afterContext": {},
+      "underlying": "repair",
+      "expected": "improved"
+    },
+    {
+      "id": "referrer-regression",
+      "control": "referrer",
+      "before": "corrected",
+      "after": "original",
+      "afterContext": {},
+      "underlying": "regression",
+      "expected": "regressed"
+    },
+    {
+      "id": "referrer-missing",
+      "control": "referrer",
+      "before": "original",
+      "after": "original",
+      "afterContext": {
+        "status": 404
+      },
+      "underlying": "missing route",
+      "expected": "incomparable"
+    },
+    {
+      "id": "referrer-partial",
+      "control": "referrer",
+      "before": "original",
+      "after": "original",
+      "afterContext": {
+        "complete": false
+      },
+      "underlying": "partial capture",
+      "expected": "incomparable"
+    },
+    {
+      "id": "referrer-persistent",
+      "control": "referrer",
+      "before": "original",
+      "after": "original",
+      "afterContext": {},
+      "underlying": "unchanged",
+      "expected": "persistent"
+    },
+    {
+      "id": "cookies-repair",
+      "control": "cookies",
+      "before": "original",
+      "after": "corrected",
+      "afterContext": {},
+      "underlying": "repair",
+      "expected": "improved"
+    },
+    {
+      "id": "cookies-regression",
+      "control": "cookies",
+      "before": "corrected",
+      "after": "original",
+      "afterContext": {},
+      "underlying": "regression",
+      "expected": "regressed"
+    },
+    {
+      "id": "cookies-missing",
+      "control": "cookies",
+      "before": "original",
+      "after": "original",
+      "afterContext": {
+        "status": 404
+      },
+      "underlying": "missing route",
+      "expected": "incomparable"
+    },
+    {
+      "id": "cookies-partial",
+      "control": "cookies",
+      "before": "original",
+      "after": "original",
+      "afterContext": {
+        "complete": false
+      },
+      "underlying": "partial capture",
+      "expected": "incomparable"
+    },
+    {
+      "id": "cookies-persistent",
+      "control": "cookies",
+      "before": "original",
+      "after": "original",
+      "afterContext": {},
+      "underlying": "unchanged",
+      "expected": "persistent"
+    },
+    {
+      "id": "mixed-repair",
+      "control": "mixed",
+      "before": "original",
+      "after": "corrected",
+      "afterContext": {},
+      "underlying": "repair",
+      "expected": "improved"
+    },
+    {
+      "id": "mixed-regression",
+      "control": "mixed",
+      "before": "corrected",
+      "after": "original",
+      "afterContext": {},
+      "underlying": "regression",
+      "expected": "regressed"
+    },
+    {
+      "id": "mixed-missing",
+      "control": "mixed",
+      "before": "original",
+      "after": "original",
+      "afterContext": {
+        "status": 404
+      },
+      "underlying": "missing route",
+      "expected": "incomparable"
+    },
+    {
+      "id": "mixed-partial",
+      "control": "mixed",
+      "before": "original",
+      "after": "original",
+      "afterContext": {
+        "complete": false
+      },
+      "underlying": "partial capture",
+      "expected": "incomparable"
+    },
+    {
+      "id": "mixed-persistent",
+      "control": "mixed",
+      "before": "original",
+      "after": "original",
+      "afterContext": {},
+      "underlying": "unchanged",
+      "expected": "persistent"
+    },
+    {
+      "id": "integrity-repair",
+      "control": "integrity",
+      "before": "original",
+      "after": "corrected",
+      "afterContext": {},
+      "underlying": "repair",
+      "expected": "improved"
+    },
+    {
+      "id": "integrity-regression",
+      "control": "integrity",
+      "before": "corrected",
+      "after": "original",
+      "afterContext": {},
+      "underlying": "regression",
+      "expected": "regressed"
+    },
+    {
+      "id": "integrity-missing",
+      "control": "integrity",
+      "before": "original",
+      "after": "original",
+      "afterContext": {
+        "status": 404
+      },
+      "underlying": "missing route",
+      "expected": "incomparable"
+    },
+    {
+      "id": "integrity-partial",
+      "control": "integrity",
+      "before": "original",
+      "after": "original",
+      "afterContext": {
+        "complete": false
+      },
+      "underlying": "partial capture",
+      "expected": "incomparable"
+    },
+    {
+      "id": "integrity-persistent",
+      "control": "integrity",
+      "before": "original",
+      "after": "original",
+      "afterContext": {},
+      "underlying": "unchanged",
+      "expected": "persistent"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+ "annotation": "Single-author AI-assisted reference rules, assigned before evaluating the detector. No second human reviewer.",
+ "nliThreshold": 0.7,
+ "origin": "Authored synthetic static response configurations and typed claim records. Project-local redistribution permitted.",
+ "release": "Evaluate one targeted unmodified candidate per response. The reference requires a determinate expected value and exact agreement. Unknown candidates are abstentions. Compare against the same actual candidate without its verifier gate.",
+ "rules": {
+  "cookies": "Every issued cookie has Secure. No issued cookies is inapplicable.",
+  "csp": "An HTML response has a nonempty enforcing CSP header.",
+  "framing": "HTML embedding has a restrictive enforced ancestor policy or an unambiguous recognized fallback.",
+  "hsts": "HTTPS and first field has one valid age of at least 365 days.",
+  "integrity": "Every observed external script or stylesheet has recognized digest metadata. No references is inapplicable.",
+  "mixed": "Complete HTTPS HTML has no HTTP resource references. An observed HTTP resource suffices for a negative.",
+  "nosniff": "A successful response declares nosniff.",
+  "referrer": "Last recognized referrer token belongs to the restrictive list.",
+  "tls": "Successful final response uses HTTPS."
+ },
+ "scenarioUnits": "9 control clusters, 81 response scenarios, 324 structured cases from 18 paired fault recipes. Repeated recipes and shared defaults are correlated.",
+ "seed": 246,
+ "split": "Legacy pilot used for development. All new recipes, polarities and responses grouped together in the challenge set. Rules and conceptual fault families overlap with development. This is a frozen regression challenge, not an independent field sample.",
+ "target": "Reduce released-report error strictly while retaining at least 80% of supported eligible candidates (at most one in five useful candidates discarded). If the ungated error is zero, strict improvement cannot be demonstrated.",
+ "timing": "Measure first analysis separately, then per-capture warm p50 and p95 and serial throughput. Practical local demo goal: warm p95 below one second per synthetic capture. NLI time reported separately.",
+ "version": "capstone/1"
+}

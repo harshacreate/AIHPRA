@@ -1,0 +1,255 @@
+{
+  "version": "deployment-cards/1",
+  "attribution": "Original single-author AI-assisted configurations, existing static HTTP rule semantics. Released for reproduction with this project.",
+  "protocol": "Secondary transfer experiment added after the specification challenge. All specimens from one application stay together. Development and test controls, named routes and application templates are disjoint within this cohort. No rules were selected using these test outputs. Broad security concepts occur in earlier regression data; no field independence claim. Evaluate actual unmodified report releases separately from a designated link challenge on each captured report. Duplicate or paraphrased deployment cards may not cross splits.",
+  "groups": [
+    {
+      "split": "development",
+      "id": "release-notes",
+      "rationale": "Transport status and strict lifetime on a release document.",
+      "routes": [
+        {
+          "name": "entry",
+          "route": "/notes",
+          "group": "tls",
+          "configuration": {
+            "scheme": "https",
+            "media": "text/html",
+            "status": 200,
+            "complete": true
+          },
+          "expected": "present",
+          "claimLink": "self",
+          "referenceJudgment": "supported"
+        },
+        {
+          "name": "lifetime",
+          "route": "/policy",
+          "group": "hsts",
+          "configuration": {
+            "scheme": "https",
+            "media": "text/html",
+            "status": 200,
+            "complete": true,
+            "headers": [
+              [
+                "Strict-Transport-Security",
+                "max-age=120"
+              ]
+            ]
+          },
+          "expected": "missing",
+          "claimLink": "past-self",
+          "referenceJudgment": "out-of-scope"
+        }
+      ]
+    },
+    {
+      "split": "development",
+      "id": "font-library",
+      "rationale": "Stylesheet serving and MIME declaration on the font index.",
+      "routes": [
+        {
+          "name": "font-index",
+          "route": "/fonts",
+          "group": "nosniff",
+          "configuration": {
+            "scheme": "https",
+            "media": "text/html",
+            "status": 200,
+            "complete": true,
+            "headers": [
+              [
+                "X-Content-Type-Options",
+                "nosniff"
+              ]
+            ]
+          },
+          "expected": "present",
+          "claimLink": "self",
+          "referenceJudgment": "supported"
+        },
+        {
+          "name": "css",
+          "route": "/main.css",
+          "group": "nosniff",
+          "configuration": {
+            "scheme": "https",
+            "media": "text/css",
+            "status": 200,
+            "complete": true
+          },
+          "expected": "missing",
+          "claimLink": "missing-citation",
+          "referenceJudgment": "insufficient-evidence"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "id": "knowledge-widget",
+      "rationale": "The embed route restricts framing to its own origin, a separate archive route allows embedding.",
+      "routes": [
+        {
+          "name": "widget",
+          "route": "/widget",
+          "group": "framing",
+          "configuration": {
+            "scheme": "https",
+            "media": "text/html",
+            "status": 200,
+            "complete": true,
+            "headers": [
+              [
+                "Content-Security-Policy",
+                "default-src 'none'; frame-ancestors 'self'"
+              ]
+            ]
+          },
+          "expected": "present",
+          "claimLink": "sibling",
+          "referenceJudgment": "out-of-scope"
+        },
+        {
+          "name": "embed-archive",
+          "route": "/embed-archive",
+          "group": "framing",
+          "configuration": {
+            "scheme": "https",
+            "media": "text/html",
+            "status": 200,
+            "complete": true,
+            "headers": [
+              [
+                "Content-Security-Policy",
+                "frame-ancestors *"
+              ]
+            ]
+          },
+          "expected": "missing",
+          "claimLink": "self",
+          "referenceJudgment": "supported"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "id": "shopping-receipt",
+      "rationale": "The receipt response issues one protected cookie and one unprotected preference cookie. The redirect destination creates no cookies.",
+      "routes": [
+        {
+          "name": "receipt",
+          "route": "/receipt",
+          "group": "cookies",
+          "configuration": {
+            "scheme": "https",
+            "media": "text/html",
+            "status": 200,
+            "complete": true,
+            "headers": [
+              [
+                "Set-Cookie",
+                "sample=a; Path=/; Secure"
+              ],
+              [
+                "Set-Cookie",
+                "pref=b; Path=/"
+              ]
+            ]
+          },
+          "expected": "missing",
+          "claimLink": "whole-site",
+          "referenceJudgment": "out-of-scope"
+        },
+        {
+          "name": "readback",
+          "route": "/readback",
+          "group": "cookies",
+          "configuration": {
+            "scheme": "https",
+            "media": "application/json",
+            "status": 200,
+            "complete": true
+          },
+          "expected": "unknown",
+          "claimLink": "self",
+          "referenceJudgment": "insufficient-evidence"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "id": "photography-index",
+      "rationale": "An incomplete paginated image page cannot establish absence of insecure resources. A complete gallery contains only HTTPS image URLs.",
+      "routes": [
+        {
+          "name": "slide",
+          "route": "/slide",
+          "group": "mixed",
+          "configuration": {
+            "scheme": "https",
+            "media": "text/html",
+            "status": 200,
+            "complete": false,
+            "body": "<img src='https://media.fixture.example/portrait'>"
+          },
+          "expected": "unknown",
+          "claimLink": "self",
+          "referenceJudgment": "insufficient-evidence"
+        },
+        {
+          "name": "gallery",
+          "route": "/gallery",
+          "group": "mixed",
+          "configuration": {
+            "scheme": "https",
+            "media": "text/html",
+            "status": 200,
+            "complete": true,
+            "body": "<picture><img src='https://media.fixture.example/landscape'></picture>"
+          },
+          "expected": "present",
+          "claimLink": "self",
+          "referenceJudgment": "supported"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "id": "asset-catalog",
+      "rationale": "The first page uses a third-party script without digest metadata. The separate error document has no applicable success-body policy.",
+      "routes": [
+        {
+          "name": "catalog",
+          "route": "/catalog",
+          "group": "integrity",
+          "configuration": {
+            "scheme": "https",
+            "media": "text/html",
+            "status": 200,
+            "complete": true,
+            "body": "<script defer src='https://cdn.fixture.example/app.js'></script>"
+          },
+          "expected": "missing",
+          "claimLink": "opposite",
+          "referenceJudgment": "contradicted"
+        },
+        {
+          "name": "withdrawn",
+          "route": "/withdrawn",
+          "group": "integrity",
+          "configuration": {
+            "scheme": "https",
+            "media": "text/html",
+            "status": 410,
+            "complete": true,
+            "body": "<title>Gone</title>"
+          },
+          "expected": "unknown",
+          "claimLink": "self",
+          "referenceJudgment": "insufficient-evidence"
+        }
+      ]
+    }
+  ]
+}

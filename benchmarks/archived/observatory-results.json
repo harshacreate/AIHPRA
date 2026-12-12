@@ -1,0 +1,157 @@
+[
+  {
+    "id": "M01",
+    "pass": false,
+    "outcome": "x-content-type-options-not-implemented"
+  },
+  {
+    "id": "M02",
+    "pass": false,
+    "outcome": "x-content-type-options-header-invalid"
+  },
+  {
+    "id": "M03",
+    "pass": false,
+    "outcome": "x-content-type-options-header-invalid"
+  },
+  {
+    "id": "M04",
+    "pass": true,
+    "outcome": "x-content-type-options-nosniff"
+  },
+  {
+    "id": "M05",
+    "pass": true,
+    "outcome": "x-content-type-options-nosniff"
+  },
+  {
+    "id": "M06",
+    "pass": false,
+    "outcome": "hsts-not-implemented"
+  },
+  {
+    "id": "M07",
+    "pass": false,
+    "outcome": "hsts-header-invalid"
+  },
+  {
+    "id": "M08",
+    "pass": false,
+    "outcome": "hsts-header-invalid"
+  },
+  {
+    "id": "M09",
+    "pass": false,
+    "outcome": "hsts-implemented-max-age-less-than-six-months"
+  },
+  {
+    "id": "M10",
+    "pass": true,
+    "outcome": "hsts-implemented-max-age-at-least-six-months"
+  },
+  {
+    "id": "M11",
+    "pass": false,
+    "outcome": "x-frame-options-not-implemented"
+  },
+  {
+    "id": "M12",
+    "pass": false,
+    "outcome": "x-frame-options-header-invalid"
+  },
+  {
+    "id": "M13",
+    "pass": false,
+    "outcome": "x-frame-options-header-invalid"
+  },
+  {
+    "id": "M14",
+    "pass": true,
+    "outcome": "x-frame-options-allow-from-origin"
+  },
+  {
+    "id": "M15",
+    "pass": true,
+    "outcome": "x-frame-options-sameorigin-or-deny"
+  },
+  {
+    "id": "M16",
+    "pass": true,
+    "outcome": "x-frame-options-sameorigin-or-deny"
+  },
+  {
+    "id": "M17",
+    "pass": true,
+    "outcome": "x-frame-options-implemented-via-csp"
+  },
+  {
+    "id": "M18",
+    "pass": true,
+    "outcome": "referrer-policy-private"
+  },
+  {
+    "id": "M19",
+    "pass": true,
+    "outcome": "referrer-policy-private"
+  },
+  {
+    "id": "M20",
+    "pass": true,
+    "outcome": "referrer-policy-private"
+  },
+  {
+    "id": "M21",
+    "pass": true,
+    "outcome": "referrer-policy-private"
+  },
+  {
+    "id": "M22",
+    "pass": true,
+    "outcome": "referrer-policy-private"
+  },
+  {
+    "id": "M23",
+    "pass": true,
+    "outcome": "referrer-policy-not-implemented"
+  },
+  {
+    "id": "M24",
+    "pass": false,
+    "outcome": "referrer-policy-header-invalid"
+  },
+  {
+    "id": "M25",
+    "pass": false,
+    "outcome": "referrer-policy-unsafe"
+  },
+  {
+    "id": "M26",
+    "pass": false,
+    "outcome": "referrer-policy-unsafe"
+  },
+  {
+    "id": "M27",
+    "pass": false,
+    "outcome": "referrer-policy-unsafe"
+  },
+  {
+    "id": "M28",
+    "pass": false,
+    "outcome": "referrer-policy-unsafe"
+  },
+  {
+    "id": "M29",
+    "pass": false,
+    "outcome": "referrer-policy-unsafe"
+  },
+  {
+    "id": "M30",
+    "pass": true,
+    "outcome": "referrer-policy-private"
+  },
+  {
+    "id": "M31",
+    "pass": false,
+    "outcome": "referrer-policy-header-invalid"
+  }
+]

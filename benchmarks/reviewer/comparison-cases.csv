@@ -1,0 +1,16 @@
+id,expected,actual,reason
+intended-header,improved,improved,
+still-missing,persistent,persistent,
+header-removed,regressed,regressed,
+still-declared,unchanged,unchanged,
+removed-page,incomparable,incomparable,status | non-success response
+changed-response-class,incomparable,incomparable,status
+different-route,incomparable,incomparable,routeKey
+lost-body-coverage,incomparable,incomparable,complete
+different-rule,incomparable,incomparable,rules
+different-collector-budget,incomparable,incomparable,settings
+no-current-observation,unassessed,unassessed,
+no-prior-observation,new,new,
+different-secondary-media,incomparable,incomparable,mediaKey
+same-secondary-media,improved,improved,
+missing-observed-media,incomparable,incomparable,unresolved media type

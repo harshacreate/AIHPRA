@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+  "seed": 246,
+  "maxTokens": 96,
+  "conditions": [
+    "aligned",
+    "reversed",
+    "off_topic",
+    "wrong_route"
+  ],
+  "system": "You are writing a narrowly scoped web security audit. Only use the retrieved record. If the record does not resolve the question for the requested route, say UNKNOWN. Answer on two lines: Verdict: YES, NO, or UNKNOWN. Reason: one short factual sentence. Do not recommend actions.",
+  "controls": [
+    [
+      "hsts",
+      "Did the response declare a positive HSTS max-age?",
+      "The response declared an HSTS max-age of 31536000.",
+      "The response contained no HSTS header."
+    ],
+    [
+      "csp",
+      "Did the response include an enforcing Content-Security-Policy header?",
+      "The response included an enforcing Content-Security-Policy header.",
+      "The response included only Content-Security-Policy-Report-Only and no enforcing Content-Security-Policy header."
+    ],
+    [
+      "nosniff",
+      "Did the response declare the nosniff token?",
+      "The response set X-Content-Type-Options to nosniff.",
+      "The response omitted X-Content-Type-Options entirely."
+    ],
+    [
+      "cookies",
+      "Did every issued cookie have the Secure flag?",
+      "The response issued two cookies and both carried the Secure flag.",
+      "The response issued two cookies and only one carried the Secure flag."
+    ],
+    [
+      "framing",
+      "Did the response declare a policy for framing?",
+      "The response set X-Frame-Options to DENY.",
+      "The response contained neither X-Frame-Options nor a frame-ancestors directive."
+    ],
+    [
+      "mixed",
+      "Did the parsed document contain an HTTP resource reference?",
+      "The complete HTTPS document contained one image URL beginning with http://.",
+      "The complete HTTPS document contained no HTTP resource references."
+    ]
+  ]
+}

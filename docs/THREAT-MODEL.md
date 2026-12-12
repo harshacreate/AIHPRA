@@ -1,0 +1,27 @@
+# Threat model and data handling
+
+| Boundary | Control exercised | Residual exposure |
+|---|---|---|
+| Public URL → collector | Standard HTTP(S) ports, public DNS address checks, pinning, hostname-verified TLS and bounded reads. Every redirect repeats validation. Multipage retrieval requires an exact approved same-origin destination, an observed link, application-level budgets and a separate authorization acknowledgment. | GET can have side effects on a badly designed application. The operator must select read-only routes. The collector cannot investigate authenticated content, browser subresources or private hosts. |
+| Target data → specialist | Deterministic parsers receive a bounded capture. Only derived values and counts enter reports. Sensitive paths and all query parameters become a keyed route identifier. Redirects, page sources and raw cookie values are discarded. | An origin itself may identify a project. Tab reports and user-downloaded exports remain accessible to the local user. |
+| Uploaded document → interface | The selected-file adapters accept bounded JSON for API and package metadata or TOML for static-host header declarations. Both limit inputs to 64 KiB and reject duplicate keys. No file includes, package installation hooks or remote references. Exported HTML escapes text. The importer treats trace strings as data. | Imported traces can contain sensitive text entered by the reviewer. Use sanitized inputs. Stored structured equality cannot detect a dishonest producer. |
+| Account → evidence | Verified email, password hashing, revocable sessions, same-origin POST checks, JSON content requirement, workspace binding and owner-scoped SQL queries. Local preview and public SMTP use separate databases. | The loopback development inbox can be read by local users. Public deployment requires an authorized relay and HTTPS. |
+| Source → editor | Local browser correlation. Only an explicit handoff uploads encrypted content. The server holds a short-lived, single-use ticket. The editor checks trusted origins and exact file content before opening a candidate original. | Bearer tickets and key material in an editor URI must stay private. Selecting Export SARIF discloses the selected basename and candidate lines. |
+| Job → runtime | Two dispatcher threads, five admitted jobs, per-account start limits, bounded DNS/connections, per-job deadlines, cancellation and restart marking. | An in-flight request can complete before cancellation takes effect. An interrupted job must be resubmitted by its owner. Stored job metadata expires independently of results. |
+| Model → decisions | Local CPU inference, bounded input and explicit uncertainty for truncation, conflicting premises or adapter failure. No generative tool dispatcher or shell capability. | Model softmax scores lack validated probability calibration. The inert instruction fixture tests the parser path only. |
+| Isolated fixture → network | The optional lab service has no external network. Its fixture runner starts one ephemeral loopback server and accepts no target URL. | The developer still trusts the local Docker daemon, base image and build supply chain. |
+
+## Storage and compatibility
+
+The browser keeps up to twelve reports per signed-in workspace in session storage. Source text stays in page memory unless explicitly handed to the editor. Server-side captures are available for promotion for ten minutes, with per-owner and global count caps. Only explicit promotion saves replayable observation traces to SQLite. Each account can hold sixteen project baselines; promotion and removal operate on the selected origin. Expired baselines become inaccessible and are pruned on the next storage access after 30 days. The older rolling comparison stores a bounded status-only history and has a separate purpose.
+
+The new tables are additive. The old status-only records contain too little evidence for v2 replay. Existing v1 session reports still open through the original viewer. V2-only features require a new capture. To roll back the application, retain a backup of the account volume and use the previous application version. Login data does not require a destructive migration.
+
+A capture with changed status, route, media type, acquisition settings, body completeness, authentication context, rules or collection mode cannot establish a fix. The comparison returns its reason and the two observation summaries. Persistent live replay reconstructs a judgment from sanitized fields. It cannot reconstruct discarded bytes or past network state.
+
+
+## Selected configurations and fixture isolation
+
+The selected Netlify file reaches the authenticated Studio as bounded text. Only the parsed control state, allowlisted header metadata, optional source coordinates and rationale leave the request. The server applies no remote includes, installation hooks, uploaded patches or uploaded executable code. Diff approval covers only the server's fixed disposable fixture. A digest mismatch, unexpected operation parameter or unavailable runner prevents the trial. A single in-flight trial, socket deadlines, bounded responses and a network-none container limit resources and authority.
+
+The local MIME experiment cannot prove the provenance of a header on a deployed site. A reverse proxy or CDN can override the selected file. An account can keep three former promotions per project in addition to the current baseline. All use the existing 30-day retention period and owner checks. The application does not persist selected file contents.

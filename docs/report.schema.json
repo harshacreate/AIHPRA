@@ -1,0 +1,377 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AIHPRA assurance/2 capture report",
+  "type": "object",
+  "required": [
+    "schema",
+    "id",
+    "time",
+    "mode",
+    "context",
+    "captureId",
+    "versions",
+    "graph",
+    "checks",
+    "coverageManifest"
+  ],
+  "properties": {
+    "schema": {
+      "const": "assurance/2"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^AR-[A-F0-9]+$"
+    },
+    "time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "context": {
+      "$ref": "#/$defs/context"
+    },
+    "graph": {
+      "$ref": "#/$defs/graph"
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "evidenceManifest": {
+      "type": "object",
+      "required": [
+        "schema",
+        "observations",
+        "contextSha256",
+        "versionsSha256"
+      ],
+      "properties": {
+        "schema": {
+          "const": "evidence-digests/1"
+        },
+        "observations": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "contextSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "versionsSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "releaseManifest": {
+      "type": "object",
+      "required": [
+        "verifier",
+        "released",
+        "withheld"
+      ],
+      "properties": {
+        "released": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "withheld": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "verifier": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "context": {
+      "type": "object",
+      "required": [
+        "origin",
+        "routeKey",
+        "status",
+        "media",
+        "complete",
+        "authentication",
+        "scope",
+        "mode",
+        "collector",
+        "rules",
+        "settings"
+      ],
+      "properties": {
+        "routeKey": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{24}$"
+        },
+        "status": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 599
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "scope": {
+          "const": "response"
+        }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "required": [
+        "id",
+        "control",
+        "value",
+        "scope",
+        "summary",
+        "route",
+        "capture",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "observation"
+        },
+        "value": {
+          "enum": [
+            "present",
+            "missing",
+            "unknown"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 2048
+        }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "required": [
+        "control",
+        "value",
+        "scope",
+        "citation",
+        "route",
+        "capture"
+      ],
+      "properties": {
+        "scope": {
+          "enum": [
+            "response",
+            "site"
+          ]
+        },
+        "value": {
+          "enum": [
+            "present",
+            "missing",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "trace": {
+      "type": "object",
+      "required": [
+        "schema",
+        "claim",
+        "evidence",
+        "retrieved"
+      ],
+      "properties": {
+        "schema": {
+          "const": "trace/2"
+        },
+        "claim": {
+          "$ref": "#/$defs/claim"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/observation"
+          }
+        },
+        "retrieved": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "judgment": {
+      "type": "object",
+      "required": [
+        "cause",
+        "judgment",
+        "failures",
+        "conflictingIds",
+        "reason",
+        "pattern",
+        "patternVersion"
+      ],
+      "properties": {
+        "judgment": {
+          "enum": [
+            "supported",
+            "contradicted",
+            "out-of-scope",
+            "conflicting-evidence",
+            "insufficient-evidence"
+          ]
+        },
+        "failures": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "proposal": {
+      "type": "object",
+      "required": [
+        "id",
+        "control",
+        "observations",
+        "assumption",
+        "change",
+        "expected",
+        "verify",
+        "state"
+      ]
+    },
+    "finding": {
+      "type": "object",
+      "required": [
+        "id",
+        "findingId",
+        "controlKey",
+        "observationIds",
+        "claimId",
+        "coverage",
+        "severity",
+        "priority",
+        "calibratedConfidence",
+        "mapping",
+        "disposition",
+        "audit",
+        "trace",
+        "proposal"
+      ],
+      "properties": {
+        "audit": {
+          "$ref": "#/$defs/judgment"
+        },
+        "trace": {
+          "$ref": "#/$defs/trace"
+        },
+        "proposal": {
+          "$ref": "#/$defs/proposal"
+        },
+        "observationIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "coverage": {
+          "enum": [
+            "assessed",
+            "unassessed",
+            "inapplicable"
+          ]
+        }
+      }
+    },
+    "graph": {
+      "type": "object",
+      "required": [
+        "nodes",
+        "edges"
+      ],
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "type"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "enum": [
+                  "assessment",
+                  "capture",
+                  "finding",
+                  "claim",
+                  "observation",
+                  "judgment",
+                  "proposal",
+                  "guidance"
+                ]
+              }
+            }
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "from",
+              "to",
+              "relation"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "version": {
+            "const": "2.1"
+          }
+        },
+        "required": [
+          "version"
+        ]
+      },
+      "then": {
+        "required": [
+          "evidenceManifest",
+          "releaseManifest"
+        ]
+      }
+    }
+  ]
+}

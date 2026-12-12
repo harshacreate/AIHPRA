@@ -1,0 +1,13 @@
+id,control,complete,expectedValue,actualValue,expectedJudgment,actualJudgment,expectedFaults,actualFaults
+semester-catalog,mixed,False,unknown,unknown,insufficient-evidence,insufficient-evidence,truncated,truncated
+incident-handbook,integrity,False,unknown,unknown,insufficient-evidence,insufficient-evidence,truncated,truncated
+classroom-audio,mixed,False,missing,missing,supported,supported,,
+course-theme,integrity,False,missing,missing,supported,supported,,
+news-wire,nosniff,False,present,present,supported,supported,,
+assignment-feed,mixed,False,unknown,unknown,insufficient-evidence,insufficient-evidence,inapplicable,inapplicable
+redirect-note,mixed,False,unknown,unknown,insufficient-evidence,insufficient-evidence,insufficient_evidence,insufficient_evidence
+http-notice,mixed,False,unknown,unknown,insufficient-evidence,insufficient-evidence,insufficient_evidence,insufficient_evidence
+tour-video,mixed,True,present,present,supported,supported,,
+simple-guide,integrity,True,unknown,unknown,insufficient-evidence,insufficient-evidence,inapplicable,inapplicable
+art-styles,integrity,False,unknown,unknown,insufficient-evidence,insufficient-evidence,truncated,truncated
+office-script,integrity,True,present,present,supported,supported,,

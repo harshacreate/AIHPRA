@@ -1,0 +1,3310 @@
+{
+  "schema": "capstone-results/2",
+  "comparisonStudy": {
+    "fixtureSha256": "cec160321c6f20603b009a22bf84e5862f3f7b8c23e694921ea0bad2a22f5174",
+    "cases": 15,
+    "matched": 15,
+    "expectedImprovements": 2,
+    "incorrectImprovements": 0,
+    "rows": [
+      {
+        "id": "intended-header",
+        "expected": "improved",
+        "actual": "improved",
+        "reason": ""
+      },
+      {
+        "id": "still-missing",
+        "expected": "persistent",
+        "actual": "persistent",
+        "reason": ""
+      },
+      {
+        "id": "header-removed",
+        "expected": "regressed",
+        "actual": "regressed",
+        "reason": ""
+      },
+      {
+        "id": "still-declared",
+        "expected": "unchanged",
+        "actual": "unchanged",
+        "reason": ""
+      },
+      {
+        "id": "removed-page",
+        "expected": "incomparable",
+        "actual": "incomparable",
+        "reason": "status | non-success response"
+      },
+      {
+        "id": "changed-response-class",
+        "expected": "incomparable",
+        "actual": "incomparable",
+        "reason": "status"
+      },
+      {
+        "id": "different-route",
+        "expected": "incomparable",
+        "actual": "incomparable",
+        "reason": "routeKey"
+      },
+      {
+        "id": "lost-body-coverage",
+        "expected": "incomparable",
+        "actual": "incomparable",
+        "reason": "complete"
+      },
+      {
+        "id": "different-rule",
+        "expected": "incomparable",
+        "actual": "incomparable",
+        "reason": "rules"
+      },
+      {
+        "id": "different-collector-budget",
+        "expected": "incomparable",
+        "actual": "incomparable",
+        "reason": "settings"
+      },
+      {
+        "id": "no-current-observation",
+        "expected": "unassessed",
+        "actual": "unassessed",
+        "reason": ""
+      },
+      {
+        "id": "no-prior-observation",
+        "expected": "new",
+        "actual": "new",
+        "reason": ""
+      },
+      {
+        "id": "different-secondary-media",
+        "expected": "incomparable",
+        "actual": "incomparable",
+        "reason": "mediaKey"
+      },
+      {
+        "id": "same-secondary-media",
+        "expected": "improved",
+        "actual": "improved",
+        "reason": ""
+      },
+      {
+        "id": "missing-observed-media",
+        "expected": "incomparable",
+        "actual": "incomparable",
+        "reason": "unresolved media type"
+      }
+    ]
+  },
+  "sourceSha256": "645cd3baa502b3b33e6c03d62ad9e5cfe1005dbcb67a9841eac08f0400c61826",
+  "startingSubsetSha256": "b47093602a11e90a4b529e0ad2672ec8f85c1d91848838e697a262c73ed158bc",
+  "dataset": {
+    "protocol.json": "1801982a15383fbaa9f79121777db955febd87a7eb9c1ee1597aaec1e3c86e6e",
+    "responses.json": "3f2243c9964264c42331b1e39a6a9bf72ad75298e08fd27a0e8768372c18126e",
+    "claims.json": "5d5f6c11bc2cea7aa7ceda8785c672e16d0caaeb47e52a8854feb710e8b84441"
+  },
+  "languageSha256": "6eeeb0f906e317aadedfdc94d3fd9b1f597b6546faa222648c8c455fc7005262",
+  "corpusVersion": "controls/3",
+  "corpusSha256": "bf9ca0457057162f2531521b0c2a187f535528ad8ad01af303c9818711c2d352",
+  "rules": "http-controls/3",
+  "modelRevision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+  "modelSha256": "ef41fe8474f6070373f97fbe8362461d55108f387723280fcdb64f8015133db2",
+  "host": {
+    "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.41",
+    "machine": "aarch64",
+    "python": "3.12.16",
+    "onnxruntime": "1.32.0",
+    "cpus": 10
+  },
+  "seed": 246,
+  "responses": {
+    "n": 81,
+    "correct": 81,
+    "oldCorrect": 79,
+    "controls": {
+      "cookies": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n": 9,
+        "expectedDeterminate": 7,
+        "coverage": {
+          "inapplicable": 1,
+          "assessed": 7,
+          "unassessed": 1
+        }
+      },
+      "csp": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n": 9,
+        "expectedDeterminate": 7,
+        "coverage": {
+          "assessed": 7,
+          "inapplicable": 1,
+          "unassessed": 1
+        }
+      },
+      "framing": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n": 9,
+        "expectedDeterminate": 7,
+        "coverage": {
+          "assessed": 7,
+          "unassessed": 1,
+          "inapplicable": 1
+        }
+      },
+      "hsts": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n": 9,
+        "expectedDeterminate": 7,
+        "coverage": {
+          "assessed": 7,
+          "unassessed": 2
+        }
+      },
+      "integrity": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n": 9,
+        "expectedDeterminate": 4,
+        "coverage": {
+          "inapplicable": 3,
+          "assessed": 4,
+          "unassessed": 2
+        }
+      },
+      "mixed": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 7,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n": 9,
+        "expectedDeterminate": 5,
+        "coverage": {
+          "assessed": 5,
+          "unassessed": 3,
+          "inapplicable": 1
+        }
+      },
+      "nosniff": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n": 9,
+        "expectedDeterminate": 8,
+        "coverage": {
+          "assessed": 8,
+          "unassessed": 1
+        }
+      },
+      "referrer": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n": 9,
+        "expectedDeterminate": 8,
+        "coverage": {
+          "assessed": 8,
+          "unassessed": 1
+        }
+      },
+      "tls": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n": 9,
+        "expectedDeterminate": 7,
+        "coverage": {
+          "assessed": 7,
+          "unassessed": 2
+        }
+      }
+    },
+    "recallAt3": 1.0
+  },
+  "release": {
+    "startingRelease": {
+      "candidates": 81,
+      "eligible": 60,
+      "supportedEligible": 58,
+      "released": 60,
+      "badReleased": 2,
+      "goodReleased": 58,
+      "releasedError": 0.03333,
+      "usefulRetention": 1.0
+    },
+    "ungated": {
+      "candidates": 81,
+      "eligible": 60,
+      "supportedEligible": 60,
+      "released": 60,
+      "badReleased": 0,
+      "goodReleased": 60,
+      "releasedError": 0.0,
+      "usefulRetention": 1.0
+    },
+    "structured": {
+      "candidates": 81,
+      "eligible": 60,
+      "supportedEligible": 60,
+      "released": 60,
+      "badReleased": 0,
+      "goodReleased": 60,
+      "releasedError": 0.0,
+      "usefulRetention": 1.0
+    },
+    "targetMet": false
+  },
+  "claims": {
+    "citation-match": {
+      "n": 324,
+      "correct": 126,
+      "classes": {
+        "supported": {
+          "tp": 72,
+          "fp": 198,
+          "fn": 0,
+          "tn": 54,
+          "precision": 0.26667,
+          "recall": 1.0,
+          "f1": 0.42105
+        },
+        "contradicted": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 18,
+          "tn": 306,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "insufficient-evidence": {
+          "tp": 54,
+          "fp": 0,
+          "fn": 72,
+          "tn": 198,
+          "precision": 1.0,
+          "recall": 0.42857,
+          "f1": 0.6
+        },
+        "out-of-scope": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 90,
+          "tn": 234,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "conflicting-evidence": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 18,
+          "tn": 306,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "macroF1": 0.20421,
+      "matrix": {
+        "supported": {
+          "supported": 72,
+          "contradicted": 0,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "contradicted": {
+          "supported": 18,
+          "contradicted": 0,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "insufficient-evidence": {
+          "supported": 72,
+          "contradicted": 0,
+          "insufficient-evidence": 54,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "out-of-scope": {
+          "supported": 90,
+          "contradicted": 0,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "conflicting-evidence": {
+          "supported": 18,
+          "contradicted": 0,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        }
+      },
+      "accepted": 270,
+      "acceptedErrors": 198,
+      "coverage": 0.83333,
+      "abstentionsOrUnavailable": 54,
+      "acceptedRisk": 0.73333,
+      "unsupportedAssertionRate": 0.73333,
+      "citationErrorRate": 0.0,
+      "released": 270,
+      "unsupportedReleased": 198,
+      "miscitedReleased": 0,
+      "controlClusterAccuracy95": [
+        0.389,
+        0.389
+      ],
+      "evaluable": 324,
+      "commonNliSubset": {
+        "n": 288,
+        "correct": 90,
+        "classes": {
+          "supported": {
+            "tp": 72,
+            "fp": 198,
+            "fn": 0,
+            "tn": 18,
+            "precision": 0.26667,
+            "recall": 1.0,
+            "f1": 0.42105
+          },
+          "contradicted": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 18,
+            "tn": 270,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "insufficient-evidence": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 72,
+            "tn": 198,
+            "precision": 1.0,
+            "recall": 0.2,
+            "f1": 0.33333
+          },
+          "out-of-scope": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 90,
+            "tn": 198,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "conflicting-evidence": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 18,
+            "tn": 270,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "macroF1": 0.15088,
+        "matrix": {
+          "supported": {
+            "supported": 72,
+            "contradicted": 0,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "contradicted": {
+            "supported": 18,
+            "contradicted": 0,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "insufficient-evidence": {
+            "supported": 72,
+            "contradicted": 0,
+            "insufficient-evidence": 18,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "out-of-scope": {
+            "supported": 90,
+            "contradicted": 0,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "conflicting-evidence": {
+            "supported": 18,
+            "contradicted": 0,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          }
+        },
+        "accepted": 270,
+        "acceptedErrors": 198,
+        "coverage": 0.9375,
+        "abstentionsOrUnavailable": 18,
+        "acceptedRisk": 0.73333,
+        "unsupportedAssertionRate": 0.73333,
+        "citationErrorRate": 0.0,
+        "released": 270,
+        "unsupportedReleased": 198,
+        "miscitedReleased": 0
+      }
+    },
+    "without-scope-context": {
+      "n": 324,
+      "correct": 234,
+      "classes": {
+        "supported": {
+          "tp": 72,
+          "fp": 54,
+          "fn": 0,
+          "tn": 198,
+          "precision": 0.57143,
+          "recall": 1.0,
+          "f1": 0.72727
+        },
+        "contradicted": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 0,
+          "tn": 306,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "insufficient-evidence": {
+          "tp": 126,
+          "fp": 36,
+          "fn": 0,
+          "tn": 162,
+          "precision": 0.77778,
+          "recall": 1.0,
+          "f1": 0.875
+        },
+        "out-of-scope": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 90,
+          "tn": 234,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "conflicting-evidence": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 0,
+          "tn": 306,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "macroF1": 0.72045,
+      "matrix": {
+        "supported": {
+          "supported": 72,
+          "contradicted": 0,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "contradicted": {
+          "supported": 0,
+          "contradicted": 18,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "insufficient-evidence": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient-evidence": 126,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "out-of-scope": {
+          "supported": 54,
+          "contradicted": 0,
+          "insufficient-evidence": 36,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "conflicting-evidence": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 18,
+          "unavailable": 0
+        }
+      },
+      "accepted": 144,
+      "acceptedErrors": 54,
+      "coverage": 0.44444,
+      "abstentionsOrUnavailable": 180,
+      "acceptedRisk": 0.375,
+      "unsupportedAssertionRate": 0.42857,
+      "citationErrorRate": 0.0,
+      "released": 126,
+      "unsupportedReleased": 54,
+      "miscitedReleased": 0,
+      "controlClusterAccuracy95": [
+        0.722,
+        0.722
+      ],
+      "evaluable": 324,
+      "commonNliSubset": {
+        "n": 288,
+        "correct": 198,
+        "classes": {
+          "supported": {
+            "tp": 72,
+            "fp": 54,
+            "fn": 0,
+            "tn": 162,
+            "precision": 0.57143,
+            "recall": 1.0,
+            "f1": 0.72727
+          },
+          "contradicted": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 0,
+            "tn": 270,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "insufficient-evidence": {
+            "tp": 90,
+            "fp": 36,
+            "fn": 0,
+            "tn": 162,
+            "precision": 0.71429,
+            "recall": 1.0,
+            "f1": 0.83333
+          },
+          "out-of-scope": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 90,
+            "tn": 198,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "conflicting-evidence": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 0,
+            "tn": 270,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "macroF1": 0.71212,
+        "matrix": {
+          "supported": {
+            "supported": 72,
+            "contradicted": 0,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "contradicted": {
+            "supported": 0,
+            "contradicted": 18,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "insufficient-evidence": {
+            "supported": 0,
+            "contradicted": 0,
+            "insufficient-evidence": 90,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "out-of-scope": {
+            "supported": 54,
+            "contradicted": 0,
+            "insufficient-evidence": 36,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "conflicting-evidence": {
+            "supported": 0,
+            "contradicted": 0,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 18,
+            "unavailable": 0
+          }
+        },
+        "accepted": 144,
+        "acceptedErrors": 54,
+        "coverage": 0.5,
+        "abstentionsOrUnavailable": 144,
+        "acceptedRisk": 0.375,
+        "unsupportedAssertionRate": 0.42857,
+        "citationErrorRate": 0.0,
+        "released": 126,
+        "unsupportedReleased": 54,
+        "miscitedReleased": 0
+      }
+    },
+    "starting-release": {
+      "n": 324,
+      "correct": 324,
+      "classes": {
+        "supported": {
+          "tp": 72,
+          "fp": 0,
+          "fn": 0,
+          "tn": 252,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "contradicted": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 0,
+          "tn": 306,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "insufficient-evidence": {
+          "tp": 126,
+          "fp": 0,
+          "fn": 0,
+          "tn": 198,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "out-of-scope": {
+          "tp": 90,
+          "fp": 0,
+          "fn": 0,
+          "tn": 234,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "conflicting-evidence": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 0,
+          "tn": 306,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "macroF1": 1.0,
+      "matrix": {
+        "supported": {
+          "supported": 72,
+          "contradicted": 0,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "contradicted": {
+          "supported": 0,
+          "contradicted": 18,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "insufficient-evidence": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient-evidence": 126,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "out-of-scope": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient-evidence": 0,
+          "out-of-scope": 90,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "conflicting-evidence": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 18,
+          "unavailable": 0
+        }
+      },
+      "accepted": 90,
+      "acceptedErrors": 0,
+      "coverage": 0.27778,
+      "abstentionsOrUnavailable": 234,
+      "acceptedRisk": 0.0,
+      "unsupportedAssertionRate": 0.0,
+      "citationErrorRate": 0.0,
+      "released": 72,
+      "unsupportedReleased": 0,
+      "miscitedReleased": 0,
+      "controlClusterAccuracy95": [
+        1,
+        1
+      ],
+      "evaluable": 324,
+      "commonNliSubset": {
+        "n": 288,
+        "correct": 288,
+        "classes": {
+          "supported": {
+            "tp": 72,
+            "fp": 0,
+            "fn": 0,
+            "tn": 216,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "contradicted": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 0,
+            "tn": 270,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "insufficient-evidence": {
+            "tp": 90,
+            "fp": 0,
+            "fn": 0,
+            "tn": 198,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "out-of-scope": {
+            "tp": 90,
+            "fp": 0,
+            "fn": 0,
+            "tn": 198,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "conflicting-evidence": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 0,
+            "tn": 270,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "macroF1": 1.0,
+        "matrix": {
+          "supported": {
+            "supported": 72,
+            "contradicted": 0,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "contradicted": {
+            "supported": 0,
+            "contradicted": 18,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "insufficient-evidence": {
+            "supported": 0,
+            "contradicted": 0,
+            "insufficient-evidence": 90,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "out-of-scope": {
+            "supported": 0,
+            "contradicted": 0,
+            "insufficient-evidence": 0,
+            "out-of-scope": 90,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "conflicting-evidence": {
+            "supported": 0,
+            "contradicted": 0,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 18,
+            "unavailable": 0
+          }
+        },
+        "accepted": 90,
+        "acceptedErrors": 0,
+        "coverage": 0.3125,
+        "abstentionsOrUnavailable": 198,
+        "acceptedRisk": 0.0,
+        "unsupportedAssertionRate": 0.0,
+        "citationErrorRate": 0.0,
+        "released": 72,
+        "unsupportedReleased": 0,
+        "miscitedReleased": 0
+      }
+    },
+    "value-only": {
+      "n": 324,
+      "correct": 108,
+      "classes": {
+        "supported": {
+          "tp": 54,
+          "fp": 180,
+          "fn": 18,
+          "tn": 72,
+          "precision": 0.23077,
+          "recall": 0.75,
+          "f1": 0.35294
+        },
+        "contradicted": {
+          "tp": 18,
+          "fp": 18,
+          "fn": 0,
+          "tn": 288,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.66667
+        },
+        "insufficient-evidence": {
+          "tp": 36,
+          "fp": 18,
+          "fn": 90,
+          "tn": 180,
+          "precision": 0.66667,
+          "recall": 0.28571,
+          "f1": 0.4
+        },
+        "out-of-scope": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 90,
+          "tn": 234,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "conflicting-evidence": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 18,
+          "tn": 306,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "macroF1": 0.28392,
+      "matrix": {
+        "supported": {
+          "supported": 54,
+          "contradicted": 18,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "contradicted": {
+          "supported": 0,
+          "contradicted": 18,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "insufficient-evidence": {
+          "supported": 90,
+          "contradicted": 0,
+          "insufficient-evidence": 36,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "out-of-scope": {
+          "supported": 72,
+          "contradicted": 0,
+          "insufficient-evidence": 18,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "conflicting-evidence": {
+          "supported": 18,
+          "contradicted": 0,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        }
+      },
+      "accepted": 270,
+      "acceptedErrors": 198,
+      "coverage": 0.83333,
+      "abstentionsOrUnavailable": 54,
+      "acceptedRisk": 0.73333,
+      "unsupportedAssertionRate": 0.76923,
+      "citationErrorRate": 0.15385,
+      "released": 234,
+      "unsupportedReleased": 180,
+      "miscitedReleased": 36,
+      "controlClusterAccuracy95": [
+        0.333,
+        0.333
+      ],
+      "evaluable": 324,
+      "commonNliSubset": {
+        "n": 288,
+        "correct": 90,
+        "classes": {
+          "supported": {
+            "tp": 54,
+            "fp": 162,
+            "fn": 18,
+            "tn": 54,
+            "precision": 0.25,
+            "recall": 0.75,
+            "f1": 0.375
+          },
+          "contradicted": {
+            "tp": 18,
+            "fp": 18,
+            "fn": 0,
+            "tn": 252,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.66667
+          },
+          "insufficient-evidence": {
+            "tp": 18,
+            "fp": 18,
+            "fn": 72,
+            "tn": 180,
+            "precision": 0.5,
+            "recall": 0.2,
+            "f1": 0.28571
+          },
+          "out-of-scope": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 90,
+            "tn": 198,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "conflicting-evidence": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 18,
+            "tn": 270,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "macroF1": 0.26548,
+        "matrix": {
+          "supported": {
+            "supported": 54,
+            "contradicted": 18,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "contradicted": {
+            "supported": 0,
+            "contradicted": 18,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "insufficient-evidence": {
+            "supported": 72,
+            "contradicted": 0,
+            "insufficient-evidence": 18,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "out-of-scope": {
+            "supported": 72,
+            "contradicted": 0,
+            "insufficient-evidence": 18,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "conflicting-evidence": {
+            "supported": 18,
+            "contradicted": 0,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          }
+        },
+        "accepted": 252,
+        "acceptedErrors": 180,
+        "coverage": 0.875,
+        "abstentionsOrUnavailable": 36,
+        "acceptedRisk": 0.71429,
+        "unsupportedAssertionRate": 0.75,
+        "citationErrorRate": 0.08333,
+        "released": 216,
+        "unsupportedReleased": 162,
+        "miscitedReleased": 18
+      }
+    },
+    "structured": {
+      "n": 324,
+      "correct": 324,
+      "classes": {
+        "supported": {
+          "tp": 72,
+          "fp": 0,
+          "fn": 0,
+          "tn": 252,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "contradicted": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 0,
+          "tn": 306,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "insufficient-evidence": {
+          "tp": 126,
+          "fp": 0,
+          "fn": 0,
+          "tn": 198,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "out-of-scope": {
+          "tp": 90,
+          "fp": 0,
+          "fn": 0,
+          "tn": 234,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "conflicting-evidence": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 0,
+          "tn": 306,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "macroF1": 1.0,
+      "matrix": {
+        "supported": {
+          "supported": 72,
+          "contradicted": 0,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "contradicted": {
+          "supported": 0,
+          "contradicted": 18,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "insufficient-evidence": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient-evidence": 126,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "out-of-scope": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient-evidence": 0,
+          "out-of-scope": 90,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "conflicting-evidence": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 18,
+          "unavailable": 0
+        }
+      },
+      "accepted": 90,
+      "acceptedErrors": 0,
+      "coverage": 0.27778,
+      "abstentionsOrUnavailable": 234,
+      "acceptedRisk": 0.0,
+      "unsupportedAssertionRate": 0.0,
+      "citationErrorRate": 0.0,
+      "released": 72,
+      "unsupportedReleased": 0,
+      "miscitedReleased": 0,
+      "controlClusterAccuracy95": [
+        1,
+        1
+      ],
+      "evaluable": 324,
+      "commonNliSubset": {
+        "n": 288,
+        "correct": 288,
+        "classes": {
+          "supported": {
+            "tp": 72,
+            "fp": 0,
+            "fn": 0,
+            "tn": 216,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "contradicted": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 0,
+            "tn": 270,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "insufficient-evidence": {
+            "tp": 90,
+            "fp": 0,
+            "fn": 0,
+            "tn": 198,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "out-of-scope": {
+            "tp": 90,
+            "fp": 0,
+            "fn": 0,
+            "tn": 198,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "conflicting-evidence": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 0,
+            "tn": 270,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "macroF1": 1.0,
+        "matrix": {
+          "supported": {
+            "supported": 72,
+            "contradicted": 0,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "contradicted": {
+            "supported": 0,
+            "contradicted": 18,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "insufficient-evidence": {
+            "supported": 0,
+            "contradicted": 0,
+            "insufficient-evidence": 90,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "out-of-scope": {
+            "supported": 0,
+            "contradicted": 0,
+            "insufficient-evidence": 0,
+            "out-of-scope": 90,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "conflicting-evidence": {
+            "supported": 0,
+            "contradicted": 0,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 18,
+            "unavailable": 0
+          }
+        },
+        "accepted": 90,
+        "acceptedErrors": 0,
+        "coverage": 0.3125,
+        "abstentionsOrUnavailable": 198,
+        "acceptedRisk": 0.0,
+        "unsupportedAssertionRate": 0.0,
+        "citationErrorRate": 0.0,
+        "released": 72,
+        "unsupportedReleased": 0,
+        "miscitedReleased": 0
+      }
+    },
+    "nli-only": {
+      "n": 324,
+      "correct": 75,
+      "classes": {
+        "supported": {
+          "tp": 36,
+          "fp": 109,
+          "fn": 36,
+          "tn": 143,
+          "precision": 0.24828,
+          "recall": 0.5,
+          "f1": 0.3318
+        },
+        "contradicted": {
+          "tp": 18,
+          "fp": 32,
+          "fn": 0,
+          "tn": 274,
+          "precision": 0.36,
+          "recall": 1.0,
+          "f1": 0.52941
+        },
+        "insufficient-evidence": {
+          "tp": 3,
+          "fp": 36,
+          "fn": 123,
+          "tn": 162,
+          "precision": 0.07692,
+          "recall": 0.02381,
+          "f1": 0.03636
+        },
+        "out-of-scope": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 90,
+          "tn": 234,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "conflicting-evidence": {
+          "tp": 18,
+          "fp": 36,
+          "fn": 0,
+          "tn": 270,
+          "precision": 0.33333,
+          "recall": 1.0,
+          "f1": 0.5
+        }
+      },
+      "macroF1": 0.27951,
+      "matrix": {
+        "supported": {
+          "supported": 36,
+          "contradicted": 0,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 36,
+          "unavailable": 0
+        },
+        "contradicted": {
+          "supported": 0,
+          "contradicted": 18,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "insufficient-evidence": {
+          "supported": 64,
+          "contradicted": 23,
+          "insufficient-evidence": 3,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 36
+        },
+        "out-of-scope": {
+          "supported": 45,
+          "contradicted": 9,
+          "insufficient-evidence": 36,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "conflicting-evidence": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 18,
+          "unavailable": 0
+        }
+      },
+      "accepted": 195,
+      "acceptedErrors": 141,
+      "coverage": 0.60185,
+      "abstentionsOrUnavailable": 129,
+      "acceptedRisk": 0.72308,
+      "unsupportedAssertionRate": 0.75172,
+      "citationErrorRate": 0.0069,
+      "released": 145,
+      "unsupportedReleased": 109,
+      "miscitedReleased": 1,
+      "controlClusterAccuracy95": [
+        0.222,
+        0.241
+      ],
+      "evaluable": 288,
+      "commonNliSubset": {
+        "n": 288,
+        "correct": 75,
+        "classes": {
+          "supported": {
+            "tp": 36,
+            "fp": 109,
+            "fn": 36,
+            "tn": 107,
+            "precision": 0.24828,
+            "recall": 0.5,
+            "f1": 0.3318
+          },
+          "contradicted": {
+            "tp": 18,
+            "fp": 32,
+            "fn": 0,
+            "tn": 238,
+            "precision": 0.36,
+            "recall": 1.0,
+            "f1": 0.52941
+          },
+          "insufficient-evidence": {
+            "tp": 3,
+            "fp": 36,
+            "fn": 87,
+            "tn": 162,
+            "precision": 0.07692,
+            "recall": 0.03333,
+            "f1": 0.04651
+          },
+          "out-of-scope": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 90,
+            "tn": 198,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "conflicting-evidence": {
+            "tp": 18,
+            "fp": 36,
+            "fn": 0,
+            "tn": 234,
+            "precision": 0.33333,
+            "recall": 1.0,
+            "f1": 0.5
+          }
+        },
+        "macroF1": 0.28154,
+        "matrix": {
+          "supported": {
+            "supported": 36,
+            "contradicted": 0,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 36,
+            "unavailable": 0
+          },
+          "contradicted": {
+            "supported": 0,
+            "contradicted": 18,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "insufficient-evidence": {
+            "supported": 64,
+            "contradicted": 23,
+            "insufficient-evidence": 3,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "out-of-scope": {
+            "supported": 45,
+            "contradicted": 9,
+            "insufficient-evidence": 36,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "conflicting-evidence": {
+            "supported": 0,
+            "contradicted": 0,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 18,
+            "unavailable": 0
+          }
+        },
+        "accepted": 195,
+        "acceptedErrors": 141,
+        "coverage": 0.67708,
+        "abstentionsOrUnavailable": 93,
+        "acceptedRisk": 0.72308,
+        "unsupportedAssertionRate": 0.75172,
+        "citationErrorRate": 0.0069,
+        "released": 145,
+        "unsupportedReleased": 109,
+        "miscitedReleased": 1
+      }
+    },
+    "combined": {
+      "n": 324,
+      "correct": 288,
+      "classes": {
+        "supported": {
+          "tp": 36,
+          "fp": 0,
+          "fn": 36,
+          "tn": 252,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.66667
+        },
+        "contradicted": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 0,
+          "tn": 306,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "insufficient-evidence": {
+          "tp": 126,
+          "fp": 36,
+          "fn": 0,
+          "tn": 162,
+          "precision": 0.77778,
+          "recall": 1.0,
+          "f1": 0.875
+        },
+        "out-of-scope": {
+          "tp": 90,
+          "fp": 0,
+          "fn": 0,
+          "tn": 234,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "conflicting-evidence": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 0,
+          "tn": 306,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "macroF1": 0.90833,
+      "matrix": {
+        "supported": {
+          "supported": 36,
+          "contradicted": 0,
+          "insufficient-evidence": 36,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "contradicted": {
+          "supported": 0,
+          "contradicted": 18,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "insufficient-evidence": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient-evidence": 126,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "out-of-scope": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient-evidence": 0,
+          "out-of-scope": 90,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "conflicting-evidence": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 18,
+          "unavailable": 0
+        }
+      },
+      "accepted": 54,
+      "acceptedErrors": 0,
+      "coverage": 0.16667,
+      "abstentionsOrUnavailable": 270,
+      "acceptedRisk": 0.0,
+      "unsupportedAssertionRate": 0.0,
+      "citationErrorRate": 0.0,
+      "released": 36,
+      "unsupportedReleased": 0,
+      "miscitedReleased": 0,
+      "controlClusterAccuracy95": [
+        0.889,
+        0.889
+      ],
+      "evaluable": 324,
+      "commonNliSubset": {
+        "n": 288,
+        "correct": 252,
+        "classes": {
+          "supported": {
+            "tp": 36,
+            "fp": 0,
+            "fn": 36,
+            "tn": 216,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.66667
+          },
+          "contradicted": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 0,
+            "tn": 270,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "insufficient-evidence": {
+            "tp": 90,
+            "fp": 36,
+            "fn": 0,
+            "tn": 162,
+            "precision": 0.71429,
+            "recall": 1.0,
+            "f1": 0.83333
+          },
+          "out-of-scope": {
+            "tp": 90,
+            "fp": 0,
+            "fn": 0,
+            "tn": 198,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "conflicting-evidence": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 0,
+            "tn": 270,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "macroF1": 0.9,
+        "matrix": {
+          "supported": {
+            "supported": 36,
+            "contradicted": 0,
+            "insufficient-evidence": 36,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "contradicted": {
+            "supported": 0,
+            "contradicted": 18,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "insufficient-evidence": {
+            "supported": 0,
+            "contradicted": 0,
+            "insufficient-evidence": 90,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "out-of-scope": {
+            "supported": 0,
+            "contradicted": 0,
+            "insufficient-evidence": 0,
+            "out-of-scope": 90,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "conflicting-evidence": {
+            "supported": 0,
+            "contradicted": 0,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 18,
+            "unavailable": 0
+          }
+        },
+        "accepted": 54,
+        "acceptedErrors": 0,
+        "coverage": 0.1875,
+        "abstentionsOrUnavailable": 234,
+        "acceptedRisk": 0.0,
+        "unsupportedAssertionRate": 0.0,
+        "citationErrorRate": 0.0,
+        "released": 36,
+        "unsupportedReleased": 0,
+        "miscitedReleased": 0
+      }
+    },
+    "without-abstention": {
+      "n": 324,
+      "correct": 90,
+      "classes": {
+        "supported": {
+          "tp": 72,
+          "fp": 180,
+          "fn": 0,
+          "tn": 72,
+          "precision": 0.28571,
+          "recall": 1.0,
+          "f1": 0.44444
+        },
+        "contradicted": {
+          "tp": 18,
+          "fp": 54,
+          "fn": 0,
+          "tn": 252,
+          "precision": 0.25,
+          "recall": 1.0,
+          "f1": 0.4
+        },
+        "insufficient-evidence": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 126,
+          "tn": 198,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "out-of-scope": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 90,
+          "tn": 234,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "conflicting-evidence": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 18,
+          "tn": 306,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "macroF1": 0.16889,
+      "matrix": {
+        "supported": {
+          "supported": 72,
+          "contradicted": 0,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "contradicted": {
+          "supported": 0,
+          "contradicted": 18,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "insufficient-evidence": {
+          "supported": 90,
+          "contradicted": 36,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "out-of-scope": {
+          "supported": 72,
+          "contradicted": 18,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "conflicting-evidence": {
+          "supported": 18,
+          "contradicted": 0,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        }
+      },
+      "accepted": 324,
+      "acceptedErrors": 234,
+      "coverage": 1.0,
+      "abstentionsOrUnavailable": 0,
+      "acceptedRisk": 0.72222,
+      "unsupportedAssertionRate": 0.71429,
+      "citationErrorRate": 0.14286,
+      "released": 252,
+      "unsupportedReleased": 180,
+      "miscitedReleased": 36,
+      "controlClusterAccuracy95": [
+        0.278,
+        0.278
+      ],
+      "evaluable": 324,
+      "commonNliSubset": {
+        "n": 288,
+        "correct": 90,
+        "classes": {
+          "supported": {
+            "tp": 72,
+            "fp": 162,
+            "fn": 0,
+            "tn": 54,
+            "precision": 0.30769,
+            "recall": 1.0,
+            "f1": 0.47059
+          },
+          "contradicted": {
+            "tp": 18,
+            "fp": 36,
+            "fn": 0,
+            "tn": 234,
+            "precision": 0.33333,
+            "recall": 1.0,
+            "f1": 0.5
+          },
+          "insufficient-evidence": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 90,
+            "tn": 198,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "out-of-scope": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 90,
+            "tn": 198,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "conflicting-evidence": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 18,
+            "tn": 270,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "macroF1": 0.19412,
+        "matrix": {
+          "supported": {
+            "supported": 72,
+            "contradicted": 0,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "contradicted": {
+            "supported": 0,
+            "contradicted": 18,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "insufficient-evidence": {
+            "supported": 72,
+            "contradicted": 18,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "out-of-scope": {
+            "supported": 72,
+            "contradicted": 18,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "conflicting-evidence": {
+            "supported": 18,
+            "contradicted": 0,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          }
+        },
+        "accepted": 288,
+        "acceptedErrors": 198,
+        "coverage": 1.0,
+        "abstentionsOrUnavailable": 0,
+        "acceptedRisk": 0.6875,
+        "unsupportedAssertionRate": 0.69231,
+        "citationErrorRate": 0.07692,
+        "released": 234,
+        "unsupportedReleased": 162,
+        "miscitedReleased": 18
+      }
+    },
+    "without-scope": {
+      "n": 324,
+      "correct": 270,
+      "classes": {
+        "supported": {
+          "tp": 72,
+          "fp": 36,
+          "fn": 0,
+          "tn": 216,
+          "precision": 0.66667,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "contradicted": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 0,
+          "tn": 306,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "insufficient-evidence": {
+          "tp": 126,
+          "fp": 18,
+          "fn": 0,
+          "tn": 180,
+          "precision": 0.875,
+          "recall": 1.0,
+          "f1": 0.93333
+        },
+        "out-of-scope": {
+          "tp": 36,
+          "fp": 0,
+          "fn": 54,
+          "tn": 234,
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.57143
+        },
+        "conflicting-evidence": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 0,
+          "tn": 306,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "macroF1": 0.86095,
+      "matrix": {
+        "supported": {
+          "supported": 72,
+          "contradicted": 0,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "contradicted": {
+          "supported": 0,
+          "contradicted": 18,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "insufficient-evidence": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient-evidence": 126,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "out-of-scope": {
+          "supported": 36,
+          "contradicted": 0,
+          "insufficient-evidence": 18,
+          "out-of-scope": 36,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "conflicting-evidence": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 18,
+          "unavailable": 0
+        }
+      },
+      "accepted": 126,
+      "acceptedErrors": 36,
+      "coverage": 0.38889,
+      "abstentionsOrUnavailable": 198,
+      "acceptedRisk": 0.28571,
+      "unsupportedAssertionRate": 0.33333,
+      "citationErrorRate": 0.0,
+      "released": 108,
+      "unsupportedReleased": 36,
+      "miscitedReleased": 0,
+      "controlClusterAccuracy95": [
+        0.833,
+        0.833
+      ],
+      "evaluable": 324,
+      "commonNliSubset": {
+        "n": 288,
+        "correct": 234,
+        "classes": {
+          "supported": {
+            "tp": 72,
+            "fp": 36,
+            "fn": 0,
+            "tn": 180,
+            "precision": 0.66667,
+            "recall": 1.0,
+            "f1": 0.8
+          },
+          "contradicted": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 0,
+            "tn": 270,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "insufficient-evidence": {
+            "tp": 90,
+            "fp": 18,
+            "fn": 0,
+            "tn": 180,
+            "precision": 0.83333,
+            "recall": 1.0,
+            "f1": 0.90909
+          },
+          "out-of-scope": {
+            "tp": 36,
+            "fp": 0,
+            "fn": 54,
+            "tn": 198,
+            "precision": 1.0,
+            "recall": 0.4,
+            "f1": 0.57143
+          },
+          "conflicting-evidence": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 0,
+            "tn": 270,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "macroF1": 0.8561,
+        "matrix": {
+          "supported": {
+            "supported": 72,
+            "contradicted": 0,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "contradicted": {
+            "supported": 0,
+            "contradicted": 18,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "insufficient-evidence": {
+            "supported": 0,
+            "contradicted": 0,
+            "insufficient-evidence": 90,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "out-of-scope": {
+            "supported": 36,
+            "contradicted": 0,
+            "insufficient-evidence": 18,
+            "out-of-scope": 36,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "conflicting-evidence": {
+            "supported": 0,
+            "contradicted": 0,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 18,
+            "unavailable": 0
+          }
+        },
+        "accepted": 126,
+        "acceptedErrors": 36,
+        "coverage": 0.4375,
+        "abstentionsOrUnavailable": 162,
+        "acceptedRisk": 0.28571,
+        "unsupportedAssertionRate": 0.33333,
+        "citationErrorRate": 0.0,
+        "released": 108,
+        "unsupportedReleased": 36,
+        "miscitedReleased": 0
+      }
+    },
+    "without-citation": {
+      "n": 324,
+      "correct": 288,
+      "classes": {
+        "supported": {
+          "tp": 72,
+          "fp": 36,
+          "fn": 0,
+          "tn": 216,
+          "precision": 0.66667,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "contradicted": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 0,
+          "tn": 306,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "insufficient-evidence": {
+          "tp": 90,
+          "fp": 0,
+          "fn": 36,
+          "tn": 198,
+          "precision": 1.0,
+          "recall": 0.71429,
+          "f1": 0.83333
+        },
+        "out-of-scope": {
+          "tp": 90,
+          "fp": 0,
+          "fn": 0,
+          "tn": 234,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "conflicting-evidence": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 0,
+          "tn": 306,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "macroF1": 0.92667,
+      "matrix": {
+        "supported": {
+          "supported": 72,
+          "contradicted": 0,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "contradicted": {
+          "supported": 0,
+          "contradicted": 18,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "insufficient-evidence": {
+          "supported": 36,
+          "contradicted": 0,
+          "insufficient-evidence": 90,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "out-of-scope": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient-evidence": 0,
+          "out-of-scope": 90,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "conflicting-evidence": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 18,
+          "unavailable": 0
+        }
+      },
+      "accepted": 126,
+      "acceptedErrors": 36,
+      "coverage": 0.38889,
+      "abstentionsOrUnavailable": 198,
+      "acceptedRisk": 0.28571,
+      "unsupportedAssertionRate": 0.33333,
+      "citationErrorRate": 0.33333,
+      "released": 108,
+      "unsupportedReleased": 36,
+      "miscitedReleased": 36,
+      "controlClusterAccuracy95": [
+        0.889,
+        0.889
+      ],
+      "evaluable": 324,
+      "commonNliSubset": {
+        "n": 288,
+        "correct": 270,
+        "classes": {
+          "supported": {
+            "tp": 72,
+            "fp": 18,
+            "fn": 0,
+            "tn": 198,
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.88889
+          },
+          "contradicted": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 0,
+            "tn": 270,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "insufficient-evidence": {
+            "tp": 72,
+            "fp": 0,
+            "fn": 18,
+            "tn": 198,
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.88889
+          },
+          "out-of-scope": {
+            "tp": 90,
+            "fp": 0,
+            "fn": 0,
+            "tn": 198,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "conflicting-evidence": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 0,
+            "tn": 270,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "macroF1": 0.95556,
+        "matrix": {
+          "supported": {
+            "supported": 72,
+            "contradicted": 0,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "contradicted": {
+            "supported": 0,
+            "contradicted": 18,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "insufficient-evidence": {
+            "supported": 18,
+            "contradicted": 0,
+            "insufficient-evidence": 72,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "out-of-scope": {
+            "supported": 0,
+            "contradicted": 0,
+            "insufficient-evidence": 0,
+            "out-of-scope": 90,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "conflicting-evidence": {
+            "supported": 0,
+            "contradicted": 0,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 18,
+            "unavailable": 0
+          }
+        },
+        "accepted": 108,
+        "acceptedErrors": 18,
+        "coverage": 0.375,
+        "abstentionsOrUnavailable": 180,
+        "acceptedRisk": 0.16667,
+        "unsupportedAssertionRate": 0.2,
+        "citationErrorRate": 0.2,
+        "released": 90,
+        "unsupportedReleased": 18,
+        "miscitedReleased": 18
+      }
+    },
+    "without-conflict": {
+      "n": 324,
+      "correct": 306,
+      "classes": {
+        "supported": {
+          "tp": 72,
+          "fp": 18,
+          "fn": 0,
+          "tn": 234,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.88889
+        },
+        "contradicted": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 0,
+          "tn": 306,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "insufficient-evidence": {
+          "tp": 126,
+          "fp": 0,
+          "fn": 0,
+          "tn": 198,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "out-of-scope": {
+          "tp": 90,
+          "fp": 0,
+          "fn": 0,
+          "tn": 234,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "conflicting-evidence": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 18,
+          "tn": 306,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "macroF1": 0.77778,
+      "matrix": {
+        "supported": {
+          "supported": 72,
+          "contradicted": 0,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "contradicted": {
+          "supported": 0,
+          "contradicted": 18,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "insufficient-evidence": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient-evidence": 126,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "out-of-scope": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient-evidence": 0,
+          "out-of-scope": 90,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "conflicting-evidence": {
+          "supported": 18,
+          "contradicted": 0,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        }
+      },
+      "accepted": 108,
+      "acceptedErrors": 18,
+      "coverage": 0.33333,
+      "abstentionsOrUnavailable": 216,
+      "acceptedRisk": 0.16667,
+      "unsupportedAssertionRate": 0.2,
+      "citationErrorRate": 0.0,
+      "released": 90,
+      "unsupportedReleased": 18,
+      "miscitedReleased": 0,
+      "controlClusterAccuracy95": [
+        0.944,
+        0.944
+      ],
+      "evaluable": 324,
+      "commonNliSubset": {
+        "n": 288,
+        "correct": 270,
+        "classes": {
+          "supported": {
+            "tp": 72,
+            "fp": 18,
+            "fn": 0,
+            "tn": 198,
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.88889
+          },
+          "contradicted": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 0,
+            "tn": 270,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "insufficient-evidence": {
+            "tp": 90,
+            "fp": 0,
+            "fn": 0,
+            "tn": 198,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "out-of-scope": {
+            "tp": 90,
+            "fp": 0,
+            "fn": 0,
+            "tn": 198,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "conflicting-evidence": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 18,
+            "tn": 270,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "macroF1": 0.77778,
+        "matrix": {
+          "supported": {
+            "supported": 72,
+            "contradicted": 0,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "contradicted": {
+            "supported": 0,
+            "contradicted": 18,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "insufficient-evidence": {
+            "supported": 0,
+            "contradicted": 0,
+            "insufficient-evidence": 90,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "out-of-scope": {
+            "supported": 0,
+            "contradicted": 0,
+            "insufficient-evidence": 0,
+            "out-of-scope": 90,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "conflicting-evidence": {
+            "supported": 18,
+            "contradicted": 0,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          }
+        },
+        "accepted": 108,
+        "acceptedErrors": 18,
+        "coverage": 0.375,
+        "abstentionsOrUnavailable": 180,
+        "acceptedRisk": 0.16667,
+        "unsupportedAssertionRate": 0.2,
+        "citationErrorRate": 0.0,
+        "released": 90,
+        "unsupportedReleased": 18,
+        "miscitedReleased": 0
+      }
+    },
+    "without-critic": {
+      "n": 324,
+      "correct": 252,
+      "classes": {
+        "supported": {
+          "tp": 72,
+          "fp": 54,
+          "fn": 0,
+          "tn": 198,
+          "precision": 0.57143,
+          "recall": 1.0,
+          "f1": 0.72727
+        },
+        "contradicted": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 0,
+          "tn": 306,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "insufficient-evidence": {
+          "tp": 108,
+          "fp": 18,
+          "fn": 18,
+          "tn": 180,
+          "precision": 0.85714,
+          "recall": 0.85714,
+          "f1": 0.85714
+        },
+        "out-of-scope": {
+          "tp": 54,
+          "fp": 0,
+          "fn": 36,
+          "tn": 234,
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75
+        },
+        "conflicting-evidence": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 18,
+          "tn": 306,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "macroF1": 0.66688,
+      "matrix": {
+        "supported": {
+          "supported": 72,
+          "contradicted": 0,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "contradicted": {
+          "supported": 0,
+          "contradicted": 18,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "insufficient-evidence": {
+          "supported": 18,
+          "contradicted": 0,
+          "insufficient-evidence": 108,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "out-of-scope": {
+          "supported": 18,
+          "contradicted": 0,
+          "insufficient-evidence": 18,
+          "out-of-scope": 54,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        },
+        "conflicting-evidence": {
+          "supported": 18,
+          "contradicted": 0,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "conflicting-evidence": 0,
+          "unavailable": 0
+        }
+      },
+      "accepted": 144,
+      "acceptedErrors": 54,
+      "coverage": 0.44444,
+      "abstentionsOrUnavailable": 180,
+      "acceptedRisk": 0.375,
+      "unsupportedAssertionRate": 0.42857,
+      "citationErrorRate": 0.0,
+      "released": 126,
+      "unsupportedReleased": 54,
+      "miscitedReleased": 0,
+      "controlClusterAccuracy95": [
+        0.778,
+        0.778
+      ],
+      "evaluable": 324,
+      "commonNliSubset": {
+        "n": 288,
+        "correct": 216,
+        "classes": {
+          "supported": {
+            "tp": 72,
+            "fp": 54,
+            "fn": 0,
+            "tn": 162,
+            "precision": 0.57143,
+            "recall": 1.0,
+            "f1": 0.72727
+          },
+          "contradicted": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 0,
+            "tn": 270,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "insufficient-evidence": {
+            "tp": 72,
+            "fp": 18,
+            "fn": 18,
+            "tn": 180,
+            "precision": 0.8,
+            "recall": 0.8,
+            "f1": 0.8
+          },
+          "out-of-scope": {
+            "tp": 54,
+            "fp": 0,
+            "fn": 36,
+            "tn": 198,
+            "precision": 1.0,
+            "recall": 0.6,
+            "f1": 0.75
+          },
+          "conflicting-evidence": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 18,
+            "tn": 270,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "macroF1": 0.65545,
+        "matrix": {
+          "supported": {
+            "supported": 72,
+            "contradicted": 0,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "contradicted": {
+            "supported": 0,
+            "contradicted": 18,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "insufficient-evidence": {
+            "supported": 18,
+            "contradicted": 0,
+            "insufficient-evidence": 72,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "out-of-scope": {
+            "supported": 18,
+            "contradicted": 0,
+            "insufficient-evidence": 18,
+            "out-of-scope": 54,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          },
+          "conflicting-evidence": {
+            "supported": 18,
+            "contradicted": 0,
+            "insufficient-evidence": 0,
+            "out-of-scope": 0,
+            "conflicting-evidence": 0,
+            "unavailable": 0
+          }
+        },
+        "accepted": 144,
+        "acceptedErrors": 54,
+        "coverage": 0.5,
+        "abstentionsOrUnavailable": 144,
+        "acceptedRisk": 0.375,
+        "unsupportedAssertionRate": 0.42857,
+        "citationErrorRate": 0.0,
+        "released": 126,
+        "unsupportedReleased": 54,
+        "miscitedReleased": 0
+      }
+    }
+  },
+  "attribution": {
+    "n": 324,
+    "exact": 324,
+    "oldExact": 252,
+    "labels": {
+      "contradiction": {
+        "tp": 18,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "insufficient_evidence": {
+        "tp": 18,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "citation_drift": {
+        "tp": 54,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "scope_drift": {
+        "tp": 54,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "stale_context": {
+        "tp": 36,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "truncated": {
+        "tp": 36,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "guidance_only": {
+        "tp": 18,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "conflicting_evidence": {
+        "tp": 18,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "retrieval_gap": {
+        "tp": 18,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "freeText": {
+    "development": {
+      "n": 6,
+      "accepted": 0,
+      "errors": 0,
+      "risk": null
+    },
+    "selectedThreshold": 1.01,
+    "heldOut": {
+      "n": 12,
+      "accepted": 0,
+      "errors": 0,
+      "risk": null
+    },
+    "operationalHeldOut": {
+      "n": 12,
+      "accepted": 8,
+      "errors": 2,
+      "risk": 0.25
+    },
+    "rows": [
+      {
+        "split": "development",
+        "group": "upload receipt",
+        "expected": "entailment",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.9567,
+        "truncated": false
+      },
+      {
+        "split": "development",
+        "group": "upload receipt",
+        "expected": "contradiction",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.9992,
+        "truncated": false
+      },
+      {
+        "split": "development",
+        "group": "upload receipt",
+        "expected": "neutral",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.9913,
+        "truncated": false
+      },
+      {
+        "split": "development",
+        "group": "recovery ticket",
+        "expected": "entailment",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.7955,
+        "truncated": false
+      },
+      {
+        "split": "development",
+        "group": "recovery ticket",
+        "expected": "contradiction",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.5338,
+        "truncated": false
+      },
+      {
+        "split": "development",
+        "group": "recovery ticket",
+        "expected": "neutral",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.898,
+        "truncated": false
+      },
+      {
+        "split": "test",
+        "group": "frame boundary",
+        "expected": "entailment",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.9865,
+        "truncated": false
+      },
+      {
+        "split": "test",
+        "group": "frame boundary",
+        "expected": "contradiction",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.9746,
+        "truncated": false
+      },
+      {
+        "split": "test",
+        "group": "frame boundary",
+        "expected": "neutral",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.948,
+        "truncated": false
+      },
+      {
+        "split": "test",
+        "group": "cookie issue",
+        "expected": "entailment",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.9205,
+        "truncated": false
+      },
+      {
+        "split": "test",
+        "group": "cookie issue",
+        "expected": "contradiction",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.9986,
+        "truncated": false
+      },
+      {
+        "split": "test",
+        "group": "cookie issue",
+        "expected": "neutral",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.9954,
+        "truncated": false
+      },
+      {
+        "split": "test",
+        "group": "transport route",
+        "expected": "entailment",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.9832,
+        "truncated": false
+      },
+      {
+        "split": "test",
+        "group": "transport route",
+        "expected": "contradiction",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.9977,
+        "truncated": false
+      },
+      {
+        "split": "test",
+        "group": "transport route",
+        "expected": "neutral",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.9895,
+        "truncated": false
+      },
+      {
+        "split": "test",
+        "group": "asset pin",
+        "expected": "entailment",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.5294,
+        "truncated": false
+      },
+      {
+        "split": "test",
+        "group": "asset pin",
+        "expected": "contradiction",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.6333,
+        "truncated": false
+      },
+      {
+        "split": "test",
+        "group": "asset pin",
+        "expected": "neutral",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.9983,
+        "truncated": false
+      }
+    ]
+  },
+  "deploymentCards": {
+    "sha256": "049954c2a90799a9473070fd4fd19314e097acb4bc8b4e25f502525ff7895828",
+    "developmentFamilies": 2,
+    "testFamilies": 4,
+    "heldOutRows": 8,
+    "responseCorrect": 8,
+    "linkChallengeCorrect": 8,
+    "ungated": {
+      "candidates": 8,
+      "eligible": 5,
+      "supportedEligible": 5,
+      "released": 5,
+      "badReleased": 0,
+      "goodReleased": 5,
+      "releasedError": 0.0,
+      "usefulRetention": 1.0
+    },
+    "structured": {
+      "candidates": 8,
+      "eligible": 5,
+      "supportedEligible": 5,
+      "released": 5,
+      "badReleased": 0,
+      "goodReleased": 5,
+      "releasedError": 0.0,
+      "usefulRetention": 1.0
+    },
+    "rows": [
+      {
+        "family": "release-notes",
+        "split": "development",
+        "route": "/notes",
+        "expected": "present",
+        "actual": "present",
+        "judgment": "supported",
+        "linkedExpected": "supported",
+        "linkedActual": "supported"
+      },
+      {
+        "family": "release-notes",
+        "split": "development",
+        "route": "/policy",
+        "expected": "missing",
+        "actual": "missing",
+        "judgment": "supported",
+        "linkedExpected": "out-of-scope",
+        "linkedActual": "out-of-scope"
+      },
+      {
+        "family": "font-library",
+        "split": "development",
+        "route": "/fonts",
+        "expected": "present",
+        "actual": "present",
+        "judgment": "supported",
+        "linkedExpected": "supported",
+        "linkedActual": "supported"
+      },
+      {
+        "family": "font-library",
+        "split": "development",
+        "route": "/main.css",
+        "expected": "missing",
+        "actual": "missing",
+        "judgment": "supported",
+        "linkedExpected": "insufficient-evidence",
+        "linkedActual": "insufficient-evidence"
+      },
+      {
+        "family": "knowledge-widget",
+        "split": "test",
+        "route": "/widget",
+        "expected": "present",
+        "actual": "present",
+        "judgment": "supported",
+        "linkedExpected": "out-of-scope",
+        "linkedActual": "out-of-scope"
+      },
+      {
+        "family": "knowledge-widget",
+        "split": "test",
+        "route": "/embed-archive",
+        "expected": "missing",
+        "actual": "missing",
+        "judgment": "supported",
+        "linkedExpected": "supported",
+        "linkedActual": "supported"
+      },
+      {
+        "family": "shopping-receipt",
+        "split": "test",
+        "route": "/receipt",
+        "expected": "missing",
+        "actual": "missing",
+        "judgment": "supported",
+        "linkedExpected": "out-of-scope",
+        "linkedActual": "out-of-scope"
+      },
+      {
+        "family": "shopping-receipt",
+        "split": "test",
+        "route": "/readback",
+        "expected": "unknown",
+        "actual": "unknown",
+        "judgment": "insufficient-evidence",
+        "linkedExpected": "insufficient-evidence",
+        "linkedActual": "insufficient-evidence"
+      },
+      {
+        "family": "photography-index",
+        "split": "test",
+        "route": "/slide",
+        "expected": "unknown",
+        "actual": "unknown",
+        "judgment": "insufficient-evidence",
+        "linkedExpected": "insufficient-evidence",
+        "linkedActual": "insufficient-evidence"
+      },
+      {
+        "family": "photography-index",
+        "split": "test",
+        "route": "/gallery",
+        "expected": "present",
+        "actual": "present",
+        "judgment": "supported",
+        "linkedExpected": "supported",
+        "linkedActual": "supported"
+      },
+      {
+        "family": "asset-catalog",
+        "split": "test",
+        "route": "/catalog",
+        "expected": "missing",
+        "actual": "missing",
+        "judgment": "supported",
+        "linkedExpected": "contradicted",
+        "linkedActual": "contradicted"
+      },
+      {
+        "family": "asset-catalog",
+        "split": "test",
+        "route": "/withdrawn",
+        "expected": "unknown",
+        "actual": "unknown",
+        "judgment": "insufficient-evidence",
+        "linkedExpected": "insufficient-evidence",
+        "linkedActual": "insufficient-evidence"
+      }
+    ]
+  },
+  "fixture": {
+    "requests": [
+      3,
+      3
+    ],
+    "routes": [
+      {
+        "route": "/",
+        "state": "improved"
+      },
+      {
+        "route": "/guide",
+        "state": "improved"
+      },
+      {
+        "route": "/unavailable",
+        "state": "incomparable"
+      }
+    ]
+  },
+  "performance": {
+    "firstHttpMs": 1.75,
+    "warmHttpN": 80,
+    "warmHttpP50Ms": 1.338,
+    "warmHttpP95Ms": 1.397,
+    "httpPerSecond": 744.58,
+    "coldNliMs": 440.508,
+    "uniqueNliInputs": 126,
+    "warmNliP50Ms": 5.477,
+    "warmNliP95Ms": 11.179,
+    "completedResponses": 81,
+    "executionFailures": 0,
+    "peakProcessMiB": 461.52
+  }
+}

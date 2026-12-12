@@ -1,0 +1,285 @@
+{
+  "source": "mdn/mdn-http-observatory",
+  "revision": "354b442c397606fea27dc44470490c73f880c34b",
+  "files": {
+    "nosniff": "test/x-content-type-options.test.js",
+    "hsts": "test/strict-transport-security.test.js",
+    "framing": "test/x-frame-options.test.js",
+    "referrer": "test/referrer-policy.test.js"
+  },
+  "inclusion": "Explicit missing or literal HTTP header examples on four overlapping checks; expand enumerated values once each. Exclude external site preload state, TLS failure and HTML-meta inputs. Gold is the upstream pass flag.",
+  "cases": [
+    {
+      "id": "M01",
+      "control": "nosniff",
+      "headers": {},
+      "expectedPass": false,
+      "sourceLine": 17
+    },
+    {
+      "id": "M02",
+      "control": "nosniff",
+      "headers": {
+        "x-content-type-options": "whimsy"
+      },
+      "expectedPass": false,
+      "sourceLine": 24
+    },
+    {
+      "id": "M03",
+      "control": "nosniff",
+      "headers": {
+        "x-content-type-options": "nosniff, nosniff"
+      },
+      "expectedPass": false,
+      "sourceLine": 24
+    },
+    {
+      "id": "M04",
+      "control": "nosniff",
+      "headers": {
+        "x-content-type-options": "nosniff"
+      },
+      "expectedPass": true,
+      "sourceLine": 35
+    },
+    {
+      "id": "M05",
+      "control": "nosniff",
+      "headers": {
+        "x-content-type-options": "nosniff "
+      },
+      "expectedPass": true,
+      "sourceLine": 35
+    },
+    {
+      "id": "M06",
+      "control": "hsts",
+      "headers": {},
+      "expectedPass": false,
+      "sourceLine": 20
+    },
+    {
+      "id": "M07",
+      "control": "hsts",
+      "headers": {
+        "strict-transport-security": "includeSubDomains; preload"
+      },
+      "expectedPass": false,
+      "sourceLine": 28
+    },
+    {
+      "id": "M08",
+      "control": "hsts",
+      "headers": {
+        "strict-transport-security": "max-age=15768000; includeSubDomains, max-age=15768000; includeSubDomains"
+      },
+      "expectedPass": false,
+      "sourceLine": 34
+    },
+    {
+      "id": "M09",
+      "control": "hsts",
+      "headers": {
+        "strict-transport-security": "max-age=86400"
+      },
+      "expectedPass": false,
+      "sourceLine": 68
+    },
+    {
+      "id": "M10",
+      "control": "hsts",
+      "headers": {
+        "strict-transport-security": "max-age=15768000; includeSubDomains; preload"
+      },
+      "expectedPass": true,
+      "sourceLine": 80
+    },
+    {
+      "id": "M11",
+      "control": "framing",
+      "headers": {},
+      "expectedPass": false,
+      "sourceLine": 18
+    },
+    {
+      "id": "M12",
+      "control": "framing",
+      "headers": {
+        "x-frame-options": "whimsy"
+      },
+      "expectedPass": false,
+      "sourceLine": 26
+    },
+    {
+      "id": "M13",
+      "control": "framing",
+      "headers": {
+        "x-frame-options": "SAMEORIGIN, SAMEORIGIN"
+      },
+      "expectedPass": false,
+      "sourceLine": 32
+    },
+    {
+      "id": "M14",
+      "control": "framing",
+      "headers": {
+        "x-frame-options": "ALLOW-FROM https://mozilla.org"
+      },
+      "expectedPass": true,
+      "sourceLine": 40
+    },
+    {
+      "id": "M15",
+      "control": "framing",
+      "headers": {
+        "x-frame-options": "DENY"
+      },
+      "expectedPass": true,
+      "sourceLine": 49
+    },
+    {
+      "id": "M16",
+      "control": "framing",
+      "headers": {
+        "x-frame-options": "SAMEORIGIN"
+      },
+      "expectedPass": true,
+      "sourceLine": 55
+    },
+    {
+      "id": "M17",
+      "control": "framing",
+      "headers": {
+        "x-frame-options": "DENY",
+        "content-security-policy": "frame-ancestors https://mozilla.org"
+      },
+      "expectedPass": true,
+      "sourceLine": 64
+    },
+    {
+      "id": "M18",
+      "control": "referrer",
+      "headers": {
+        "referrer-policy": "no-referrer"
+      },
+      "expectedPass": true,
+      "sourceLine": 19
+    },
+    {
+      "id": "M19",
+      "control": "referrer",
+      "headers": {
+        "referrer-policy": "same-origin"
+      },
+      "expectedPass": true,
+      "sourceLine": 19
+    },
+    {
+      "id": "M20",
+      "control": "referrer",
+      "headers": {
+        "referrer-policy": "strict-origin"
+      },
+      "expectedPass": true,
+      "sourceLine": 19
+    },
+    {
+      "id": "M21",
+      "control": "referrer",
+      "headers": {
+        "referrer-policy": "STRICT-ORIGIN"
+      },
+      "expectedPass": true,
+      "sourceLine": 19
+    },
+    {
+      "id": "M22",
+      "control": "referrer",
+      "headers": {
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "expectedPass": true,
+      "sourceLine": 19
+    },
+    {
+      "id": "M23",
+      "control": "referrer",
+      "headers": {},
+      "expectedPass": true,
+      "sourceLine": 60
+    },
+    {
+      "id": "M24",
+      "control": "referrer",
+      "headers": {
+        "referrer-policy": "whimsy"
+      },
+      "expectedPass": false,
+      "sourceLine": 68
+    },
+    {
+      "id": "M25",
+      "control": "referrer",
+      "headers": {
+        "referrer-policy": "origin"
+      },
+      "expectedPass": false,
+      "sourceLine": 75
+    },
+    {
+      "id": "M26",
+      "control": "referrer",
+      "headers": {
+        "referrer-policy": "origin-when-cross-origin"
+      },
+      "expectedPass": false,
+      "sourceLine": 75
+    },
+    {
+      "id": "M27",
+      "control": "referrer",
+      "headers": {
+        "referrer-policy": "unsafe-url"
+      },
+      "expectedPass": false,
+      "sourceLine": 75
+    },
+    {
+      "id": "M28",
+      "control": "referrer",
+      "headers": {
+        "referrer-policy": "origin-when-cross-origin, no-referrer, unsafe-url"
+      },
+      "expectedPass": false,
+      "sourceLine": 86
+    },
+    {
+      "id": "M29",
+      "control": "referrer",
+      "headers": {
+        "referrer-policy": "no-referrer, unsafe-url"
+      },
+      "expectedPass": false,
+      "sourceLine": 86
+    },
+    {
+      "id": "M30",
+      "control": "referrer",
+      "headers": {
+        "referrer-policy": "no-referrer, whimsy"
+      },
+      "expectedPass": true,
+      "sourceLine": 100
+    },
+    {
+      "id": "M31",
+      "control": "referrer",
+      "headers": {
+        "referrer-policy": "whimsy, whimsy1, whimsy2"
+      },
+      "expectedPass": false,
+      "sourceLine": 111
+    }
+  ]
+}

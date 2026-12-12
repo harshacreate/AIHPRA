@@ -1,0 +1,21 @@
+{
+  "schema": "submission/2",
+  "verifier": "halluscope/3.1",
+  "rules": "http-controls/3.1",
+  "designSha256": "9894aa252b8e6635e1e211ffeb4e61f9b47fbcbb135280340cfe2c4a008ed0f5",
+  "runtime": {
+    "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.41",
+    "python": "3.12.16"
+  },
+  "developmentReplay": {
+    "publishedExact": 7,
+    "afterFixExact": 8,
+    "n": 8
+  },
+  "fresh": {
+    "n": 12,
+    "exact": 12,
+    "judgmentsCorrect": 12,
+    "valuesCorrect": 12
+  }
+}

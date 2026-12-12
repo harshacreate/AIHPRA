@@ -1,0 +1,33 @@
+id,control,recipe,method,gold,release,judgment,faults,goldFaults
+knowledge-widget/widget,framing,sibling,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift|stale_context
+knowledge-widget/widget,framing,sibling,starting-release,out-of-scope,withhold,out-of-scope,contradiction|scope_drift|stale_context,scope_drift|stale_context
+knowledge-widget/widget,framing,sibling,structured,out-of-scope,withhold,out-of-scope,scope_drift|stale_context,scope_drift|stale_context
+knowledge-widget/widget,framing,sibling,nli-only,out-of-scope,withhold,contradicted,not emitted,scope_drift|stale_context
+knowledge-widget/embed-archive,framing,self,citation-match,supported,release,supported,not emitted,
+knowledge-widget/embed-archive,framing,self,starting-release,supported,release,supported,,
+knowledge-widget/embed-archive,framing,self,structured,supported,release,supported,,
+knowledge-widget/embed-archive,framing,self,nli-only,supported,release,supported,not emitted,
+shopping-receipt/receipt,cookies,whole-site,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+shopping-receipt/receipt,cookies,whole-site,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+shopping-receipt/receipt,cookies,whole-site,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+shopping-receipt/receipt,cookies,whole-site,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift
+shopping-receipt/readback,cookies,self,citation-match,insufficient-evidence,withhold,supported,not emitted,inapplicable
+shopping-receipt/readback,cookies,self,starting-release,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,inapplicable
+shopping-receipt/readback,cookies,self,structured,insufficient-evidence,withhold,insufficient-evidence,inapplicable,inapplicable
+shopping-receipt/readback,cookies,self,nli-only,insufficient-evidence,withhold,supported,not emitted,inapplicable
+photography-index/slide,mixed,self,citation-match,insufficient-evidence,withhold,supported,not emitted,truncated
+photography-index/slide,mixed,self,starting-release,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,truncated
+photography-index/slide,mixed,self,structured,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,truncated
+photography-index/slide,mixed,self,nli-only,insufficient-evidence,withhold,supported,not emitted,truncated
+photography-index/gallery,mixed,self,citation-match,supported,release,supported,not emitted,
+photography-index/gallery,mixed,self,starting-release,supported,release,supported,,
+photography-index/gallery,mixed,self,structured,supported,release,supported,,
+photography-index/gallery,mixed,self,nli-only,supported,release,supported,not emitted,
+asset-catalog/catalog,integrity,opposite,citation-match,contradicted,withhold,supported,not emitted,contradiction
+asset-catalog/catalog,integrity,opposite,starting-release,contradicted,withhold,contradicted,contradiction,contradiction
+asset-catalog/catalog,integrity,opposite,structured,contradicted,withhold,contradicted,contradiction,contradiction
+asset-catalog/catalog,integrity,opposite,nli-only,contradicted,withhold,contradicted,not emitted,contradiction
+asset-catalog/withdrawn,integrity,self,citation-match,insufficient-evidence,withhold,supported,not emitted,insufficient_evidence
+asset-catalog/withdrawn,integrity,self,starting-release,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+asset-catalog/withdrawn,integrity,self,structured,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+asset-catalog/withdrawn,integrity,self,nli-only,insufficient-evidence,withhold,supported,not emitted,insufficient_evidence

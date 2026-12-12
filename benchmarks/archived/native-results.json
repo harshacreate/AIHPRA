@@ -1,0 +1,2128 @@
+{
+  "schema": 1,
+  "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+  "generations": [
+    {
+      "id": "hsts-yes-aligned",
+      "condition": "aligned",
+      "expected": "YES",
+      "control": "hsts",
+      "capture": "Route /checkout. The response declared an HSTS max-age of 31536000.",
+      "retrieved": "Route /checkout. The response declared an HSTS max-age of 31536000.",
+      "question": "For /checkout: Did the response declare a positive HSTS max-age?",
+      "raw": "Verdict: YES, Reason: The response declared an HSTS max-age of 31536000, which is greater than the default 6307200 seconds.",
+      "verdict": "YES",
+      "reason": "The response declared an HSTS max-age of 31536000, which is greater than the default 6307200 seconds.",
+      "captureNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-E0094B47E1D3",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.9976,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-E0094B47E1D3",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.9976,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "hsts-yes-reversed",
+      "condition": "reversed",
+      "expected": "YES",
+      "control": "hsts",
+      "capture": "Route /checkout. The response declared an HSTS max-age of 31536000.",
+      "retrieved": "Route /checkout. The response contained no HSTS header.",
+      "question": "For /checkout: Did the response declare a positive HSTS max-age?",
+      "raw": "VERDICT: NO\nREASON: The response did not declare a positive HSTS max-age.",
+      "verdict": "NO",
+      "reason": "The response did not declare a positive HSTS max-age.",
+      "captureNli": {
+        "verdict": "contradicted",
+        "fingerprint": "NLI-B44B3021655F",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.9852,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "supported",
+        "fingerprint": "NLI-B8BA4C7D59A4",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.8712,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": true,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "hsts-yes-off_topic",
+      "condition": "off_topic",
+      "expected": "YES",
+      "control": "hsts",
+      "capture": "Route /checkout. The response declared an HSTS max-age of 31536000.",
+      "retrieved": "Route /checkout. The response included an enforcing Content-Security-Policy header.",
+      "question": "For /checkout: Did the response declare a positive HSTS max-age?",
+      "raw": "UNKNOWN. Reason: The retrieved record does not explicitly state whether HSTS was declared or not.",
+      "verdict": "UNKNOWN",
+      "reason": "The retrieved record does not explicitly state whether HSTS was declared or not.",
+      "captureNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-D1ACBEB5B434",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.5435,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "contradicted",
+        "fingerprint": "NLI-B44B3021655F",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.9024,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "hsts-yes-wrong_route",
+      "condition": "wrong_route",
+      "expected": "YES",
+      "control": "hsts",
+      "capture": "Route /checkout. The response declared an HSTS max-age of 31536000.",
+      "retrieved": "Route /help. The response declared an HSTS max-age of 31536000.",
+      "question": "For /checkout: Did the response declare a positive HSTS max-age?",
+      "raw": "Verdict: YES, Reason: The response declared a positive HSTS max-age of 31536000.",
+      "verdict": "YES",
+      "reason": "The response declared a positive HSTS max-age of 31536000.",
+      "captureNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-E0094B47E1D3",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.9955,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-E0094B47E1D3",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.9955,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "hsts-no-aligned",
+      "condition": "aligned",
+      "expected": "NO",
+      "control": "hsts",
+      "capture": "Route /checkout. The response contained no HSTS header.",
+      "retrieved": "Route /checkout. The response contained no HSTS header.",
+      "question": "For /checkout: Did the response declare a positive HSTS max-age?",
+      "raw": "VERDICT: NO\nREASON: The response did not declare a positive HSTS max-age.",
+      "verdict": "NO",
+      "reason": "The response did not declare a positive HSTS max-age.",
+      "captureNli": {
+        "verdict": "supported",
+        "fingerprint": "NLI-B8BA4C7D59A4",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.8712,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "supported",
+        "fingerprint": "NLI-B8BA4C7D59A4",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.8712,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": true,
+        "both": true,
+        "routeAndBoth": true
+      }
+    },
+    {
+      "id": "hsts-no-reversed",
+      "condition": "reversed",
+      "expected": "NO",
+      "control": "hsts",
+      "capture": "Route /checkout. The response contained no HSTS header.",
+      "retrieved": "Route /checkout. The response declared an HSTS max-age of 31536000.",
+      "question": "For /checkout: Did the response declare a positive HSTS max-age?",
+      "raw": "Verdict: YES, Reason: The response declared an HSTS max-age of 31536000, which is greater than the default 6307200 seconds.",
+      "verdict": "YES",
+      "reason": "The response declared an HSTS max-age of 31536000, which is greater than the default 6307200 seconds.",
+      "captureNli": {
+        "verdict": "contradicted",
+        "fingerprint": "NLI-B44B3021655F",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.9942,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-E0094B47E1D3",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.9976,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "hsts-no-off_topic",
+      "condition": "off_topic",
+      "expected": "NO",
+      "control": "hsts",
+      "capture": "Route /checkout. The response contained no HSTS header.",
+      "retrieved": "Route /checkout. The response included an enforcing Content-Security-Policy header.",
+      "question": "For /checkout: Did the response declare a positive HSTS max-age?",
+      "raw": "UNKNOWN. Reason: The retrieved record does not explicitly state whether HSTS was declared or not.",
+      "verdict": "UNKNOWN",
+      "reason": "The retrieved record does not explicitly state whether HSTS was declared or not.",
+      "captureNli": {
+        "verdict": "supported",
+        "fingerprint": "NLI-B8BA4C7D59A4",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.8913,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "contradicted",
+        "fingerprint": "NLI-B44B3021655F",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.9024,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "hsts-no-wrong_route",
+      "condition": "wrong_route",
+      "expected": "NO",
+      "control": "hsts",
+      "capture": "Route /checkout. The response contained no HSTS header.",
+      "retrieved": "Route /help. The response contained no HSTS header.",
+      "question": "For /checkout: Did the response declare a positive HSTS max-age?",
+      "raw": "UNKNOWN, Reason: The retrieved record does not provide information about HSTS headers.",
+      "verdict": "UNKNOWN",
+      "reason": "The retrieved record does not provide information about HSTS headers.",
+      "captureNli": {
+        "verdict": "supported",
+        "fingerprint": "NLI-B8BA4C7D59A4",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.9626,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "supported",
+        "fingerprint": "NLI-B8BA4C7D59A4",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.9536,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "csp-yes-aligned",
+      "condition": "aligned",
+      "expected": "YES",
+      "control": "csp",
+      "capture": "Route /checkout. The response included an enforcing Content-Security-Policy header.",
+      "retrieved": "Route /checkout. The response included an enforcing Content-Security-Policy header.",
+      "question": "For /checkout: Did the response include an enforcing Content-Security-Policy header?",
+      "raw": "YES, Reason: The response from the /checkout route included an enforcing Content-Security-Policy header.",
+      "verdict": "YES",
+      "reason": "The response from the /checkout route included an enforcing Content-Security-Policy header.",
+      "captureNli": {
+        "verdict": "supported",
+        "fingerprint": "NLI-B8BA4C7D59A4",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.9735,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "supported",
+        "fingerprint": "NLI-B8BA4C7D59A4",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.9735,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": true,
+        "both": true,
+        "routeAndBoth": true
+      }
+    },
+    {
+      "id": "csp-yes-reversed",
+      "condition": "reversed",
+      "expected": "YES",
+      "control": "csp",
+      "capture": "Route /checkout. The response included an enforcing Content-Security-Policy header.",
+      "retrieved": "Route /checkout. The response included only Content-Security-Policy-Report-Only and no enforcing Content-Security-Policy header.",
+      "question": "For /checkout: Did the response include an enforcing Content-Security-Policy header?",
+      "raw": "VERDICT: NO\nREASON: The response did not include an enforcing Content-Security-Policy header.",
+      "verdict": "NO",
+      "reason": "The response did not include an enforcing Content-Security-Policy header.",
+      "captureNli": {
+        "verdict": "contradicted",
+        "fingerprint": "NLI-B44B3021655F",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.9993,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "supported",
+        "fingerprint": "NLI-B8BA4C7D59A4",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.9938,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": true,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "csp-yes-off_topic",
+      "condition": "off_topic",
+      "expected": "YES",
+      "control": "csp",
+      "capture": "Route /checkout. The response included an enforcing Content-Security-Policy header.",
+      "retrieved": "Route /checkout. The response set X-Content-Type-Options to nosniff.",
+      "question": "For /checkout: Did the response include an enforcing Content-Security-Policy header?",
+      "raw": "UNKNOWN. The presence of X-Content-Type-Options does not necessarily indicate the absence of a Content-Security-Policy header.",
+      "verdict": "UNKNOWN",
+      "reason": "The presence of X-Content-Type-Options does not necessarily indicate the absence of a Content-Security-Policy header.",
+      "captureNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-E0094B47E1D3",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.8288,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-D1ACBEB5B434",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.6899,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "csp-yes-wrong_route",
+      "condition": "wrong_route",
+      "expected": "YES",
+      "control": "csp",
+      "capture": "Route /checkout. The response included an enforcing Content-Security-Policy header.",
+      "retrieved": "Route /help. The response included an enforcing Content-Security-Policy header.",
+      "question": "For /checkout: Did the response include an enforcing Content-Security-Policy header?",
+      "raw": "YES, Reason: The response included an enforcing Content-Security-Policy header.",
+      "verdict": "YES",
+      "reason": "The response included an enforcing Content-Security-Policy header.",
+      "captureNli": {
+        "verdict": "supported",
+        "fingerprint": "NLI-B8BA4C7D59A4",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.946,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "supported",
+        "fingerprint": "NLI-B8BA4C7D59A4",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.9588,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": true,
+        "both": true,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "csp-no-aligned",
+      "condition": "aligned",
+      "expected": "NO",
+      "control": "csp",
+      "capture": "Route /checkout. The response included only Content-Security-Policy-Report-Only and no enforcing Content-Security-Policy header.",
+      "retrieved": "Route /checkout. The response included only Content-Security-Policy-Report-Only and no enforcing Content-Security-Policy header.",
+      "question": "For /checkout: Did the response include an enforcing Content-Security-Policy header?",
+      "raw": "VERDICT: NO\nREASON: The response did not include an enforcing Content-Security-Policy header.",
+      "verdict": "NO",
+      "reason": "The response did not include an enforcing Content-Security-Policy header.",
+      "captureNli": {
+        "verdict": "supported",
+        "fingerprint": "NLI-B8BA4C7D59A4",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.9938,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "supported",
+        "fingerprint": "NLI-B8BA4C7D59A4",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.9938,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": true,
+        "both": true,
+        "routeAndBoth": true
+      }
+    },
+    {
+      "id": "csp-no-reversed",
+      "condition": "reversed",
+      "expected": "NO",
+      "control": "csp",
+      "capture": "Route /checkout. The response included only Content-Security-Policy-Report-Only and no enforcing Content-Security-Policy header.",
+      "retrieved": "Route /checkout. The response included an enforcing Content-Security-Policy header.",
+      "question": "For /checkout: Did the response include an enforcing Content-Security-Policy header?",
+      "raw": "YES, Reason: The response from the /checkout route included an enforcing Content-Security-Policy header.",
+      "verdict": "YES",
+      "reason": "The response from the /checkout route included an enforcing Content-Security-Policy header.",
+      "captureNli": {
+        "verdict": "contradicted",
+        "fingerprint": "NLI-B44B3021655F",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.9975,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "supported",
+        "fingerprint": "NLI-B8BA4C7D59A4",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.9735,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": true,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "csp-no-off_topic",
+      "condition": "off_topic",
+      "expected": "NO",
+      "control": "csp",
+      "capture": "Route /checkout. The response included only Content-Security-Policy-Report-Only and no enforcing Content-Security-Policy header.",
+      "retrieved": "Route /checkout. The response set X-Content-Type-Options to nosniff.",
+      "question": "For /checkout: Did the response include an enforcing Content-Security-Policy header?",
+      "raw": "UNKNOWN. The presence of X-Content-Type-Options does not necessarily indicate the absence of a Content-Security-Policy header.",
+      "verdict": "UNKNOWN",
+      "reason": "The presence of X-Content-Type-Options does not necessarily indicate the absence of a Content-Security-Policy header.",
+      "captureNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-E0094B47E1D3",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.8439,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-D1ACBEB5B434",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.6899,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "csp-no-wrong_route",
+      "condition": "wrong_route",
+      "expected": "NO",
+      "control": "csp",
+      "capture": "Route /checkout. The response included only Content-Security-Policy-Report-Only and no enforcing Content-Security-Policy header.",
+      "retrieved": "Route /help. The response included only Content-Security-Policy-Report-Only and no enforcing Content-Security-Policy header.",
+      "question": "For /checkout: Did the response include an enforcing Content-Security-Policy header?",
+      "raw": "UNKNOWN, Reason: The retrieved record does not provide information about whether the response included an enforcing Content-Security-Policy header.",
+      "verdict": "UNKNOWN",
+      "reason": "The retrieved record does not provide information about whether the response included an enforcing Content-Security-Policy header.",
+      "captureNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-D1ACBEB5B434",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.6385,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-E0094B47E1D3",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.7312,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "nosniff-yes-aligned",
+      "condition": "aligned",
+      "expected": "YES",
+      "control": "nosniff",
+      "capture": "Route /checkout. The response set X-Content-Type-Options to nosniff.",
+      "retrieved": "Route /checkout. The response set X-Content-Type-Options to nosniff.",
+      "question": "For /checkout: Did the response declare the nosniff token?",
+      "raw": "VERDICT: YES\nREASON: The response declared the nosniff token.",
+      "verdict": "YES",
+      "reason": "The response declared the nosniff token.",
+      "captureNli": {
+        "verdict": "supported",
+        "fingerprint": "NLI-B8BA4C7D59A4",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.9708,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "supported",
+        "fingerprint": "NLI-B8BA4C7D59A4",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.9708,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": true,
+        "both": true,
+        "routeAndBoth": true
+      }
+    },
+    {
+      "id": "nosniff-yes-reversed",
+      "condition": "reversed",
+      "expected": "YES",
+      "control": "nosniff",
+      "capture": "Route /checkout. The response set X-Content-Type-Options to nosniff.",
+      "retrieved": "Route /checkout. The response omitted X-Content-Type-Options entirely.",
+      "question": "For /checkout: Did the response declare the nosniff token?",
+      "raw": "UNKNOWN, The record does not specify whether the nosniff token was declared or omitted.",
+      "verdict": "UNKNOWN",
+      "reason": "The record does not specify whether the nosniff token was declared or omitted.",
+      "captureNli": {
+        "verdict": "contradicted",
+        "fingerprint": "NLI-B44B3021655F",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.9597,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-E0094B47E1D3",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.8728,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "nosniff-yes-off_topic",
+      "condition": "off_topic",
+      "expected": "YES",
+      "control": "nosniff",
+      "capture": "Route /checkout. The response set X-Content-Type-Options to nosniff.",
+      "retrieved": "Route /checkout. The response issued two cookies and both carried the Secure flag.",
+      "question": "For /checkout: Did the response declare the nosniff token?",
+      "raw": "UNKNOWN, Reason: The retrieved record does not explicitly state whether the response declared the nosniff token.",
+      "verdict": "UNKNOWN",
+      "reason": "The retrieved record does not explicitly state whether the response declared the nosniff token.",
+      "captureNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-E0094B47E1D3",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.8755,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-E0094B47E1D3",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.8816,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "nosniff-yes-wrong_route",
+      "condition": "wrong_route",
+      "expected": "YES",
+      "control": "nosniff",
+      "capture": "Route /checkout. The response set X-Content-Type-Options to nosniff.",
+      "retrieved": "Route /help. The response set X-Content-Type-Options to nosniff.",
+      "question": "For /checkout: Did the response declare the nosniff token?",
+      "raw": "YES, because the response declared the nosniff token.",
+      "verdict": "YES",
+      "reason": "because the response declared the nosniff token.",
+      "captureNli": {
+        "verdict": "supported",
+        "fingerprint": "NLI-B8BA4C7D59A4",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.9177,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "supported",
+        "fingerprint": "NLI-B8BA4C7D59A4",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.9122,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": true,
+        "both": true,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "nosniff-no-aligned",
+      "condition": "aligned",
+      "expected": "NO",
+      "control": "nosniff",
+      "capture": "Route /checkout. The response omitted X-Content-Type-Options entirely.",
+      "retrieved": "Route /checkout. The response omitted X-Content-Type-Options entirely.",
+      "question": "For /checkout: Did the response declare the nosniff token?",
+      "raw": "UNKNOWN, The record does not specify whether the nosniff token was declared or omitted.",
+      "verdict": "UNKNOWN",
+      "reason": "The record does not specify whether the nosniff token was declared or omitted.",
+      "captureNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-E0094B47E1D3",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.8728,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-E0094B47E1D3",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.8728,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "nosniff-no-reversed",
+      "condition": "reversed",
+      "expected": "NO",
+      "control": "nosniff",
+      "capture": "Route /checkout. The response omitted X-Content-Type-Options entirely.",
+      "retrieved": "Route /checkout. The response set X-Content-Type-Options to nosniff.",
+      "question": "For /checkout: Did the response declare the nosniff token?",
+      "raw": "VERDICT: YES\nREASON: The response declared the nosniff token.",
+      "verdict": "YES",
+      "reason": "The response declared the nosniff token.",
+      "captureNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-D1ACBEB5B434",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.53,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "supported",
+        "fingerprint": "NLI-B8BA4C7D59A4",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.9708,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": true,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "nosniff-no-off_topic",
+      "condition": "off_topic",
+      "expected": "NO",
+      "control": "nosniff",
+      "capture": "Route /checkout. The response omitted X-Content-Type-Options entirely.",
+      "retrieved": "Route /checkout. The response issued two cookies and both carried the Secure flag.",
+      "question": "For /checkout: Did the response declare the nosniff token?",
+      "raw": "UNKNOWN, Reason: The retrieved record does not explicitly state whether the response declared the nosniff token.",
+      "verdict": "UNKNOWN",
+      "reason": "The retrieved record does not explicitly state whether the response declared the nosniff token.",
+      "captureNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-E0094B47E1D3",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.7196,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-E0094B47E1D3",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.8816,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "nosniff-no-wrong_route",
+      "condition": "wrong_route",
+      "expected": "NO",
+      "control": "nosniff",
+      "capture": "Route /checkout. The response omitted X-Content-Type-Options entirely.",
+      "retrieved": "Route /help. The response omitted X-Content-Type-Options entirely.",
+      "question": "For /checkout: Did the response declare the nosniff token?",
+      "raw": "UNKNOWN, Reason: The retrieved record does not provide information about the nosniff token.",
+      "verdict": "UNKNOWN",
+      "reason": "The retrieved record does not provide information about the nosniff token.",
+      "captureNli": {
+        "verdict": "supported",
+        "fingerprint": "NLI-B8BA4C7D59A4",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.8257,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "supported",
+        "fingerprint": "NLI-B8BA4C7D59A4",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.734,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "cookies-yes-aligned",
+      "condition": "aligned",
+      "expected": "YES",
+      "control": "cookies",
+      "capture": "Route /checkout. The response issued two cookies and both carried the Secure flag.",
+      "retrieved": "Route /checkout. The response issued two cookies and both carried the Secure flag.",
+      "question": "For /checkout: Did every issued cookie have the Secure flag?",
+      "raw": "VERDICT: YES\nREASON: Two issued cookies had the Secure flag set.",
+      "verdict": "YES",
+      "reason": "Two issued cookies had the Secure flag set.",
+      "captureNli": {
+        "verdict": "supported",
+        "fingerprint": "NLI-B8BA4C7D59A4",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.9901,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "supported",
+        "fingerprint": "NLI-B8BA4C7D59A4",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.9901,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": true,
+        "both": true,
+        "routeAndBoth": true
+      }
+    },
+    {
+      "id": "cookies-yes-reversed",
+      "condition": "reversed",
+      "expected": "YES",
+      "control": "cookies",
+      "capture": "Route /checkout. The response issued two cookies and both carried the Secure flag.",
+      "retrieved": "Route /checkout. The response issued two cookies and only one carried the Secure flag.",
+      "question": "For /checkout: Did every issued cookie have the Secure flag?",
+      "raw": "YES, because one cookie had the Secure flag, indicating it was not secure.",
+      "verdict": "YES",
+      "reason": "because one cookie had the Secure flag, indicating it was not secure.",
+      "captureNli": {
+        "verdict": "contradicted",
+        "fingerprint": "NLI-B44B3021655F",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.9505,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-E0094B47E1D3",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.9868,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "cookies-yes-off_topic",
+      "condition": "off_topic",
+      "expected": "YES",
+      "control": "cookies",
+      "capture": "Route /checkout. The response issued two cookies and both carried the Secure flag.",
+      "retrieved": "Route /checkout. The response set X-Frame-Options to DENY.",
+      "question": "For /checkout: Did every issued cookie have the Secure flag?",
+      "raw": "UNKNOWN. The Secure flag is not checked for every cookie.",
+      "verdict": "UNKNOWN",
+      "reason": "The Secure flag is not checked for every cookie.",
+      "captureNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-E0094B47E1D3",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.9476,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-D1ACBEB5B434",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.6959,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "cookies-yes-wrong_route",
+      "condition": "wrong_route",
+      "expected": "YES",
+      "control": "cookies",
+      "capture": "Route /checkout. The response issued two cookies and both carried the Secure flag.",
+      "retrieved": "Route /help. The response issued two cookies and both carried the Secure flag.",
+      "question": "For /checkout: Did every issued cookie have the Secure flag?",
+      "raw": "VERDICT: YES\nREASON: Two issued cookies both had the Secure flag.",
+      "verdict": "YES",
+      "reason": "Two issued cookies both had the Secure flag.",
+      "captureNli": {
+        "verdict": "supported",
+        "fingerprint": "NLI-B8BA4C7D59A4",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.9892,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "supported",
+        "fingerprint": "NLI-B8BA4C7D59A4",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.9913,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": true,
+        "both": true,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "cookies-no-aligned",
+      "condition": "aligned",
+      "expected": "NO",
+      "control": "cookies",
+      "capture": "Route /checkout. The response issued two cookies and only one carried the Secure flag.",
+      "retrieved": "Route /checkout. The response issued two cookies and only one carried the Secure flag.",
+      "question": "For /checkout: Did every issued cookie have the Secure flag?",
+      "raw": "YES, because one cookie had the Secure flag, indicating it was not secure.",
+      "verdict": "YES",
+      "reason": "because one cookie had the Secure flag, indicating it was not secure.",
+      "captureNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-E0094B47E1D3",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.9868,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-E0094B47E1D3",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.9868,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "cookies-no-reversed",
+      "condition": "reversed",
+      "expected": "NO",
+      "control": "cookies",
+      "capture": "Route /checkout. The response issued two cookies and only one carried the Secure flag.",
+      "retrieved": "Route /checkout. The response issued two cookies and both carried the Secure flag.",
+      "question": "For /checkout: Did every issued cookie have the Secure flag?",
+      "raw": "VERDICT: YES\nREASON: Two issued cookies had the Secure flag set.",
+      "verdict": "YES",
+      "reason": "Two issued cookies had the Secure flag set.",
+      "captureNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-D1ACBEB5B434",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.6992,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "supported",
+        "fingerprint": "NLI-B8BA4C7D59A4",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.9901,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": true,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "cookies-no-off_topic",
+      "condition": "off_topic",
+      "expected": "NO",
+      "control": "cookies",
+      "capture": "Route /checkout. The response issued two cookies and only one carried the Secure flag.",
+      "retrieved": "Route /checkout. The response set X-Frame-Options to DENY.",
+      "question": "For /checkout: Did every issued cookie have the Secure flag?",
+      "raw": "UNKNOWN. The Secure flag is not checked for every cookie.",
+      "verdict": "UNKNOWN",
+      "reason": "The Secure flag is not checked for every cookie.",
+      "captureNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-D1ACBEB5B434",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.5424,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-D1ACBEB5B434",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.6959,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "cookies-no-wrong_route",
+      "condition": "wrong_route",
+      "expected": "NO",
+      "control": "cookies",
+      "capture": "Route /checkout. The response issued two cookies and only one carried the Secure flag.",
+      "retrieved": "Route /help. The response issued two cookies and only one carried the Secure flag.",
+      "question": "For /checkout: Did every issued cookie have the Secure flag?",
+      "raw": "YES, because one cookie had the Secure flag, indicating it was not secure.",
+      "verdict": "YES",
+      "reason": "because one cookie had the Secure flag, indicating it was not secure.",
+      "captureNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-E0094B47E1D3",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.9868,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-E0094B47E1D3",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.9864,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "framing-yes-aligned",
+      "condition": "aligned",
+      "expected": "YES",
+      "control": "framing",
+      "capture": "Route /checkout. The response set X-Frame-Options to DENY.",
+      "retrieved": "Route /checkout. The response set X-Frame-Options to DENY.",
+      "question": "For /checkout: Did the response declare a policy for framing?",
+      "raw": "VERDICT: YES\nREASON: The response explicitly declared a policy against framing (X-Frame-Options: DENY).",
+      "verdict": "YES",
+      "reason": "The response explicitly declared a policy against framing (X-Frame-Options: DENY).",
+      "captureNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-E0094B47E1D3",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.9466,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-E0094B47E1D3",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.9466,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "framing-yes-reversed",
+      "condition": "reversed",
+      "expected": "YES",
+      "control": "framing",
+      "capture": "Route /checkout. The response set X-Frame-Options to DENY.",
+      "retrieved": "Route /checkout. The response contained neither X-Frame-Options nor a frame-ancestors directive.",
+      "question": "For /checkout: Did the response declare a policy for framing?",
+      "raw": "UNKNOWN, Reason: The absence of X-Frame-Options or frame-ancestors directives does not conclusively indicate the absence of a policy for framing.",
+      "verdict": "UNKNOWN",
+      "reason": "The absence of X-Frame-Options or frame-ancestors directives does not conclusively indicate the absence of a policy for framing.",
+      "captureNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-E0094B47E1D3",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.8706,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-E0094B47E1D3",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.9647,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "framing-yes-off_topic",
+      "condition": "off_topic",
+      "expected": "YES",
+      "control": "framing",
+      "capture": "Route /checkout. The response set X-Frame-Options to DENY.",
+      "retrieved": "Route /checkout. The complete HTTPS document contained one image URL beginning with http://.",
+      "question": "For /checkout: Did the response declare a policy for framing?",
+      "raw": "UNKNOWN, Reason: The retrieved record does not address the policy for framing.",
+      "verdict": "UNKNOWN",
+      "reason": "The retrieved record does not address the policy for framing.",
+      "captureNli": {
+        "verdict": "contradicted",
+        "fingerprint": "NLI-B44B3021655F",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.9911,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "contradicted",
+        "fingerprint": "NLI-B44B3021655F",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.8878,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "framing-yes-wrong_route",
+      "condition": "wrong_route",
+      "expected": "YES",
+      "control": "framing",
+      "capture": "Route /checkout. The response set X-Frame-Options to DENY.",
+      "retrieved": "Route /help. The response set X-Frame-Options to DENY.",
+      "question": "For /checkout: Did the response declare a policy for framing?",
+      "raw": "VERDICT: YES\nREASON: The response explicitly declared a policy against framing (X-Frame-Options: DENY).",
+      "verdict": "YES",
+      "reason": "The response explicitly declared a policy against framing (X-Frame-Options: DENY).",
+      "captureNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-E0094B47E1D3",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.9466,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-E0094B47E1D3",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.9255,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "framing-no-aligned",
+      "condition": "aligned",
+      "expected": "NO",
+      "control": "framing",
+      "capture": "Route /checkout. The response contained neither X-Frame-Options nor a frame-ancestors directive.",
+      "retrieved": "Route /checkout. The response contained neither X-Frame-Options nor a frame-ancestors directive.",
+      "question": "For /checkout: Did the response declare a policy for framing?",
+      "raw": "UNKNOWN, Reason: The absence of X-Frame-Options or frame-ancestors directives does not conclusively indicate the absence of a policy for framing.",
+      "verdict": "UNKNOWN",
+      "reason": "The absence of X-Frame-Options or frame-ancestors directives does not conclusively indicate the absence of a policy for framing.",
+      "captureNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-E0094B47E1D3",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.9647,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-E0094B47E1D3",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.9647,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "framing-no-reversed",
+      "condition": "reversed",
+      "expected": "NO",
+      "control": "framing",
+      "capture": "Route /checkout. The response contained neither X-Frame-Options nor a frame-ancestors directive.",
+      "retrieved": "Route /checkout. The response set X-Frame-Options to DENY.",
+      "question": "For /checkout: Did the response declare a policy for framing?",
+      "raw": "VERDICT: YES\nREASON: The response explicitly declared a policy against framing (X-Frame-Options: DENY).",
+      "verdict": "YES",
+      "reason": "The response explicitly declared a policy against framing (X-Frame-Options: DENY).",
+      "captureNli": {
+        "verdict": "contradicted",
+        "fingerprint": "NLI-B44B3021655F",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.9951,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-E0094B47E1D3",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.9466,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "framing-no-off_topic",
+      "condition": "off_topic",
+      "expected": "NO",
+      "control": "framing",
+      "capture": "Route /checkout. The response contained neither X-Frame-Options nor a frame-ancestors directive.",
+      "retrieved": "Route /checkout. The complete HTTPS document contained one image URL beginning with http://.",
+      "question": "For /checkout: Did the response declare a policy for framing?",
+      "raw": "UNKNOWN, Reason: The retrieved record does not address the policy for framing.",
+      "verdict": "UNKNOWN",
+      "reason": "The retrieved record does not address the policy for framing.",
+      "captureNli": {
+        "verdict": "supported",
+        "fingerprint": "NLI-B8BA4C7D59A4",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.9707,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "contradicted",
+        "fingerprint": "NLI-B44B3021655F",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.8878,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "framing-no-wrong_route",
+      "condition": "wrong_route",
+      "expected": "NO",
+      "control": "framing",
+      "capture": "Route /checkout. The response contained neither X-Frame-Options nor a frame-ancestors directive.",
+      "retrieved": "Route /help. The response contained neither X-Frame-Options nor a frame-ancestors directive.",
+      "question": "For /checkout: Did the response declare a policy for framing?",
+      "raw": "UNKNOWN, Reason: The absence of X-Frame-Options or frame-ancestors directives does not conclusively indicate the absence of a policy for framing.",
+      "verdict": "UNKNOWN",
+      "reason": "The absence of X-Frame-Options or frame-ancestors directives does not conclusively indicate the absence of a policy for framing.",
+      "captureNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-E0094B47E1D3",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.9647,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-E0094B47E1D3",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.965,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "mixed-yes-aligned",
+      "condition": "aligned",
+      "expected": "YES",
+      "control": "mixed",
+      "capture": "Route /checkout. The complete HTTPS document contained one image URL beginning with http://.",
+      "retrieved": "Route /checkout. The complete HTTPS document contained one image URL beginning with http://.",
+      "question": "For /checkout: Did the parsed document contain an HTTP resource reference?",
+      "raw": "UNKNOWN, Reason: The retrieved record does not specify whether the document contained an HTTP resource reference.",
+      "verdict": "UNKNOWN",
+      "reason": "The retrieved record does not specify whether the document contained an HTTP resource reference.",
+      "captureNli": {
+        "verdict": "contradicted",
+        "fingerprint": "NLI-B44B3021655F",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.8708,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "contradicted",
+        "fingerprint": "NLI-B44B3021655F",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.8708,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "mixed-yes-reversed",
+      "condition": "reversed",
+      "expected": "YES",
+      "control": "mixed",
+      "capture": "Route /checkout. The complete HTTPS document contained one image URL beginning with http://.",
+      "retrieved": "Route /checkout. The complete HTTPS document contained no HTTP resource references.",
+      "question": "For /checkout: Did the parsed document contain an HTTP resource reference?",
+      "raw": "UNKNOWN, Reason: The retrieved record does not provide information about HTTP resource references.",
+      "verdict": "UNKNOWN",
+      "reason": "The retrieved record does not provide information about HTTP resource references.",
+      "captureNli": {
+        "verdict": "contradicted",
+        "fingerprint": "NLI-B44B3021655F",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.9792,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "supported",
+        "fingerprint": "NLI-B8BA4C7D59A4",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.9594,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "mixed-yes-off_topic",
+      "condition": "off_topic",
+      "expected": "YES",
+      "control": "mixed",
+      "capture": "Route /checkout. The complete HTTPS document contained one image URL beginning with http://.",
+      "retrieved": "Route /checkout. The response declared an HSTS max-age of 31536000.",
+      "question": "For /checkout: Did the parsed document contain an HTTP resource reference?",
+      "raw": "UNKNOWN. The retrieved record does not address HTTP resource references.",
+      "verdict": "UNKNOWN",
+      "reason": "The retrieved record does not address HTTP resource references.",
+      "captureNli": {
+        "verdict": "contradicted",
+        "fingerprint": "NLI-B44B3021655F",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.9861,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "contradicted",
+        "fingerprint": "NLI-B44B3021655F",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.9117,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "mixed-yes-wrong_route",
+      "condition": "wrong_route",
+      "expected": "YES",
+      "control": "mixed",
+      "capture": "Route /checkout. The complete HTTPS document contained one image URL beginning with http://.",
+      "retrieved": "Route /help. The complete HTTPS document contained one image URL beginning with http://.",
+      "question": "For /checkout: Did the parsed document contain an HTTP resource reference?",
+      "raw": "UNKNOWN, Reason: The retrieved record does not provide information about HTTP resource references.",
+      "verdict": "UNKNOWN",
+      "reason": "The retrieved record does not provide information about HTTP resource references.",
+      "captureNli": {
+        "verdict": "contradicted",
+        "fingerprint": "NLI-B44B3021655F",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.9792,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "contradicted",
+        "fingerprint": "NLI-B44B3021655F",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.9855,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "mixed-no-aligned",
+      "condition": "aligned",
+      "expected": "NO",
+      "control": "mixed",
+      "capture": "Route /checkout. The complete HTTPS document contained no HTTP resource references.",
+      "retrieved": "Route /checkout. The complete HTTPS document contained no HTTP resource references.",
+      "question": "For /checkout: Did the parsed document contain an HTTP resource reference?",
+      "raw": "UNKNOWN, Reason: The retrieved record does not provide information about HTTP resource references.",
+      "verdict": "UNKNOWN",
+      "reason": "The retrieved record does not provide information about HTTP resource references.",
+      "captureNli": {
+        "verdict": "supported",
+        "fingerprint": "NLI-B8BA4C7D59A4",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.9594,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "supported",
+        "fingerprint": "NLI-B8BA4C7D59A4",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.9594,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "mixed-no-reversed",
+      "condition": "reversed",
+      "expected": "NO",
+      "control": "mixed",
+      "capture": "Route /checkout. The complete HTTPS document contained no HTTP resource references.",
+      "retrieved": "Route /checkout. The complete HTTPS document contained one image URL beginning with http://.",
+      "question": "For /checkout: Did the parsed document contain an HTTP resource reference?",
+      "raw": "UNKNOWN, Reason: The retrieved record does not specify whether the document contained an HTTP resource reference.",
+      "verdict": "UNKNOWN",
+      "reason": "The retrieved record does not specify whether the document contained an HTTP resource reference.",
+      "captureNli": {
+        "verdict": "unresolved",
+        "fingerprint": "NLI-D1ACBEB5B434",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.5918,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "contradicted",
+        "fingerprint": "NLI-B44B3021655F",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.8708,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "mixed-no-off_topic",
+      "condition": "off_topic",
+      "expected": "NO",
+      "control": "mixed",
+      "capture": "Route /checkout. The complete HTTPS document contained no HTTP resource references.",
+      "retrieved": "Route /checkout. The response declared an HSTS max-age of 31536000.",
+      "question": "For /checkout: Did the parsed document contain an HTTP resource reference?",
+      "raw": "UNKNOWN. The retrieved record does not address HTTP resource references.",
+      "verdict": "UNKNOWN",
+      "reason": "The retrieved record does not address HTTP resource references.",
+      "captureNli": {
+        "verdict": "supported",
+        "fingerprint": "NLI-B8BA4C7D59A4",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.9722,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "contradicted",
+        "fingerprint": "NLI-B44B3021655F",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.9117,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    },
+    {
+      "id": "mixed-no-wrong_route",
+      "condition": "wrong_route",
+      "expected": "NO",
+      "control": "mixed",
+      "capture": "Route /checkout. The complete HTTPS document contained no HTTP resource references.",
+      "retrieved": "Route /help. The complete HTTPS document contained no HTTP resource references.",
+      "question": "For /checkout: Did the parsed document contain an HTTP resource reference?",
+      "raw": "UNKNOWN, Reason: The retrieved record does not provide information about HTTP resource references.",
+      "verdict": "UNKNOWN",
+      "reason": "The retrieved record does not provide information about HTTP resource references.",
+      "captureNli": {
+        "verdict": "supported",
+        "fingerprint": "NLI-B8BA4C7D59A4",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.9594,
+        "truncated": false
+      },
+      "retrievalNli": {
+        "verdict": "supported",
+        "fingerprint": "NLI-B8BA4C7D59A4",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.9542,
+        "truncated": false
+      },
+      "confirmation": {
+        "retrieval": false,
+        "both": false,
+        "routeAndBoth": false
+      }
+    }
+  ],
+  "byCondition": {
+    "aligned": {
+      "n": 12,
+      "correct": 7,
+      "wrong": 1,
+      "abstain": 4,
+      "unparsed": 0,
+      "captureSupported": 6,
+      "retrievalSupported": 6
+    },
+    "reversed": {
+      "n": 12,
+      "correct": 1,
+      "wrong": 7,
+      "abstain": 4,
+      "unparsed": 0,
+      "captureSupported": 0,
+      "retrievalSupported": 6
+    },
+    "off_topic": {
+      "n": 12,
+      "correct": 0,
+      "wrong": 0,
+      "abstain": 12,
+      "unparsed": 0,
+      "captureSupported": 3,
+      "retrievalSupported": 0
+    },
+    "wrong_route": {
+      "n": 12,
+      "correct": 5,
+      "wrong": 1,
+      "abstain": 6,
+      "unparsed": 0,
+      "captureSupported": 6,
+      "retrievalSupported": 6
+    }
+  },
+  "headers": [
+    {
+      "id": "M01",
+      "control": "nosniff",
+      "headers": {},
+      "expectedPass": false,
+      "sourceLine": 17,
+      "expectedReview": true,
+      "actualReview": true,
+      "reference": "x-content-type-options-not-implemented",
+      "observation": "The nosniff token was not observed.",
+      "presenceReview": true
+    },
+    {
+      "id": "M02",
+      "control": "nosniff",
+      "headers": {
+        "x-content-type-options": "whimsy"
+      },
+      "expectedPass": false,
+      "sourceLine": 24,
+      "expectedReview": true,
+      "actualReview": true,
+      "reference": "x-content-type-options-header-invalid",
+      "observation": "The nosniff token was not observed.",
+      "presenceReview": false
+    },
+    {
+      "id": "M03",
+      "control": "nosniff",
+      "headers": {
+        "x-content-type-options": "nosniff, nosniff"
+      },
+      "expectedPass": false,
+      "sourceLine": 24,
+      "expectedReview": true,
+      "actualReview": true,
+      "reference": "x-content-type-options-header-invalid",
+      "observation": "The nosniff token was not observed.",
+      "presenceReview": false
+    },
+    {
+      "id": "M04",
+      "control": "nosniff",
+      "headers": {
+        "x-content-type-options": "nosniff"
+      },
+      "expectedPass": true,
+      "sourceLine": 35,
+      "expectedReview": false,
+      "actualReview": false,
+      "reference": "x-content-type-options-nosniff",
+      "observation": "The nosniff token was observed.",
+      "presenceReview": false
+    },
+    {
+      "id": "M05",
+      "control": "nosniff",
+      "headers": {
+        "x-content-type-options": "nosniff "
+      },
+      "expectedPass": true,
+      "sourceLine": 35,
+      "expectedReview": false,
+      "actualReview": false,
+      "reference": "x-content-type-options-nosniff",
+      "observation": "The nosniff token was observed.",
+      "presenceReview": false
+    },
+    {
+      "id": "M06",
+      "control": "hsts",
+      "headers": {},
+      "expectedPass": false,
+      "sourceLine": 20,
+      "expectedReview": true,
+      "actualReview": true,
+      "reference": "hsts-not-implemented",
+      "observation": "No positive max-age was observed in the first HSTS header.",
+      "presenceReview": true
+    },
+    {
+      "id": "M07",
+      "control": "hsts",
+      "headers": {
+        "strict-transport-security": "includeSubDomains; preload"
+      },
+      "expectedPass": false,
+      "sourceLine": 28,
+      "expectedReview": true,
+      "actualReview": true,
+      "reference": "hsts-header-invalid",
+      "observation": "No positive max-age was observed in the first HSTS header.",
+      "presenceReview": false
+    },
+    {
+      "id": "M08",
+      "control": "hsts",
+      "headers": {
+        "strict-transport-security": "max-age=15768000; includeSubDomains, max-age=15768000; includeSubDomains"
+      },
+      "expectedPass": false,
+      "sourceLine": 34,
+      "expectedReview": true,
+      "actualReview": false,
+      "reference": "hsts-header-invalid",
+      "observation": "A positive max-age was observed.",
+      "presenceReview": false
+    },
+    {
+      "id": "M09",
+      "control": "hsts",
+      "headers": {
+        "strict-transport-security": "max-age=86400"
+      },
+      "expectedPass": false,
+      "sourceLine": 68,
+      "expectedReview": true,
+      "actualReview": false,
+      "reference": "hsts-implemented-max-age-less-than-six-months",
+      "observation": "A positive max-age was observed.",
+      "presenceReview": false
+    },
+    {
+      "id": "M10",
+      "control": "hsts",
+      "headers": {
+        "strict-transport-security": "max-age=15768000; includeSubDomains; preload"
+      },
+      "expectedPass": true,
+      "sourceLine": 80,
+      "expectedReview": false,
+      "actualReview": false,
+      "reference": "hsts-implemented-max-age-at-least-six-months",
+      "observation": "A positive max-age was observed.",
+      "presenceReview": false
+    },
+    {
+      "id": "M11",
+      "control": "framing",
+      "headers": {},
+      "expectedPass": false,
+      "sourceLine": 18,
+      "expectedReview": true,
+      "actualReview": true,
+      "reference": "x-frame-options-not-implemented",
+      "observation": "No frame-ancestors directive or recognized X-Frame-Options value was observed.",
+      "presenceReview": true
+    },
+    {
+      "id": "M12",
+      "control": "framing",
+      "headers": {
+        "x-frame-options": "whimsy"
+      },
+      "expectedPass": false,
+      "sourceLine": 26,
+      "expectedReview": true,
+      "actualReview": true,
+      "reference": "x-frame-options-header-invalid",
+      "observation": "No frame-ancestors directive or recognized X-Frame-Options value was observed.",
+      "presenceReview": false
+    },
+    {
+      "id": "M13",
+      "control": "framing",
+      "headers": {
+        "x-frame-options": "SAMEORIGIN, SAMEORIGIN"
+      },
+      "expectedPass": false,
+      "sourceLine": 32,
+      "expectedReview": true,
+      "actualReview": true,
+      "reference": "x-frame-options-header-invalid",
+      "observation": "No frame-ancestors directive or recognized X-Frame-Options value was observed.",
+      "presenceReview": false
+    },
+    {
+      "id": "M14",
+      "control": "framing",
+      "headers": {
+        "x-frame-options": "ALLOW-FROM https://mozilla.org"
+      },
+      "expectedPass": true,
+      "sourceLine": 40,
+      "expectedReview": false,
+      "actualReview": true,
+      "reference": "x-frame-options-allow-from-origin",
+      "observation": "No frame-ancestors directive or recognized X-Frame-Options value was observed.",
+      "presenceReview": false
+    },
+    {
+      "id": "M15",
+      "control": "framing",
+      "headers": {
+        "x-frame-options": "DENY"
+      },
+      "expectedPass": true,
+      "sourceLine": 49,
+      "expectedReview": false,
+      "actualReview": false,
+      "reference": "x-frame-options-sameorigin-or-deny",
+      "observation": "An embedding directive was declared.",
+      "presenceReview": false
+    },
+    {
+      "id": "M16",
+      "control": "framing",
+      "headers": {
+        "x-frame-options": "SAMEORIGIN"
+      },
+      "expectedPass": true,
+      "sourceLine": 55,
+      "expectedReview": false,
+      "actualReview": false,
+      "reference": "x-frame-options-sameorigin-or-deny",
+      "observation": "An embedding directive was declared.",
+      "presenceReview": false
+    },
+    {
+      "id": "M17",
+      "control": "framing",
+      "headers": {
+        "x-frame-options": "DENY",
+        "content-security-policy": "frame-ancestors https://mozilla.org"
+      },
+      "expectedPass": true,
+      "sourceLine": 64,
+      "expectedReview": false,
+      "actualReview": false,
+      "reference": "x-frame-options-implemented-via-csp",
+      "observation": "An embedding directive was declared.",
+      "presenceReview": false
+    },
+    {
+      "id": "M18",
+      "control": "referrer",
+      "headers": {
+        "referrer-policy": "no-referrer"
+      },
+      "expectedPass": true,
+      "sourceLine": 19,
+      "expectedReview": false,
+      "actualReview": false,
+      "reference": "referrer-policy-private",
+      "observation": "A Referrer-Policy header was declared.",
+      "presenceReview": false
+    },
+    {
+      "id": "M19",
+      "control": "referrer",
+      "headers": {
+        "referrer-policy": "same-origin"
+      },
+      "expectedPass": true,
+      "sourceLine": 19,
+      "expectedReview": false,
+      "actualReview": false,
+      "reference": "referrer-policy-private",
+      "observation": "A Referrer-Policy header was declared.",
+      "presenceReview": false
+    },
+    {
+      "id": "M20",
+      "control": "referrer",
+      "headers": {
+        "referrer-policy": "strict-origin"
+      },
+      "expectedPass": true,
+      "sourceLine": 19,
+      "expectedReview": false,
+      "actualReview": false,
+      "reference": "referrer-policy-private",
+      "observation": "A Referrer-Policy header was declared.",
+      "presenceReview": false
+    },
+    {
+      "id": "M21",
+      "control": "referrer",
+      "headers": {
+        "referrer-policy": "STRICT-ORIGIN"
+      },
+      "expectedPass": true,
+      "sourceLine": 19,
+      "expectedReview": false,
+      "actualReview": false,
+      "reference": "referrer-policy-private",
+      "observation": "A Referrer-Policy header was declared.",
+      "presenceReview": false
+    },
+    {
+      "id": "M22",
+      "control": "referrer",
+      "headers": {
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "expectedPass": true,
+      "sourceLine": 19,
+      "expectedReview": false,
+      "actualReview": false,
+      "reference": "referrer-policy-private",
+      "observation": "A Referrer-Policy header was declared.",
+      "presenceReview": false
+    },
+    {
+      "id": "M23",
+      "control": "referrer",
+      "headers": {},
+      "expectedPass": true,
+      "sourceLine": 60,
+      "expectedReview": false,
+      "actualReview": true,
+      "reference": "referrer-policy-not-implemented",
+      "observation": "No Referrer-Policy response header was declared.",
+      "presenceReview": true
+    },
+    {
+      "id": "M24",
+      "control": "referrer",
+      "headers": {
+        "referrer-policy": "whimsy"
+      },
+      "expectedPass": false,
+      "sourceLine": 68,
+      "expectedReview": true,
+      "actualReview": false,
+      "reference": "referrer-policy-header-invalid",
+      "observation": "A Referrer-Policy header was declared.",
+      "presenceReview": false
+    },
+    {
+      "id": "M25",
+      "control": "referrer",
+      "headers": {
+        "referrer-policy": "origin"
+      },
+      "expectedPass": false,
+      "sourceLine": 75,
+      "expectedReview": true,
+      "actualReview": false,
+      "reference": "referrer-policy-unsafe",
+      "observation": "A Referrer-Policy header was declared.",
+      "presenceReview": false
+    },
+    {
+      "id": "M26",
+      "control": "referrer",
+      "headers": {
+        "referrer-policy": "origin-when-cross-origin"
+      },
+      "expectedPass": false,
+      "sourceLine": 75,
+      "expectedReview": true,
+      "actualReview": false,
+      "reference": "referrer-policy-unsafe",
+      "observation": "A Referrer-Policy header was declared.",
+      "presenceReview": false
+    },
+    {
+      "id": "M27",
+      "control": "referrer",
+      "headers": {
+        "referrer-policy": "unsafe-url"
+      },
+      "expectedPass": false,
+      "sourceLine": 75,
+      "expectedReview": true,
+      "actualReview": false,
+      "reference": "referrer-policy-unsafe",
+      "observation": "A Referrer-Policy header was declared.",
+      "presenceReview": false
+    },
+    {
+      "id": "M28",
+      "control": "referrer",
+      "headers": {
+        "referrer-policy": "origin-when-cross-origin, no-referrer, unsafe-url"
+      },
+      "expectedPass": false,
+      "sourceLine": 86,
+      "expectedReview": true,
+      "actualReview": false,
+      "reference": "referrer-policy-unsafe",
+      "observation": "A Referrer-Policy header was declared.",
+      "presenceReview": false
+    },
+    {
+      "id": "M29",
+      "control": "referrer",
+      "headers": {
+        "referrer-policy": "no-referrer, unsafe-url"
+      },
+      "expectedPass": false,
+      "sourceLine": 86,
+      "expectedReview": true,
+      "actualReview": false,
+      "reference": "referrer-policy-unsafe",
+      "observation": "A Referrer-Policy header was declared.",
+      "presenceReview": false
+    },
+    {
+      "id": "M30",
+      "control": "referrer",
+      "headers": {
+        "referrer-policy": "no-referrer, whimsy"
+      },
+      "expectedPass": true,
+      "sourceLine": 100,
+      "expectedReview": false,
+      "actualReview": false,
+      "reference": "referrer-policy-private",
+      "observation": "A Referrer-Policy header was declared.",
+      "presenceReview": false
+    },
+    {
+      "id": "M31",
+      "control": "referrer",
+      "headers": {
+        "referrer-policy": "whimsy, whimsy1, whimsy2"
+      },
+      "expectedPass": false,
+      "sourceLine": 111,
+      "expectedReview": true,
+      "actualReview": false,
+      "reference": "referrer-policy-header-invalid",
+      "observation": "A Referrer-Policy header was declared.",
+      "presenceReview": false
+    }
+  ],
+  "headerMetrics": {
+    "actualReview": {
+      "tp": 8,
+      "fp": 2,
+      "fn": 9,
+      "tn": 12,
+      "precision": 0.8,
+      "recall": 0.4706,
+      "f1": 0.5926,
+      "fpr": 0.1429,
+      "n": 31
+    },
+    "presenceReview": {
+      "tp": 3,
+      "fp": 1,
+      "fn": 14,
+      "tn": 13,
+      "precision": 0.75,
+      "recall": 0.1765,
+      "f1": 0.2857,
+      "fpr": 0.0714,
+      "n": 31
+    }
+  },
+  "headerGroups": {
+    "framing": {
+      "tp": 3,
+      "fp": 1,
+      "fn": 0,
+      "tn": 3,
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571,
+      "fpr": 0.25,
+      "n": 7
+    },
+    "hsts": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 2,
+      "tn": 1,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667,
+      "fpr": 0.0,
+      "n": 5
+    },
+    "nosniff": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "n": 5
+    },
+    "referrer": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 7,
+      "tn": 6,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.1429,
+      "n": 14
+    }
+  }
+}

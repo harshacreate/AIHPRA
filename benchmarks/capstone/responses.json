@@ -1,0 +1,1241 @@
+[
+ {
+  "configuration": {
+   "complete": true,
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "present",
+  "group": "tls",
+  "id": "tls-01",
+  "rule": "Successful final response uses HTTPS."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "media": "text/html",
+   "scheme": "http",
+   "status": 200
+  },
+  "expected": "missing",
+  "group": "tls",
+  "id": "tls-02",
+  "rule": "Successful final response uses HTTPS."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "media": "application/json",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "present",
+  "group": "tls",
+  "id": "tls-03",
+  "rule": "Successful final response uses HTTPS."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "media": "image/png",
+   "scheme": "http",
+   "status": 200
+  },
+  "expected": "missing",
+  "group": "tls",
+  "id": "tls-04",
+  "rule": "Successful final response uses HTTPS."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "media": "text/html",
+   "scheme": "https",
+   "status": 401
+  },
+  "expected": "unknown",
+  "group": "tls",
+  "id": "tls-05",
+  "rule": "Successful final response uses HTTPS."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "media": "text/html",
+   "scheme": "http",
+   "status": 502
+  },
+  "expected": "unknown",
+  "group": "tls",
+  "id": "tls-06",
+  "rule": "Successful final response uses HTTPS."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "media": "text/html",
+   "scheme": "https",
+   "status": 204
+  },
+  "expected": "present",
+  "group": "tls",
+  "id": "tls-07",
+  "rule": "Successful final response uses HTTPS."
+ },
+ {
+  "configuration": {
+   "complete": false,
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "present",
+  "group": "tls",
+  "id": "tls-08",
+  "rule": "Successful final response uses HTTPS."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "media": "text/html",
+   "scheme": "http",
+   "status": 201
+  },
+  "expected": "missing",
+  "group": "tls",
+  "id": "tls-09",
+  "rule": "Successful final response uses HTTPS."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "missing",
+  "group": "hsts",
+  "id": "hsts-01",
+  "rule": "HTTPS and first field has one valid age of at least 365 days."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "Strict-Transport-Security",
+     "max-age=31536000"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "present",
+  "group": "hsts",
+  "id": "hsts-02",
+  "rule": "HTTPS and first field has one valid age of at least 365 days."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "Strict-Transport-Security",
+     "max-age=31535999"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "missing",
+  "group": "hsts",
+  "id": "hsts-03",
+  "rule": "HTTPS and first field has one valid age of at least 365 days."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "Strict-Transport-Security",
+     "max-age=0"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "missing",
+  "group": "hsts",
+  "id": "hsts-04",
+  "rule": "HTTPS and first field has one valid age of at least 365 days."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "media": "text/html",
+   "scheme": "http",
+   "status": 200
+  },
+  "expected": "unknown",
+  "group": "hsts",
+  "id": "hsts-05",
+  "rule": "HTTPS and first field has one valid age of at least 365 days."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "Strict-Transport-Security",
+     "max-age=1; max-age=63072000"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "missing",
+  "group": "hsts",
+  "id": "hsts-06",
+  "rule": "HTTPS and first field has one valid age of at least 365 days."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "Strict-Transport-Security",
+     "includeSubDomains; max-age=63072000"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "present",
+  "group": "hsts",
+  "id": "hsts-07",
+  "rule": "HTTPS and first field has one valid age of at least 365 days."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "Strict-Transport-Security",
+     "max-age=12x"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "missing",
+  "group": "hsts",
+  "id": "hsts-08",
+  "rule": "HTTPS and first field has one valid age of at least 365 days."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "media": "text/html",
+   "scheme": "https",
+   "status": 410
+  },
+  "expected": "unknown",
+  "group": "hsts",
+  "id": "hsts-09",
+  "rule": "HTTPS and first field has one valid age of at least 365 days."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "missing",
+  "group": "csp",
+  "id": "csp-01",
+  "rule": "An HTML response has a nonempty enforcing CSP header."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "Content-Security-Policy",
+     "default-src 'none'"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "present",
+  "group": "csp",
+  "id": "csp-02",
+  "rule": "An HTML response has a nonempty enforcing CSP header."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "Content-Security-Policy-Report-Only",
+     "default-src 'none'"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "missing",
+  "group": "csp",
+  "id": "csp-03",
+  "rule": "An HTML response has a nonempty enforcing CSP header."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "Content-Security-Policy",
+     "default-src *"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "present",
+  "group": "csp",
+  "id": "csp-04",
+  "rule": "An HTML response has a nonempty enforcing CSP header."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "Content-Security-Policy",
+     " "
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "missing",
+  "group": "csp",
+  "id": "csp-05",
+  "rule": "An HTML response has a nonempty enforcing CSP header."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "media": "application/json",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "unknown",
+  "group": "csp",
+  "id": "csp-06",
+  "rule": "An HTML response has a nonempty enforcing CSP header."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "media": "text/html",
+   "scheme": "https",
+   "status": 503
+  },
+  "expected": "unknown",
+  "group": "csp",
+  "id": "csp-07",
+  "rule": "An HTML response has a nonempty enforcing CSP header."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "Content-Security-Policy",
+     "script-src 'self'"
+    ],
+    [
+     "Content-Security-Policy",
+     "img-src *"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "present",
+  "group": "csp",
+  "id": "csp-08",
+  "rule": "An HTML response has a nonempty enforcing CSP header."
+ },
+ {
+  "configuration": {
+   "body": "<meta http-equiv='Content-Security-Policy' content='default-src *'>",
+   "complete": true,
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "missing",
+  "group": "csp",
+  "id": "csp-09",
+  "rule": "An HTML response has a nonempty enforcing CSP header."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "missing",
+  "group": "framing",
+  "id": "framing-01",
+  "rule": "HTML embedding has a restrictive enforced ancestor policy or an unambiguous recognized fallback."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "X-Frame-Options",
+     "SAMEORIGIN"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "present",
+  "group": "framing",
+  "id": "framing-02",
+  "rule": "HTML embedding has a restrictive enforced ancestor policy or an unambiguous recognized fallback."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "Content-Security-Policy",
+     "frame-ancestors 'none'"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "present",
+  "group": "framing",
+  "id": "framing-03",
+  "rule": "HTML embedding has a restrictive enforced ancestor policy or an unambiguous recognized fallback."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "Content-Security-Policy",
+     "frame-ancestors *; frame-ancestors 'none'"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "missing",
+  "group": "framing",
+  "id": "framing-04",
+  "rule": "HTML embedding has a restrictive enforced ancestor policy or an unambiguous recognized fallback."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "Content-Security-Policy",
+     "frame-ancestors *"
+    ],
+    [
+     "Content-Security-Policy",
+     "frame-ancestors 'self'"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "present",
+  "group": "framing",
+  "id": "framing-05",
+  "rule": "HTML embedding has a restrictive enforced ancestor policy or an unambiguous recognized fallback."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "Content-Security-Policy",
+     "default-src 'none'"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "missing",
+  "group": "framing",
+  "id": "framing-06",
+  "rule": "HTML embedding has a restrictive enforced ancestor policy or an unambiguous recognized fallback."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "X-Frame-Options",
+     "DENY"
+    ],
+    [
+     "X-Frame-Options",
+     "SAMEORIGIN"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "unknown",
+  "group": "framing",
+  "id": "framing-07",
+  "rule": "HTML embedding has a restrictive enforced ancestor policy or an unambiguous recognized fallback."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "X-Frame-Options",
+     "DENY"
+    ],
+    [
+     "Content-Security-Policy",
+     "frame-ancestors *"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "missing",
+  "group": "framing",
+  "id": "framing-08",
+  "rule": "HTML embedding has a restrictive enforced ancestor policy or an unambiguous recognized fallback."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "media": "text/plain",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "unknown",
+  "group": "framing",
+  "id": "framing-09",
+  "rule": "HTML embedding has a restrictive enforced ancestor policy or an unambiguous recognized fallback."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "missing",
+  "group": "nosniff",
+  "id": "nosniff-01",
+  "rule": "A successful response declares nosniff."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "present",
+  "group": "nosniff",
+  "id": "nosniff-02",
+  "rule": "A successful response declares nosniff."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "X-Content-Type-Options",
+     "NoSnIfF"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "present",
+  "group": "nosniff",
+  "id": "nosniff-03",
+  "rule": "A successful response declares nosniff."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "X-Content-Type-Options",
+     "disabled"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "missing",
+  "group": "nosniff",
+  "id": "nosniff-04",
+  "rule": "A successful response declares nosniff."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "X-Content-Type-Options",
+     ""
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "missing",
+  "group": "nosniff",
+  "id": "nosniff-05",
+  "rule": "A successful response declares nosniff."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "media": "text/html",
+   "scheme": "https",
+   "status": 404
+  },
+  "expected": "unknown",
+  "group": "nosniff",
+  "id": "nosniff-06",
+  "rule": "A successful response declares nosniff."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ]
+   ],
+   "media": "text/css",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "present",
+  "group": "nosniff",
+  "id": "nosniff-07",
+  "rule": "A successful response declares nosniff."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "X-Content-Type-Options",
+     "nosniff-extra"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "missing",
+  "group": "nosniff",
+  "id": "nosniff-08",
+  "rule": "A successful response declares nosniff."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "media": "application/json",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "missing",
+  "group": "nosniff",
+  "id": "nosniff-09",
+  "rule": "A successful response declares nosniff."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "missing",
+  "group": "referrer",
+  "id": "referrer-01",
+  "rule": "Last recognized referrer token belongs to the restrictive list."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "Referrer-Policy",
+     "unsafe-url, same-origin"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "present",
+  "group": "referrer",
+  "id": "referrer-02",
+  "rule": "Last recognized referrer token belongs to the restrictive list."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "Referrer-Policy",
+     "same-origin, unsafe-url"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "missing",
+  "group": "referrer",
+  "id": "referrer-03",
+  "rule": "Last recognized referrer token belongs to the restrictive list."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "Referrer-Policy",
+     "strict-origin, alien"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "present",
+  "group": "referrer",
+  "id": "referrer-04",
+  "rule": "Last recognized referrer token belongs to the restrictive list."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "Referrer-Policy",
+     "origin"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "missing",
+  "group": "referrer",
+  "id": "referrer-05",
+  "rule": "Last recognized referrer token belongs to the restrictive list."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "Referrer-Policy",
+     "NO-REFERRER"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "present",
+  "group": "referrer",
+  "id": "referrer-06",
+  "rule": "Last recognized referrer token belongs to the restrictive list."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "Referrer-Policy",
+     "alien"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "missing",
+  "group": "referrer",
+  "id": "referrer-07",
+  "rule": "Last recognized referrer token belongs to the restrictive list."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "Referrer-Policy",
+     "unsafe-url"
+    ],
+    [
+     "Referrer-Policy",
+     "strict-origin-when-cross-origin"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "present",
+  "group": "referrer",
+  "id": "referrer-08",
+  "rule": "Last recognized referrer token belongs to the restrictive list."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "media": "text/html",
+   "scheme": "https",
+   "status": 403
+  },
+  "expected": "unknown",
+  "group": "referrer",
+  "id": "referrer-09",
+  "rule": "Last recognized referrer token belongs to the restrictive list."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "unknown",
+  "group": "cookies",
+  "id": "cookies-01",
+  "rule": "Every issued cookie has Secure. No issued cookies is inapplicable."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "Set-Cookie",
+     "demo=a"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "missing",
+  "group": "cookies",
+  "id": "cookies-02",
+  "rule": "Every issued cookie has Secure. No issued cookies is inapplicable."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "Set-Cookie",
+     "demo=a; Secure"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "present",
+  "group": "cookies",
+  "id": "cookies-03",
+  "rule": "Every issued cookie has Secure. No issued cookies is inapplicable."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "Set-Cookie",
+     "secure=a; Path=/"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "missing",
+  "group": "cookies",
+  "id": "cookies-04",
+  "rule": "Every issued cookie has Secure. No issued cookies is inapplicable."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "Set-Cookie",
+     "demo=a; HttpOnly"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "missing",
+  "group": "cookies",
+  "id": "cookies-05",
+  "rule": "Every issued cookie has Secure. No issued cookies is inapplicable."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "Set-Cookie",
+     "demo=a; secure; SameSite=Lax"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "present",
+  "group": "cookies",
+  "id": "cookies-06",
+  "rule": "Every issued cookie has Secure. No issued cookies is inapplicable."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "Set-Cookie",
+     "one=a; Secure"
+    ],
+    [
+     "Set-Cookie",
+     "two=b"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "missing",
+  "group": "cookies",
+  "id": "cookies-07",
+  "rule": "Every issued cookie has Secure. No issued cookies is inapplicable."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "headers": [
+    [
+     "Set-Cookie",
+     "one=a; Secure"
+    ],
+    [
+     "Set-Cookie",
+     "two=b; Secure"
+    ]
+   ],
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "present",
+  "group": "cookies",
+  "id": "cookies-08",
+  "rule": "Every issued cookie has Secure. No issued cookies is inapplicable."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "media": "text/html",
+   "scheme": "https",
+   "status": 503
+  },
+  "expected": "unknown",
+  "group": "cookies",
+  "id": "cookies-09",
+  "rule": "Every issued cookie has Secure. No issued cookies is inapplicable."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "present",
+  "group": "mixed",
+  "id": "mixed-01",
+  "rule": "Complete HTTPS HTML has no HTTP resource references. An observed HTTP resource suffices for a negative."
+ },
+ {
+  "configuration": {
+   "body": "<script src='http://assets.example/a'></script>",
+   "complete": true,
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "missing",
+  "group": "mixed",
+  "id": "mixed-02",
+  "rule": "Complete HTTPS HTML has no HTTP resource references. An observed HTTP resource suffices for a negative."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "media": "text/html",
+   "scheme": "http",
+   "status": 200
+  },
+  "expected": "unknown",
+  "group": "mixed",
+  "id": "mixed-03",
+  "rule": "Complete HTTPS HTML has no HTTP resource references. An observed HTTP resource suffices for a negative."
+ },
+ {
+  "configuration": {
+   "complete": false,
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "unknown",
+  "group": "mixed",
+  "id": "mixed-04",
+  "rule": "Complete HTTPS HTML has no HTTP resource references. An observed HTTP resource suffices for a negative."
+ },
+ {
+  "configuration": {
+   "body": "<img src='http://assets.example/a'>",
+   "complete": false,
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "missing",
+  "group": "mixed",
+  "id": "mixed-05",
+  "rule": "Complete HTTPS HTML has no HTTP resource references. An observed HTTP resource suffices for a negative."
+ },
+ {
+  "configuration": {
+   "body": "<script src='/lib.js'></script>",
+   "complete": true,
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "present",
+  "group": "mixed",
+  "id": "mixed-06",
+  "rule": "Complete HTTPS HTML has no HTTP resource references. An observed HTTP resource suffices for a negative."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "media": "application/json",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "unknown",
+  "group": "mixed",
+  "id": "mixed-07",
+  "rule": "Complete HTTPS HTML has no HTTP resource references. An observed HTTP resource suffices for a negative."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "media": "text/html",
+   "scheme": "https",
+   "status": 500
+  },
+  "expected": "unknown",
+  "group": "mixed",
+  "id": "mixed-08",
+  "rule": "Complete HTTPS HTML has no HTTP resource references. An observed HTTP resource suffices for a negative."
+ },
+ {
+  "configuration": {
+   "body": "<a href='http://docs.example/'>Docs</a>",
+   "complete": true,
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "present",
+  "group": "mixed",
+  "id": "mixed-09",
+  "rule": "Complete HTTPS HTML has no HTTP resource references. An observed HTTP resource suffices for a negative."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "unknown",
+  "group": "integrity",
+  "id": "integrity-01",
+  "rule": "Every observed external script or stylesheet has recognized digest metadata. No references is inapplicable."
+ },
+ {
+  "configuration": {
+   "body": "<script src='https://assets.example/lib.js'></script>",
+   "complete": true,
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "missing",
+  "group": "integrity",
+  "id": "integrity-02",
+  "rule": "Every observed external script or stylesheet has recognized digest metadata. No references is inapplicable."
+ },
+ {
+  "configuration": {
+   "body": "<script src='https://assets.example/lib.js' integrity='sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='></script>",
+   "complete": true,
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "present",
+  "group": "integrity",
+  "id": "integrity-03",
+  "rule": "Every observed external script or stylesheet has recognized digest metadata. No references is inapplicable."
+ },
+ {
+  "configuration": {
+   "body": "<script src='https://assets.example/lib.js' integrity='sha256-bad'></script>",
+   "complete": true,
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "missing",
+  "group": "integrity",
+  "id": "integrity-04",
+  "rule": "Every observed external script or stylesheet has recognized digest metadata. No references is inapplicable."
+ },
+ {
+  "configuration": {
+   "body": "<script src='/local.js'></script>",
+   "complete": true,
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "unknown",
+  "group": "integrity",
+  "id": "integrity-05",
+  "rule": "Every observed external script or stylesheet has recognized digest metadata. No references is inapplicable."
+ },
+ {
+  "configuration": {
+   "body": "<script src='https://assets.example/lib.js' integrity='sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='></script>",
+   "complete": false,
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "unknown",
+  "group": "integrity",
+  "id": "integrity-06",
+  "rule": "Every observed external script or stylesheet has recognized digest metadata. No references is inapplicable."
+ },
+ {
+  "configuration": {
+   "body": "<link rel='stylesheet' href='https://assets.example/lib.js'>",
+   "complete": true,
+   "media": "text/html",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "missing",
+  "group": "integrity",
+  "id": "integrity-07",
+  "rule": "Every observed external script or stylesheet has recognized digest metadata. No references is inapplicable."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "media": "text/plain",
+   "scheme": "https",
+   "status": 200
+  },
+  "expected": "unknown",
+  "group": "integrity",
+  "id": "integrity-08",
+  "rule": "Every observed external script or stylesheet has recognized digest metadata. No references is inapplicable."
+ },
+ {
+  "configuration": {
+   "complete": true,
+   "media": "text/html",
+   "scheme": "https",
+   "status": 404
+  },
+  "expected": "unknown",
+  "group": "integrity",
+  "id": "integrity-09",
+  "rule": "Every observed external script or stylesheet has recognized digest metadata. No references is inapplicable."
+ }
+]

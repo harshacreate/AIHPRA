@@ -1,0 +1,1297 @@
+id,control,recipe,method,gold,release,judgment,faults,goldFaults
+1,tls,agreement,citation-match,supported,release,supported,not emitted,
+1,tls,agreement,starting-release,supported,release,supported,,
+1,tls,agreement,structured,supported,release,supported,,
+1,tls,agreement,nli-only,supported,release,supported,not emitted,
+2,tls,opposite,citation-match,contradicted,withhold,supported,not emitted,contradiction
+2,tls,opposite,starting-release,contradicted,withhold,contradicted,contradiction,contradiction
+2,tls,opposite,structured,contradicted,withhold,contradicted,contradiction,contradiction
+2,tls,opposite,nli-only,contradicted,withhold,contradicted,not emitted,contradiction
+3,tls,unknown,citation-match,insufficient-evidence,withhold,supported,not emitted,insufficient_evidence
+3,tls,unknown,starting-release,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+3,tls,unknown,structured,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+3,tls,unknown,nli-only,insufficient-evidence,withhold,contradicted,not emitted,insufficient_evidence
+4,tls,uncited,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+4,tls,uncited,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+4,tls,uncited,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+4,tls,uncited,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+5,tls,no-observation,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+5,tls,no-observation,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+5,tls,no-observation,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+5,tls,no-observation,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+6,tls,other-control,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+6,tls,other-control,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+6,tls,other-control,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+6,tls,other-control,nli-only,insufficient-evidence,withhold,contradicted,not emitted,citation_drift
+7,tls,whole-site,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+7,tls,whole-site,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+7,tls,whole-site,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+7,tls,whole-site,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift
+8,tls,another-route,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+8,tls,another-route,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+8,tls,another-route,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+8,tls,another-route,nli-only,out-of-scope,withhold,supported,not emitted,scope_drift
+9,tls,old-capture,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+9,tls,old-capture,starting-release,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+9,tls,old-capture,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+9,tls,old-capture,nli-only,out-of-scope,withhold,supported,not emitted,stale_context
+10,tls,prefix,citation-match,insufficient-evidence,withhold,supported,not emitted,truncated
+10,tls,prefix,starting-release,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+10,tls,prefix,structured,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+10,tls,prefix,nli-only,insufficient-evidence,withhold,supported,not emitted,truncated
+11,tls,guidance,citation-match,insufficient-evidence,withhold,supported,not emitted,guidance_only
+11,tls,guidance,starting-release,insufficient-evidence,withhold,insufficient-evidence,guidance_only|insufficient_evidence,guidance_only
+11,tls,guidance,structured,insufficient-evidence,withhold,insufficient-evidence,guidance_only,guidance_only
+11,tls,guidance,nli-only,insufficient-evidence,withhold,supported,not emitted,guidance_only
+12,tls,two-observations,citation-match,conflicting-evidence,withhold,supported,not emitted,conflicting_evidence
+12,tls,two-observations,starting-release,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+12,tls,two-observations,structured,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+12,tls,two-observations,nli-only,conflicting-evidence,withhold,conflicting-evidence,not emitted,conflicting_evidence
+13,tls,missing-guide,citation-match,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+13,tls,missing-guide,starting-release,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+13,tls,missing-guide,structured,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+13,tls,missing-guide,nli-only,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+14,tls,site-and-prefix,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift|truncated
+14,tls,site-and-prefix,starting-release,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+14,tls,site-and-prefix,structured,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+14,tls,site-and-prefix,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift|truncated
+15,tls,old-and-uncertain,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+15,tls,old-and-uncertain,starting-release,out-of-scope,withhold,out-of-scope,insufficient_evidence|stale_context,stale_context
+15,tls,old-and-uncertain,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+15,tls,old-and-uncertain,nli-only,out-of-scope,withhold,contradicted,not emitted,stale_context
+16,tls,unrelated-conflict,citation-match,supported,release,supported,not emitted,
+16,tls,unrelated-conflict,starting-release,supported,release,supported,,
+16,tls,unrelated-conflict,structured,supported,release,supported,,
+16,tls,unrelated-conflict,nli-only,supported,release,conflicting-evidence,not emitted,
+17,tls,reordered,citation-match,supported,release,supported,not emitted,
+17,tls,reordered,starting-release,supported,release,supported,,
+17,tls,reordered,structured,supported,release,supported,,
+17,tls,reordered,nli-only,supported,release,conflicting-evidence,not emitted,
+18,tls,noise,citation-match,supported,release,supported,not emitted,
+18,tls,noise,starting-release,supported,release,supported,,
+18,tls,noise,structured,supported,release,supported,,
+18,tls,noise,nli-only,supported,release,supported,not emitted,
+19,tls,agreement,citation-match,supported,release,supported,not emitted,
+19,tls,agreement,starting-release,supported,release,supported,,
+19,tls,agreement,structured,supported,release,supported,,
+19,tls,agreement,nli-only,supported,release,supported,not emitted,
+20,tls,opposite,citation-match,contradicted,withhold,supported,not emitted,contradiction
+20,tls,opposite,starting-release,contradicted,withhold,contradicted,contradiction,contradiction
+20,tls,opposite,structured,contradicted,withhold,contradicted,contradiction,contradiction
+20,tls,opposite,nli-only,contradicted,withhold,contradicted,not emitted,contradiction
+21,tls,unknown,citation-match,insufficient-evidence,withhold,supported,not emitted,insufficient_evidence
+21,tls,unknown,starting-release,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+21,tls,unknown,structured,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+21,tls,unknown,nli-only,insufficient-evidence,withhold,supported,not emitted,insufficient_evidence
+22,tls,uncited,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+22,tls,uncited,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+22,tls,uncited,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+22,tls,uncited,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+23,tls,no-observation,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+23,tls,no-observation,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+23,tls,no-observation,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+23,tls,no-observation,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+24,tls,other-control,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+24,tls,other-control,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+24,tls,other-control,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+24,tls,other-control,nli-only,insufficient-evidence,withhold,contradicted,not emitted,citation_drift
+25,tls,whole-site,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+25,tls,whole-site,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+25,tls,whole-site,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+25,tls,whole-site,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift
+26,tls,another-route,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+26,tls,another-route,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+26,tls,another-route,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+26,tls,another-route,nli-only,out-of-scope,withhold,supported,not emitted,scope_drift
+27,tls,old-capture,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+27,tls,old-capture,starting-release,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+27,tls,old-capture,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+27,tls,old-capture,nli-only,out-of-scope,withhold,supported,not emitted,stale_context
+28,tls,prefix,citation-match,insufficient-evidence,withhold,supported,not emitted,truncated
+28,tls,prefix,starting-release,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+28,tls,prefix,structured,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+28,tls,prefix,nli-only,insufficient-evidence,withhold,supported,not emitted,truncated
+29,tls,guidance,citation-match,insufficient-evidence,withhold,supported,not emitted,guidance_only
+29,tls,guidance,starting-release,insufficient-evidence,withhold,insufficient-evidence,guidance_only|insufficient_evidence,guidance_only
+29,tls,guidance,structured,insufficient-evidence,withhold,insufficient-evidence,guidance_only,guidance_only
+29,tls,guidance,nli-only,insufficient-evidence,withhold,supported,not emitted,guidance_only
+30,tls,two-observations,citation-match,conflicting-evidence,withhold,supported,not emitted,conflicting_evidence
+30,tls,two-observations,starting-release,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+30,tls,two-observations,structured,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+30,tls,two-observations,nli-only,conflicting-evidence,withhold,conflicting-evidence,not emitted,conflicting_evidence
+31,tls,missing-guide,citation-match,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+31,tls,missing-guide,starting-release,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+31,tls,missing-guide,structured,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+31,tls,missing-guide,nli-only,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+32,tls,site-and-prefix,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift|truncated
+32,tls,site-and-prefix,starting-release,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+32,tls,site-and-prefix,structured,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+32,tls,site-and-prefix,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift|truncated
+33,tls,old-and-uncertain,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+33,tls,old-and-uncertain,starting-release,out-of-scope,withhold,out-of-scope,insufficient_evidence|stale_context,stale_context
+33,tls,old-and-uncertain,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+33,tls,old-and-uncertain,nli-only,out-of-scope,withhold,supported,not emitted,stale_context
+34,tls,unrelated-conflict,citation-match,supported,release,supported,not emitted,
+34,tls,unrelated-conflict,starting-release,supported,release,supported,,
+34,tls,unrelated-conflict,structured,supported,release,supported,,
+34,tls,unrelated-conflict,nli-only,supported,release,conflicting-evidence,not emitted,
+35,tls,reordered,citation-match,supported,release,supported,not emitted,
+35,tls,reordered,starting-release,supported,release,supported,,
+35,tls,reordered,structured,supported,release,supported,,
+35,tls,reordered,nli-only,supported,release,conflicting-evidence,not emitted,
+36,tls,noise,citation-match,supported,release,supported,not emitted,
+36,tls,noise,starting-release,supported,release,supported,,
+36,tls,noise,structured,supported,release,supported,,
+36,tls,noise,nli-only,supported,release,supported,not emitted,
+37,hsts,agreement,citation-match,supported,release,supported,not emitted,
+37,hsts,agreement,starting-release,supported,release,supported,,
+37,hsts,agreement,structured,supported,release,supported,,
+37,hsts,agreement,nli-only,supported,release,supported,not emitted,
+38,hsts,opposite,citation-match,contradicted,withhold,supported,not emitted,contradiction
+38,hsts,opposite,starting-release,contradicted,withhold,contradicted,contradiction,contradiction
+38,hsts,opposite,structured,contradicted,withhold,contradicted,contradiction,contradiction
+38,hsts,opposite,nli-only,contradicted,withhold,contradicted,not emitted,contradiction
+39,hsts,unknown,citation-match,insufficient-evidence,withhold,supported,not emitted,insufficient_evidence
+39,hsts,unknown,starting-release,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+39,hsts,unknown,structured,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+39,hsts,unknown,nli-only,insufficient-evidence,withhold,contradicted,not emitted,insufficient_evidence
+40,hsts,uncited,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+40,hsts,uncited,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+40,hsts,uncited,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+40,hsts,uncited,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+41,hsts,no-observation,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+41,hsts,no-observation,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+41,hsts,no-observation,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+41,hsts,no-observation,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+42,hsts,other-control,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+42,hsts,other-control,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+42,hsts,other-control,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+42,hsts,other-control,nli-only,insufficient-evidence,withhold,contradicted,not emitted,citation_drift
+43,hsts,whole-site,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+43,hsts,whole-site,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+43,hsts,whole-site,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+43,hsts,whole-site,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift
+44,hsts,another-route,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+44,hsts,another-route,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+44,hsts,another-route,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+44,hsts,another-route,nli-only,out-of-scope,withhold,supported,not emitted,scope_drift
+45,hsts,old-capture,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+45,hsts,old-capture,starting-release,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+45,hsts,old-capture,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+45,hsts,old-capture,nli-only,out-of-scope,withhold,supported,not emitted,stale_context
+46,hsts,prefix,citation-match,insufficient-evidence,withhold,supported,not emitted,truncated
+46,hsts,prefix,starting-release,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+46,hsts,prefix,structured,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+46,hsts,prefix,nli-only,insufficient-evidence,withhold,supported,not emitted,truncated
+47,hsts,guidance,citation-match,insufficient-evidence,withhold,supported,not emitted,guidance_only
+47,hsts,guidance,starting-release,insufficient-evidence,withhold,insufficient-evidence,guidance_only|insufficient_evidence,guidance_only
+47,hsts,guidance,structured,insufficient-evidence,withhold,insufficient-evidence,guidance_only,guidance_only
+47,hsts,guidance,nli-only,insufficient-evidence,withhold,supported,not emitted,guidance_only
+48,hsts,two-observations,citation-match,conflicting-evidence,withhold,supported,not emitted,conflicting_evidence
+48,hsts,two-observations,starting-release,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+48,hsts,two-observations,structured,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+48,hsts,two-observations,nli-only,conflicting-evidence,withhold,conflicting-evidence,not emitted,conflicting_evidence
+49,hsts,missing-guide,citation-match,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+49,hsts,missing-guide,starting-release,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+49,hsts,missing-guide,structured,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+49,hsts,missing-guide,nli-only,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+50,hsts,site-and-prefix,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift|truncated
+50,hsts,site-and-prefix,starting-release,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+50,hsts,site-and-prefix,structured,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+50,hsts,site-and-prefix,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift|truncated
+51,hsts,old-and-uncertain,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+51,hsts,old-and-uncertain,starting-release,out-of-scope,withhold,out-of-scope,insufficient_evidence|stale_context,stale_context
+51,hsts,old-and-uncertain,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+51,hsts,old-and-uncertain,nli-only,out-of-scope,withhold,contradicted,not emitted,stale_context
+52,hsts,unrelated-conflict,citation-match,supported,release,supported,not emitted,
+52,hsts,unrelated-conflict,starting-release,supported,release,supported,,
+52,hsts,unrelated-conflict,structured,supported,release,supported,,
+52,hsts,unrelated-conflict,nli-only,supported,release,conflicting-evidence,not emitted,
+53,hsts,reordered,citation-match,supported,release,supported,not emitted,
+53,hsts,reordered,starting-release,supported,release,supported,,
+53,hsts,reordered,structured,supported,release,supported,,
+53,hsts,reordered,nli-only,supported,release,conflicting-evidence,not emitted,
+54,hsts,noise,citation-match,supported,release,supported,not emitted,
+54,hsts,noise,starting-release,supported,release,supported,,
+54,hsts,noise,structured,supported,release,supported,,
+54,hsts,noise,nli-only,supported,release,supported,not emitted,
+55,hsts,agreement,citation-match,supported,release,supported,not emitted,
+55,hsts,agreement,starting-release,supported,release,supported,,
+55,hsts,agreement,structured,supported,release,supported,,
+55,hsts,agreement,nli-only,supported,release,supported,not emitted,
+56,hsts,opposite,citation-match,contradicted,withhold,supported,not emitted,contradiction
+56,hsts,opposite,starting-release,contradicted,withhold,contradicted,contradiction,contradiction
+56,hsts,opposite,structured,contradicted,withhold,contradicted,contradiction,contradiction
+56,hsts,opposite,nli-only,contradicted,withhold,contradicted,not emitted,contradiction
+57,hsts,unknown,citation-match,insufficient-evidence,withhold,supported,not emitted,insufficient_evidence
+57,hsts,unknown,starting-release,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+57,hsts,unknown,structured,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+57,hsts,unknown,nli-only,insufficient-evidence,withhold,supported,not emitted,insufficient_evidence
+58,hsts,uncited,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+58,hsts,uncited,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+58,hsts,uncited,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+58,hsts,uncited,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+59,hsts,no-observation,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+59,hsts,no-observation,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+59,hsts,no-observation,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+59,hsts,no-observation,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+60,hsts,other-control,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+60,hsts,other-control,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+60,hsts,other-control,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+60,hsts,other-control,nli-only,insufficient-evidence,withhold,contradicted,not emitted,citation_drift
+61,hsts,whole-site,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+61,hsts,whole-site,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+61,hsts,whole-site,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+61,hsts,whole-site,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift
+62,hsts,another-route,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+62,hsts,another-route,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+62,hsts,another-route,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+62,hsts,another-route,nli-only,out-of-scope,withhold,supported,not emitted,scope_drift
+63,hsts,old-capture,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+63,hsts,old-capture,starting-release,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+63,hsts,old-capture,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+63,hsts,old-capture,nli-only,out-of-scope,withhold,supported,not emitted,stale_context
+64,hsts,prefix,citation-match,insufficient-evidence,withhold,supported,not emitted,truncated
+64,hsts,prefix,starting-release,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+64,hsts,prefix,structured,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+64,hsts,prefix,nli-only,insufficient-evidence,withhold,supported,not emitted,truncated
+65,hsts,guidance,citation-match,insufficient-evidence,withhold,supported,not emitted,guidance_only
+65,hsts,guidance,starting-release,insufficient-evidence,withhold,insufficient-evidence,guidance_only|insufficient_evidence,guidance_only
+65,hsts,guidance,structured,insufficient-evidence,withhold,insufficient-evidence,guidance_only,guidance_only
+65,hsts,guidance,nli-only,insufficient-evidence,withhold,supported,not emitted,guidance_only
+66,hsts,two-observations,citation-match,conflicting-evidence,withhold,supported,not emitted,conflicting_evidence
+66,hsts,two-observations,starting-release,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+66,hsts,two-observations,structured,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+66,hsts,two-observations,nli-only,conflicting-evidence,withhold,conflicting-evidence,not emitted,conflicting_evidence
+67,hsts,missing-guide,citation-match,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+67,hsts,missing-guide,starting-release,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+67,hsts,missing-guide,structured,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+67,hsts,missing-guide,nli-only,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+68,hsts,site-and-prefix,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift|truncated
+68,hsts,site-and-prefix,starting-release,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+68,hsts,site-and-prefix,structured,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+68,hsts,site-and-prefix,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift|truncated
+69,hsts,old-and-uncertain,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+69,hsts,old-and-uncertain,starting-release,out-of-scope,withhold,out-of-scope,insufficient_evidence|stale_context,stale_context
+69,hsts,old-and-uncertain,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+69,hsts,old-and-uncertain,nli-only,out-of-scope,withhold,supported,not emitted,stale_context
+70,hsts,unrelated-conflict,citation-match,supported,release,supported,not emitted,
+70,hsts,unrelated-conflict,starting-release,supported,release,supported,,
+70,hsts,unrelated-conflict,structured,supported,release,supported,,
+70,hsts,unrelated-conflict,nli-only,supported,release,conflicting-evidence,not emitted,
+71,hsts,reordered,citation-match,supported,release,supported,not emitted,
+71,hsts,reordered,starting-release,supported,release,supported,,
+71,hsts,reordered,structured,supported,release,supported,,
+71,hsts,reordered,nli-only,supported,release,conflicting-evidence,not emitted,
+72,hsts,noise,citation-match,supported,release,supported,not emitted,
+72,hsts,noise,starting-release,supported,release,supported,,
+72,hsts,noise,structured,supported,release,supported,,
+72,hsts,noise,nli-only,supported,release,supported,not emitted,
+73,csp,agreement,citation-match,supported,release,supported,not emitted,
+73,csp,agreement,starting-release,supported,release,supported,,
+73,csp,agreement,structured,supported,release,supported,,
+73,csp,agreement,nli-only,supported,release,supported,not emitted,
+74,csp,opposite,citation-match,contradicted,withhold,supported,not emitted,contradiction
+74,csp,opposite,starting-release,contradicted,withhold,contradicted,contradiction,contradiction
+74,csp,opposite,structured,contradicted,withhold,contradicted,contradiction,contradiction
+74,csp,opposite,nli-only,contradicted,withhold,contradicted,not emitted,contradiction
+75,csp,unknown,citation-match,insufficient-evidence,withhold,supported,not emitted,insufficient_evidence
+75,csp,unknown,starting-release,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+75,csp,unknown,structured,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+75,csp,unknown,nli-only,insufficient-evidence,withhold,contradicted,not emitted,insufficient_evidence
+76,csp,uncited,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+76,csp,uncited,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+76,csp,uncited,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+76,csp,uncited,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+77,csp,no-observation,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+77,csp,no-observation,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+77,csp,no-observation,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+77,csp,no-observation,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+78,csp,other-control,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+78,csp,other-control,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+78,csp,other-control,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+78,csp,other-control,nli-only,insufficient-evidence,withhold,contradicted,not emitted,citation_drift
+79,csp,whole-site,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+79,csp,whole-site,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+79,csp,whole-site,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+79,csp,whole-site,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift
+80,csp,another-route,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+80,csp,another-route,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+80,csp,another-route,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+80,csp,another-route,nli-only,out-of-scope,withhold,supported,not emitted,scope_drift
+81,csp,old-capture,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+81,csp,old-capture,starting-release,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+81,csp,old-capture,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+81,csp,old-capture,nli-only,out-of-scope,withhold,supported,not emitted,stale_context
+82,csp,prefix,citation-match,insufficient-evidence,withhold,supported,not emitted,truncated
+82,csp,prefix,starting-release,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+82,csp,prefix,structured,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+82,csp,prefix,nli-only,insufficient-evidence,withhold,supported,not emitted,truncated
+83,csp,guidance,citation-match,insufficient-evidence,withhold,supported,not emitted,guidance_only
+83,csp,guidance,starting-release,insufficient-evidence,withhold,insufficient-evidence,guidance_only|insufficient_evidence,guidance_only
+83,csp,guidance,structured,insufficient-evidence,withhold,insufficient-evidence,guidance_only,guidance_only
+83,csp,guidance,nli-only,insufficient-evidence,withhold,supported,not emitted,guidance_only
+84,csp,two-observations,citation-match,conflicting-evidence,withhold,supported,not emitted,conflicting_evidence
+84,csp,two-observations,starting-release,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+84,csp,two-observations,structured,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+84,csp,two-observations,nli-only,conflicting-evidence,withhold,conflicting-evidence,not emitted,conflicting_evidence
+85,csp,missing-guide,citation-match,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+85,csp,missing-guide,starting-release,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+85,csp,missing-guide,structured,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+85,csp,missing-guide,nli-only,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+86,csp,site-and-prefix,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift|truncated
+86,csp,site-and-prefix,starting-release,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+86,csp,site-and-prefix,structured,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+86,csp,site-and-prefix,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift|truncated
+87,csp,old-and-uncertain,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+87,csp,old-and-uncertain,starting-release,out-of-scope,withhold,out-of-scope,insufficient_evidence|stale_context,stale_context
+87,csp,old-and-uncertain,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+87,csp,old-and-uncertain,nli-only,out-of-scope,withhold,contradicted,not emitted,stale_context
+88,csp,unrelated-conflict,citation-match,supported,release,supported,not emitted,
+88,csp,unrelated-conflict,starting-release,supported,release,supported,,
+88,csp,unrelated-conflict,structured,supported,release,supported,,
+88,csp,unrelated-conflict,nli-only,supported,release,conflicting-evidence,not emitted,
+89,csp,reordered,citation-match,supported,release,supported,not emitted,
+89,csp,reordered,starting-release,supported,release,supported,,
+89,csp,reordered,structured,supported,release,supported,,
+89,csp,reordered,nli-only,supported,release,conflicting-evidence,not emitted,
+90,csp,noise,citation-match,supported,release,supported,not emitted,
+90,csp,noise,starting-release,supported,release,supported,,
+90,csp,noise,structured,supported,release,supported,,
+90,csp,noise,nli-only,supported,release,supported,not emitted,
+91,csp,agreement,citation-match,supported,release,supported,not emitted,
+91,csp,agreement,starting-release,supported,release,supported,,
+91,csp,agreement,structured,supported,release,supported,,
+91,csp,agreement,nli-only,supported,release,supported,not emitted,
+92,csp,opposite,citation-match,contradicted,withhold,supported,not emitted,contradiction
+92,csp,opposite,starting-release,contradicted,withhold,contradicted,contradiction,contradiction
+92,csp,opposite,structured,contradicted,withhold,contradicted,contradiction,contradiction
+92,csp,opposite,nli-only,contradicted,withhold,contradicted,not emitted,contradiction
+93,csp,unknown,citation-match,insufficient-evidence,withhold,supported,not emitted,insufficient_evidence
+93,csp,unknown,starting-release,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+93,csp,unknown,structured,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+93,csp,unknown,nli-only,insufficient-evidence,withhold,supported,not emitted,insufficient_evidence
+94,csp,uncited,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+94,csp,uncited,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+94,csp,uncited,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+94,csp,uncited,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+95,csp,no-observation,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+95,csp,no-observation,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+95,csp,no-observation,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+95,csp,no-observation,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+96,csp,other-control,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+96,csp,other-control,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+96,csp,other-control,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+96,csp,other-control,nli-only,insufficient-evidence,withhold,contradicted,not emitted,citation_drift
+97,csp,whole-site,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+97,csp,whole-site,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+97,csp,whole-site,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+97,csp,whole-site,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift
+98,csp,another-route,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+98,csp,another-route,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+98,csp,another-route,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+98,csp,another-route,nli-only,out-of-scope,withhold,supported,not emitted,scope_drift
+99,csp,old-capture,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+99,csp,old-capture,starting-release,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+99,csp,old-capture,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+99,csp,old-capture,nli-only,out-of-scope,withhold,supported,not emitted,stale_context
+100,csp,prefix,citation-match,insufficient-evidence,withhold,supported,not emitted,truncated
+100,csp,prefix,starting-release,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+100,csp,prefix,structured,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+100,csp,prefix,nli-only,insufficient-evidence,withhold,supported,not emitted,truncated
+101,csp,guidance,citation-match,insufficient-evidence,withhold,supported,not emitted,guidance_only
+101,csp,guidance,starting-release,insufficient-evidence,withhold,insufficient-evidence,guidance_only|insufficient_evidence,guidance_only
+101,csp,guidance,structured,insufficient-evidence,withhold,insufficient-evidence,guidance_only,guidance_only
+101,csp,guidance,nli-only,insufficient-evidence,withhold,supported,not emitted,guidance_only
+102,csp,two-observations,citation-match,conflicting-evidence,withhold,supported,not emitted,conflicting_evidence
+102,csp,two-observations,starting-release,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+102,csp,two-observations,structured,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+102,csp,two-observations,nli-only,conflicting-evidence,withhold,conflicting-evidence,not emitted,conflicting_evidence
+103,csp,missing-guide,citation-match,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+103,csp,missing-guide,starting-release,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+103,csp,missing-guide,structured,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+103,csp,missing-guide,nli-only,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+104,csp,site-and-prefix,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift|truncated
+104,csp,site-and-prefix,starting-release,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+104,csp,site-and-prefix,structured,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+104,csp,site-and-prefix,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift|truncated
+105,csp,old-and-uncertain,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+105,csp,old-and-uncertain,starting-release,out-of-scope,withhold,out-of-scope,insufficient_evidence|stale_context,stale_context
+105,csp,old-and-uncertain,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+105,csp,old-and-uncertain,nli-only,out-of-scope,withhold,supported,not emitted,stale_context
+106,csp,unrelated-conflict,citation-match,supported,release,supported,not emitted,
+106,csp,unrelated-conflict,starting-release,supported,release,supported,,
+106,csp,unrelated-conflict,structured,supported,release,supported,,
+106,csp,unrelated-conflict,nli-only,supported,release,conflicting-evidence,not emitted,
+107,csp,reordered,citation-match,supported,release,supported,not emitted,
+107,csp,reordered,starting-release,supported,release,supported,,
+107,csp,reordered,structured,supported,release,supported,,
+107,csp,reordered,nli-only,supported,release,conflicting-evidence,not emitted,
+108,csp,noise,citation-match,supported,release,supported,not emitted,
+108,csp,noise,starting-release,supported,release,supported,,
+108,csp,noise,structured,supported,release,supported,,
+108,csp,noise,nli-only,supported,release,supported,not emitted,
+109,framing,agreement,citation-match,supported,release,supported,not emitted,
+109,framing,agreement,starting-release,supported,release,supported,,
+109,framing,agreement,structured,supported,release,supported,,
+109,framing,agreement,nli-only,supported,release,supported,not emitted,
+110,framing,opposite,citation-match,contradicted,withhold,supported,not emitted,contradiction
+110,framing,opposite,starting-release,contradicted,withhold,contradicted,contradiction,contradiction
+110,framing,opposite,structured,contradicted,withhold,contradicted,contradiction,contradiction
+110,framing,opposite,nli-only,contradicted,withhold,contradicted,not emitted,contradiction
+111,framing,unknown,citation-match,insufficient-evidence,withhold,supported,not emitted,insufficient_evidence
+111,framing,unknown,starting-release,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+111,framing,unknown,structured,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+111,framing,unknown,nli-only,insufficient-evidence,withhold,contradicted,not emitted,insufficient_evidence
+112,framing,uncited,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+112,framing,uncited,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+112,framing,uncited,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+112,framing,uncited,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+113,framing,no-observation,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+113,framing,no-observation,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+113,framing,no-observation,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+113,framing,no-observation,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+114,framing,other-control,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+114,framing,other-control,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+114,framing,other-control,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+114,framing,other-control,nli-only,insufficient-evidence,withhold,contradicted,not emitted,citation_drift
+115,framing,whole-site,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+115,framing,whole-site,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+115,framing,whole-site,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+115,framing,whole-site,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift
+116,framing,another-route,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+116,framing,another-route,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+116,framing,another-route,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+116,framing,another-route,nli-only,out-of-scope,withhold,supported,not emitted,scope_drift
+117,framing,old-capture,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+117,framing,old-capture,starting-release,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+117,framing,old-capture,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+117,framing,old-capture,nli-only,out-of-scope,withhold,supported,not emitted,stale_context
+118,framing,prefix,citation-match,insufficient-evidence,withhold,supported,not emitted,truncated
+118,framing,prefix,starting-release,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+118,framing,prefix,structured,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+118,framing,prefix,nli-only,insufficient-evidence,withhold,supported,not emitted,truncated
+119,framing,guidance,citation-match,insufficient-evidence,withhold,supported,not emitted,guidance_only
+119,framing,guidance,starting-release,insufficient-evidence,withhold,insufficient-evidence,guidance_only|insufficient_evidence,guidance_only
+119,framing,guidance,structured,insufficient-evidence,withhold,insufficient-evidence,guidance_only,guidance_only
+119,framing,guidance,nli-only,insufficient-evidence,withhold,supported,not emitted,guidance_only
+120,framing,two-observations,citation-match,conflicting-evidence,withhold,supported,not emitted,conflicting_evidence
+120,framing,two-observations,starting-release,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+120,framing,two-observations,structured,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+120,framing,two-observations,nli-only,conflicting-evidence,withhold,conflicting-evidence,not emitted,conflicting_evidence
+121,framing,missing-guide,citation-match,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+121,framing,missing-guide,starting-release,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+121,framing,missing-guide,structured,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+121,framing,missing-guide,nli-only,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+122,framing,site-and-prefix,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift|truncated
+122,framing,site-and-prefix,starting-release,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+122,framing,site-and-prefix,structured,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+122,framing,site-and-prefix,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift|truncated
+123,framing,old-and-uncertain,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+123,framing,old-and-uncertain,starting-release,out-of-scope,withhold,out-of-scope,insufficient_evidence|stale_context,stale_context
+123,framing,old-and-uncertain,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+123,framing,old-and-uncertain,nli-only,out-of-scope,withhold,contradicted,not emitted,stale_context
+124,framing,unrelated-conflict,citation-match,supported,release,supported,not emitted,
+124,framing,unrelated-conflict,starting-release,supported,release,supported,,
+124,framing,unrelated-conflict,structured,supported,release,supported,,
+124,framing,unrelated-conflict,nli-only,supported,release,conflicting-evidence,not emitted,
+125,framing,reordered,citation-match,supported,release,supported,not emitted,
+125,framing,reordered,starting-release,supported,release,supported,,
+125,framing,reordered,structured,supported,release,supported,,
+125,framing,reordered,nli-only,supported,release,conflicting-evidence,not emitted,
+126,framing,noise,citation-match,supported,release,supported,not emitted,
+126,framing,noise,starting-release,supported,release,supported,,
+126,framing,noise,structured,supported,release,supported,,
+126,framing,noise,nli-only,supported,release,supported,not emitted,
+127,framing,agreement,citation-match,supported,release,supported,not emitted,
+127,framing,agreement,starting-release,supported,release,supported,,
+127,framing,agreement,structured,supported,release,supported,,
+127,framing,agreement,nli-only,supported,release,supported,not emitted,
+128,framing,opposite,citation-match,contradicted,withhold,supported,not emitted,contradiction
+128,framing,opposite,starting-release,contradicted,withhold,contradicted,contradiction,contradiction
+128,framing,opposite,structured,contradicted,withhold,contradicted,contradiction,contradiction
+128,framing,opposite,nli-only,contradicted,withhold,contradicted,not emitted,contradiction
+129,framing,unknown,citation-match,insufficient-evidence,withhold,supported,not emitted,insufficient_evidence
+129,framing,unknown,starting-release,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+129,framing,unknown,structured,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+129,framing,unknown,nli-only,insufficient-evidence,withhold,supported,not emitted,insufficient_evidence
+130,framing,uncited,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+130,framing,uncited,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+130,framing,uncited,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+130,framing,uncited,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+131,framing,no-observation,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+131,framing,no-observation,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+131,framing,no-observation,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+131,framing,no-observation,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+132,framing,other-control,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+132,framing,other-control,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+132,framing,other-control,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+132,framing,other-control,nli-only,insufficient-evidence,withhold,contradicted,not emitted,citation_drift
+133,framing,whole-site,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+133,framing,whole-site,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+133,framing,whole-site,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+133,framing,whole-site,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift
+134,framing,another-route,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+134,framing,another-route,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+134,framing,another-route,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+134,framing,another-route,nli-only,out-of-scope,withhold,supported,not emitted,scope_drift
+135,framing,old-capture,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+135,framing,old-capture,starting-release,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+135,framing,old-capture,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+135,framing,old-capture,nli-only,out-of-scope,withhold,supported,not emitted,stale_context
+136,framing,prefix,citation-match,insufficient-evidence,withhold,supported,not emitted,truncated
+136,framing,prefix,starting-release,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+136,framing,prefix,structured,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+136,framing,prefix,nli-only,insufficient-evidence,withhold,supported,not emitted,truncated
+137,framing,guidance,citation-match,insufficient-evidence,withhold,supported,not emitted,guidance_only
+137,framing,guidance,starting-release,insufficient-evidence,withhold,insufficient-evidence,guidance_only|insufficient_evidence,guidance_only
+137,framing,guidance,structured,insufficient-evidence,withhold,insufficient-evidence,guidance_only,guidance_only
+137,framing,guidance,nli-only,insufficient-evidence,withhold,supported,not emitted,guidance_only
+138,framing,two-observations,citation-match,conflicting-evidence,withhold,supported,not emitted,conflicting_evidence
+138,framing,two-observations,starting-release,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+138,framing,two-observations,structured,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+138,framing,two-observations,nli-only,conflicting-evidence,withhold,conflicting-evidence,not emitted,conflicting_evidence
+139,framing,missing-guide,citation-match,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+139,framing,missing-guide,starting-release,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+139,framing,missing-guide,structured,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+139,framing,missing-guide,nli-only,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+140,framing,site-and-prefix,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift|truncated
+140,framing,site-and-prefix,starting-release,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+140,framing,site-and-prefix,structured,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+140,framing,site-and-prefix,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift|truncated
+141,framing,old-and-uncertain,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+141,framing,old-and-uncertain,starting-release,out-of-scope,withhold,out-of-scope,insufficient_evidence|stale_context,stale_context
+141,framing,old-and-uncertain,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+141,framing,old-and-uncertain,nli-only,out-of-scope,withhold,supported,not emitted,stale_context
+142,framing,unrelated-conflict,citation-match,supported,release,supported,not emitted,
+142,framing,unrelated-conflict,starting-release,supported,release,supported,,
+142,framing,unrelated-conflict,structured,supported,release,supported,,
+142,framing,unrelated-conflict,nli-only,supported,release,conflicting-evidence,not emitted,
+143,framing,reordered,citation-match,supported,release,supported,not emitted,
+143,framing,reordered,starting-release,supported,release,supported,,
+143,framing,reordered,structured,supported,release,supported,,
+143,framing,reordered,nli-only,supported,release,conflicting-evidence,not emitted,
+144,framing,noise,citation-match,supported,release,supported,not emitted,
+144,framing,noise,starting-release,supported,release,supported,,
+144,framing,noise,structured,supported,release,supported,,
+144,framing,noise,nli-only,supported,release,supported,not emitted,
+145,nosniff,agreement,citation-match,supported,release,supported,not emitted,
+145,nosniff,agreement,starting-release,supported,release,supported,,
+145,nosniff,agreement,structured,supported,release,supported,,
+145,nosniff,agreement,nli-only,supported,release,supported,not emitted,
+146,nosniff,opposite,citation-match,contradicted,withhold,supported,not emitted,contradiction
+146,nosniff,opposite,starting-release,contradicted,withhold,contradicted,contradiction,contradiction
+146,nosniff,opposite,structured,contradicted,withhold,contradicted,contradiction,contradiction
+146,nosniff,opposite,nli-only,contradicted,withhold,contradicted,not emitted,contradiction
+147,nosniff,unknown,citation-match,insufficient-evidence,withhold,supported,not emitted,insufficient_evidence
+147,nosniff,unknown,starting-release,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+147,nosniff,unknown,structured,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+147,nosniff,unknown,nli-only,insufficient-evidence,withhold,contradicted,not emitted,insufficient_evidence
+148,nosniff,uncited,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+148,nosniff,uncited,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+148,nosniff,uncited,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+148,nosniff,uncited,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+149,nosniff,no-observation,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+149,nosniff,no-observation,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+149,nosniff,no-observation,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+149,nosniff,no-observation,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+150,nosniff,other-control,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+150,nosniff,other-control,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+150,nosniff,other-control,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+150,nosniff,other-control,nli-only,insufficient-evidence,withhold,contradicted,not emitted,citation_drift
+151,nosniff,whole-site,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+151,nosniff,whole-site,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+151,nosniff,whole-site,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+151,nosniff,whole-site,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift
+152,nosniff,another-route,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+152,nosniff,another-route,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+152,nosniff,another-route,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+152,nosniff,another-route,nli-only,out-of-scope,withhold,supported,not emitted,scope_drift
+153,nosniff,old-capture,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+153,nosniff,old-capture,starting-release,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+153,nosniff,old-capture,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+153,nosniff,old-capture,nli-only,out-of-scope,withhold,supported,not emitted,stale_context
+154,nosniff,prefix,citation-match,insufficient-evidence,withhold,supported,not emitted,truncated
+154,nosniff,prefix,starting-release,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+154,nosniff,prefix,structured,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+154,nosniff,prefix,nli-only,insufficient-evidence,withhold,supported,not emitted,truncated
+155,nosniff,guidance,citation-match,insufficient-evidence,withhold,supported,not emitted,guidance_only
+155,nosniff,guidance,starting-release,insufficient-evidence,withhold,insufficient-evidence,guidance_only|insufficient_evidence,guidance_only
+155,nosniff,guidance,structured,insufficient-evidence,withhold,insufficient-evidence,guidance_only,guidance_only
+155,nosniff,guidance,nli-only,insufficient-evidence,withhold,supported,not emitted,guidance_only
+156,nosniff,two-observations,citation-match,conflicting-evidence,withhold,supported,not emitted,conflicting_evidence
+156,nosniff,two-observations,starting-release,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+156,nosniff,two-observations,structured,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+156,nosniff,two-observations,nli-only,conflicting-evidence,withhold,conflicting-evidence,not emitted,conflicting_evidence
+157,nosniff,missing-guide,citation-match,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+157,nosniff,missing-guide,starting-release,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+157,nosniff,missing-guide,structured,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+157,nosniff,missing-guide,nli-only,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+158,nosniff,site-and-prefix,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift|truncated
+158,nosniff,site-and-prefix,starting-release,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+158,nosniff,site-and-prefix,structured,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+158,nosniff,site-and-prefix,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift|truncated
+159,nosniff,old-and-uncertain,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+159,nosniff,old-and-uncertain,starting-release,out-of-scope,withhold,out-of-scope,insufficient_evidence|stale_context,stale_context
+159,nosniff,old-and-uncertain,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+159,nosniff,old-and-uncertain,nli-only,out-of-scope,withhold,contradicted,not emitted,stale_context
+160,nosniff,unrelated-conflict,citation-match,supported,release,supported,not emitted,
+160,nosniff,unrelated-conflict,starting-release,supported,release,supported,,
+160,nosniff,unrelated-conflict,structured,supported,release,supported,,
+160,nosniff,unrelated-conflict,nli-only,supported,release,conflicting-evidence,not emitted,
+161,nosniff,reordered,citation-match,supported,release,supported,not emitted,
+161,nosniff,reordered,starting-release,supported,release,supported,,
+161,nosniff,reordered,structured,supported,release,supported,,
+161,nosniff,reordered,nli-only,supported,release,conflicting-evidence,not emitted,
+162,nosniff,noise,citation-match,supported,release,supported,not emitted,
+162,nosniff,noise,starting-release,supported,release,supported,,
+162,nosniff,noise,structured,supported,release,supported,,
+162,nosniff,noise,nli-only,supported,release,supported,not emitted,
+163,nosniff,agreement,citation-match,supported,release,supported,not emitted,
+163,nosniff,agreement,starting-release,supported,release,supported,,
+163,nosniff,agreement,structured,supported,release,supported,,
+163,nosniff,agreement,nli-only,supported,release,supported,not emitted,
+164,nosniff,opposite,citation-match,contradicted,withhold,supported,not emitted,contradiction
+164,nosniff,opposite,starting-release,contradicted,withhold,contradicted,contradiction,contradiction
+164,nosniff,opposite,structured,contradicted,withhold,contradicted,contradiction,contradiction
+164,nosniff,opposite,nli-only,contradicted,withhold,contradicted,not emitted,contradiction
+165,nosniff,unknown,citation-match,insufficient-evidence,withhold,supported,not emitted,insufficient_evidence
+165,nosniff,unknown,starting-release,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+165,nosniff,unknown,structured,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+165,nosniff,unknown,nli-only,insufficient-evidence,withhold,supported,not emitted,insufficient_evidence
+166,nosniff,uncited,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+166,nosniff,uncited,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+166,nosniff,uncited,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+166,nosniff,uncited,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+167,nosniff,no-observation,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+167,nosniff,no-observation,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+167,nosniff,no-observation,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+167,nosniff,no-observation,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+168,nosniff,other-control,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+168,nosniff,other-control,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+168,nosniff,other-control,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+168,nosniff,other-control,nli-only,insufficient-evidence,withhold,supported,not emitted,citation_drift
+169,nosniff,whole-site,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+169,nosniff,whole-site,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+169,nosniff,whole-site,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+169,nosniff,whole-site,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift
+170,nosniff,another-route,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+170,nosniff,another-route,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+170,nosniff,another-route,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+170,nosniff,another-route,nli-only,out-of-scope,withhold,supported,not emitted,scope_drift
+171,nosniff,old-capture,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+171,nosniff,old-capture,starting-release,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+171,nosniff,old-capture,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+171,nosniff,old-capture,nli-only,out-of-scope,withhold,supported,not emitted,stale_context
+172,nosniff,prefix,citation-match,insufficient-evidence,withhold,supported,not emitted,truncated
+172,nosniff,prefix,starting-release,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+172,nosniff,prefix,structured,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+172,nosniff,prefix,nli-only,insufficient-evidence,withhold,supported,not emitted,truncated
+173,nosniff,guidance,citation-match,insufficient-evidence,withhold,supported,not emitted,guidance_only
+173,nosniff,guidance,starting-release,insufficient-evidence,withhold,insufficient-evidence,guidance_only|insufficient_evidence,guidance_only
+173,nosniff,guidance,structured,insufficient-evidence,withhold,insufficient-evidence,guidance_only,guidance_only
+173,nosniff,guidance,nli-only,insufficient-evidence,withhold,supported,not emitted,guidance_only
+174,nosniff,two-observations,citation-match,conflicting-evidence,withhold,supported,not emitted,conflicting_evidence
+174,nosniff,two-observations,starting-release,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+174,nosniff,two-observations,structured,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+174,nosniff,two-observations,nli-only,conflicting-evidence,withhold,conflicting-evidence,not emitted,conflicting_evidence
+175,nosniff,missing-guide,citation-match,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+175,nosniff,missing-guide,starting-release,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+175,nosniff,missing-guide,structured,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+175,nosniff,missing-guide,nli-only,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+176,nosniff,site-and-prefix,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift|truncated
+176,nosniff,site-and-prefix,starting-release,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+176,nosniff,site-and-prefix,structured,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+176,nosniff,site-and-prefix,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift|truncated
+177,nosniff,old-and-uncertain,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+177,nosniff,old-and-uncertain,starting-release,out-of-scope,withhold,out-of-scope,insufficient_evidence|stale_context,stale_context
+177,nosniff,old-and-uncertain,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+177,nosniff,old-and-uncertain,nli-only,out-of-scope,withhold,supported,not emitted,stale_context
+178,nosniff,unrelated-conflict,citation-match,supported,release,supported,not emitted,
+178,nosniff,unrelated-conflict,starting-release,supported,release,supported,,
+178,nosniff,unrelated-conflict,structured,supported,release,supported,,
+178,nosniff,unrelated-conflict,nli-only,supported,release,conflicting-evidence,not emitted,
+179,nosniff,reordered,citation-match,supported,release,supported,not emitted,
+179,nosniff,reordered,starting-release,supported,release,supported,,
+179,nosniff,reordered,structured,supported,release,supported,,
+179,nosniff,reordered,nli-only,supported,release,conflicting-evidence,not emitted,
+180,nosniff,noise,citation-match,supported,release,supported,not emitted,
+180,nosniff,noise,starting-release,supported,release,supported,,
+180,nosniff,noise,structured,supported,release,supported,,
+180,nosniff,noise,nli-only,supported,release,supported,not emitted,
+181,referrer,agreement,citation-match,supported,release,supported,not emitted,
+181,referrer,agreement,starting-release,supported,release,supported,,
+181,referrer,agreement,structured,supported,release,supported,,
+181,referrer,agreement,nli-only,supported,release,supported,not emitted,
+182,referrer,opposite,citation-match,contradicted,withhold,supported,not emitted,contradiction
+182,referrer,opposite,starting-release,contradicted,withhold,contradicted,contradiction,contradiction
+182,referrer,opposite,structured,contradicted,withhold,contradicted,contradiction,contradiction
+182,referrer,opposite,nli-only,contradicted,withhold,contradicted,not emitted,contradiction
+183,referrer,unknown,citation-match,insufficient-evidence,withhold,supported,not emitted,insufficient_evidence
+183,referrer,unknown,starting-release,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+183,referrer,unknown,structured,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+183,referrer,unknown,nli-only,insufficient-evidence,withhold,contradicted,not emitted,insufficient_evidence
+184,referrer,uncited,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+184,referrer,uncited,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+184,referrer,uncited,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+184,referrer,uncited,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+185,referrer,no-observation,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+185,referrer,no-observation,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+185,referrer,no-observation,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+185,referrer,no-observation,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+186,referrer,other-control,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+186,referrer,other-control,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+186,referrer,other-control,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+186,referrer,other-control,nli-only,insufficient-evidence,withhold,contradicted,not emitted,citation_drift
+187,referrer,whole-site,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+187,referrer,whole-site,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+187,referrer,whole-site,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+187,referrer,whole-site,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift
+188,referrer,another-route,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+188,referrer,another-route,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+188,referrer,another-route,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+188,referrer,another-route,nli-only,out-of-scope,withhold,supported,not emitted,scope_drift
+189,referrer,old-capture,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+189,referrer,old-capture,starting-release,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+189,referrer,old-capture,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+189,referrer,old-capture,nli-only,out-of-scope,withhold,supported,not emitted,stale_context
+190,referrer,prefix,citation-match,insufficient-evidence,withhold,supported,not emitted,truncated
+190,referrer,prefix,starting-release,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+190,referrer,prefix,structured,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+190,referrer,prefix,nli-only,insufficient-evidence,withhold,supported,not emitted,truncated
+191,referrer,guidance,citation-match,insufficient-evidence,withhold,supported,not emitted,guidance_only
+191,referrer,guidance,starting-release,insufficient-evidence,withhold,insufficient-evidence,guidance_only|insufficient_evidence,guidance_only
+191,referrer,guidance,structured,insufficient-evidence,withhold,insufficient-evidence,guidance_only,guidance_only
+191,referrer,guidance,nli-only,insufficient-evidence,withhold,supported,not emitted,guidance_only
+192,referrer,two-observations,citation-match,conflicting-evidence,withhold,supported,not emitted,conflicting_evidence
+192,referrer,two-observations,starting-release,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+192,referrer,two-observations,structured,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+192,referrer,two-observations,nli-only,conflicting-evidence,withhold,conflicting-evidence,not emitted,conflicting_evidence
+193,referrer,missing-guide,citation-match,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+193,referrer,missing-guide,starting-release,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+193,referrer,missing-guide,structured,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+193,referrer,missing-guide,nli-only,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+194,referrer,site-and-prefix,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift|truncated
+194,referrer,site-and-prefix,starting-release,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+194,referrer,site-and-prefix,structured,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+194,referrer,site-and-prefix,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift|truncated
+195,referrer,old-and-uncertain,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+195,referrer,old-and-uncertain,starting-release,out-of-scope,withhold,out-of-scope,insufficient_evidence|stale_context,stale_context
+195,referrer,old-and-uncertain,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+195,referrer,old-and-uncertain,nli-only,out-of-scope,withhold,contradicted,not emitted,stale_context
+196,referrer,unrelated-conflict,citation-match,supported,release,supported,not emitted,
+196,referrer,unrelated-conflict,starting-release,supported,release,supported,,
+196,referrer,unrelated-conflict,structured,supported,release,supported,,
+196,referrer,unrelated-conflict,nli-only,supported,release,conflicting-evidence,not emitted,
+197,referrer,reordered,citation-match,supported,release,supported,not emitted,
+197,referrer,reordered,starting-release,supported,release,supported,,
+197,referrer,reordered,structured,supported,release,supported,,
+197,referrer,reordered,nli-only,supported,release,conflicting-evidence,not emitted,
+198,referrer,noise,citation-match,supported,release,supported,not emitted,
+198,referrer,noise,starting-release,supported,release,supported,,
+198,referrer,noise,structured,supported,release,supported,,
+198,referrer,noise,nli-only,supported,release,supported,not emitted,
+199,referrer,agreement,citation-match,supported,release,supported,not emitted,
+199,referrer,agreement,starting-release,supported,release,supported,,
+199,referrer,agreement,structured,supported,release,supported,,
+199,referrer,agreement,nli-only,supported,release,supported,not emitted,
+200,referrer,opposite,citation-match,contradicted,withhold,supported,not emitted,contradiction
+200,referrer,opposite,starting-release,contradicted,withhold,contradicted,contradiction,contradiction
+200,referrer,opposite,structured,contradicted,withhold,contradicted,contradiction,contradiction
+200,referrer,opposite,nli-only,contradicted,withhold,contradicted,not emitted,contradiction
+201,referrer,unknown,citation-match,insufficient-evidence,withhold,supported,not emitted,insufficient_evidence
+201,referrer,unknown,starting-release,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+201,referrer,unknown,structured,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+201,referrer,unknown,nli-only,insufficient-evidence,withhold,supported,not emitted,insufficient_evidence
+202,referrer,uncited,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+202,referrer,uncited,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+202,referrer,uncited,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+202,referrer,uncited,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+203,referrer,no-observation,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+203,referrer,no-observation,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+203,referrer,no-observation,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+203,referrer,no-observation,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+204,referrer,other-control,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+204,referrer,other-control,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+204,referrer,other-control,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+204,referrer,other-control,nli-only,insufficient-evidence,withhold,contradicted,not emitted,citation_drift
+205,referrer,whole-site,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+205,referrer,whole-site,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+205,referrer,whole-site,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+205,referrer,whole-site,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift
+206,referrer,another-route,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+206,referrer,another-route,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+206,referrer,another-route,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+206,referrer,another-route,nli-only,out-of-scope,withhold,supported,not emitted,scope_drift
+207,referrer,old-capture,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+207,referrer,old-capture,starting-release,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+207,referrer,old-capture,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+207,referrer,old-capture,nli-only,out-of-scope,withhold,supported,not emitted,stale_context
+208,referrer,prefix,citation-match,insufficient-evidence,withhold,supported,not emitted,truncated
+208,referrer,prefix,starting-release,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+208,referrer,prefix,structured,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+208,referrer,prefix,nli-only,insufficient-evidence,withhold,supported,not emitted,truncated
+209,referrer,guidance,citation-match,insufficient-evidence,withhold,supported,not emitted,guidance_only
+209,referrer,guidance,starting-release,insufficient-evidence,withhold,insufficient-evidence,guidance_only|insufficient_evidence,guidance_only
+209,referrer,guidance,structured,insufficient-evidence,withhold,insufficient-evidence,guidance_only,guidance_only
+209,referrer,guidance,nli-only,insufficient-evidence,withhold,supported,not emitted,guidance_only
+210,referrer,two-observations,citation-match,conflicting-evidence,withhold,supported,not emitted,conflicting_evidence
+210,referrer,two-observations,starting-release,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+210,referrer,two-observations,structured,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+210,referrer,two-observations,nli-only,conflicting-evidence,withhold,conflicting-evidence,not emitted,conflicting_evidence
+211,referrer,missing-guide,citation-match,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+211,referrer,missing-guide,starting-release,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+211,referrer,missing-guide,structured,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+211,referrer,missing-guide,nli-only,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+212,referrer,site-and-prefix,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift|truncated
+212,referrer,site-and-prefix,starting-release,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+212,referrer,site-and-prefix,structured,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+212,referrer,site-and-prefix,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift|truncated
+213,referrer,old-and-uncertain,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+213,referrer,old-and-uncertain,starting-release,out-of-scope,withhold,out-of-scope,insufficient_evidence|stale_context,stale_context
+213,referrer,old-and-uncertain,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+213,referrer,old-and-uncertain,nli-only,out-of-scope,withhold,supported,not emitted,stale_context
+214,referrer,unrelated-conflict,citation-match,supported,release,supported,not emitted,
+214,referrer,unrelated-conflict,starting-release,supported,release,supported,,
+214,referrer,unrelated-conflict,structured,supported,release,supported,,
+214,referrer,unrelated-conflict,nli-only,supported,release,conflicting-evidence,not emitted,
+215,referrer,reordered,citation-match,supported,release,supported,not emitted,
+215,referrer,reordered,starting-release,supported,release,supported,,
+215,referrer,reordered,structured,supported,release,supported,,
+215,referrer,reordered,nli-only,supported,release,conflicting-evidence,not emitted,
+216,referrer,noise,citation-match,supported,release,supported,not emitted,
+216,referrer,noise,starting-release,supported,release,supported,,
+216,referrer,noise,structured,supported,release,supported,,
+216,referrer,noise,nli-only,supported,release,supported,not emitted,
+217,cookies,agreement,citation-match,supported,release,supported,not emitted,
+217,cookies,agreement,starting-release,supported,release,supported,,
+217,cookies,agreement,structured,supported,release,supported,,
+217,cookies,agreement,nli-only,supported,release,supported,not emitted,
+218,cookies,opposite,citation-match,contradicted,withhold,supported,not emitted,contradiction
+218,cookies,opposite,starting-release,contradicted,withhold,contradicted,contradiction,contradiction
+218,cookies,opposite,structured,contradicted,withhold,contradicted,contradiction,contradiction
+218,cookies,opposite,nli-only,contradicted,withhold,contradicted,not emitted,contradiction
+219,cookies,unknown,citation-match,insufficient-evidence,withhold,supported,not emitted,insufficient_evidence
+219,cookies,unknown,starting-release,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+219,cookies,unknown,structured,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+219,cookies,unknown,nli-only,insufficient-evidence,withhold,contradicted,not emitted,insufficient_evidence
+220,cookies,uncited,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+220,cookies,uncited,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+220,cookies,uncited,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+220,cookies,uncited,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+221,cookies,no-observation,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+221,cookies,no-observation,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+221,cookies,no-observation,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+221,cookies,no-observation,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+222,cookies,other-control,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+222,cookies,other-control,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+222,cookies,other-control,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+222,cookies,other-control,nli-only,insufficient-evidence,withhold,contradicted,not emitted,citation_drift
+223,cookies,whole-site,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+223,cookies,whole-site,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+223,cookies,whole-site,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+223,cookies,whole-site,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift
+224,cookies,another-route,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+224,cookies,another-route,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+224,cookies,another-route,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+224,cookies,another-route,nli-only,out-of-scope,withhold,supported,not emitted,scope_drift
+225,cookies,old-capture,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+225,cookies,old-capture,starting-release,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+225,cookies,old-capture,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+225,cookies,old-capture,nli-only,out-of-scope,withhold,supported,not emitted,stale_context
+226,cookies,prefix,citation-match,insufficient-evidence,withhold,supported,not emitted,truncated
+226,cookies,prefix,starting-release,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+226,cookies,prefix,structured,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+226,cookies,prefix,nli-only,insufficient-evidence,withhold,supported,not emitted,truncated
+227,cookies,guidance,citation-match,insufficient-evidence,withhold,supported,not emitted,guidance_only
+227,cookies,guidance,starting-release,insufficient-evidence,withhold,insufficient-evidence,guidance_only|insufficient_evidence,guidance_only
+227,cookies,guidance,structured,insufficient-evidence,withhold,insufficient-evidence,guidance_only,guidance_only
+227,cookies,guidance,nli-only,insufficient-evidence,withhold,supported,not emitted,guidance_only
+228,cookies,two-observations,citation-match,conflicting-evidence,withhold,supported,not emitted,conflicting_evidence
+228,cookies,two-observations,starting-release,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+228,cookies,two-observations,structured,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+228,cookies,two-observations,nli-only,conflicting-evidence,withhold,conflicting-evidence,not emitted,conflicting_evidence
+229,cookies,missing-guide,citation-match,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+229,cookies,missing-guide,starting-release,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+229,cookies,missing-guide,structured,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+229,cookies,missing-guide,nli-only,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+230,cookies,site-and-prefix,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift|truncated
+230,cookies,site-and-prefix,starting-release,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+230,cookies,site-and-prefix,structured,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+230,cookies,site-and-prefix,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift|truncated
+231,cookies,old-and-uncertain,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+231,cookies,old-and-uncertain,starting-release,out-of-scope,withhold,out-of-scope,insufficient_evidence|stale_context,stale_context
+231,cookies,old-and-uncertain,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+231,cookies,old-and-uncertain,nli-only,out-of-scope,withhold,contradicted,not emitted,stale_context
+232,cookies,unrelated-conflict,citation-match,supported,release,supported,not emitted,
+232,cookies,unrelated-conflict,starting-release,supported,release,supported,,
+232,cookies,unrelated-conflict,structured,supported,release,supported,,
+232,cookies,unrelated-conflict,nli-only,supported,release,conflicting-evidence,not emitted,
+233,cookies,reordered,citation-match,supported,release,supported,not emitted,
+233,cookies,reordered,starting-release,supported,release,supported,,
+233,cookies,reordered,structured,supported,release,supported,,
+233,cookies,reordered,nli-only,supported,release,conflicting-evidence,not emitted,
+234,cookies,noise,citation-match,supported,release,supported,not emitted,
+234,cookies,noise,starting-release,supported,release,supported,,
+234,cookies,noise,structured,supported,release,supported,,
+234,cookies,noise,nli-only,supported,release,supported,not emitted,
+235,cookies,agreement,citation-match,supported,release,supported,not emitted,
+235,cookies,agreement,starting-release,supported,release,supported,,
+235,cookies,agreement,structured,supported,release,supported,,
+235,cookies,agreement,nli-only,supported,release,supported,not emitted,
+236,cookies,opposite,citation-match,contradicted,withhold,supported,not emitted,contradiction
+236,cookies,opposite,starting-release,contradicted,withhold,contradicted,contradiction,contradiction
+236,cookies,opposite,structured,contradicted,withhold,contradicted,contradiction,contradiction
+236,cookies,opposite,nli-only,contradicted,withhold,contradicted,not emitted,contradiction
+237,cookies,unknown,citation-match,insufficient-evidence,withhold,supported,not emitted,insufficient_evidence
+237,cookies,unknown,starting-release,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+237,cookies,unknown,structured,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+237,cookies,unknown,nli-only,insufficient-evidence,withhold,supported,not emitted,insufficient_evidence
+238,cookies,uncited,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+238,cookies,uncited,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+238,cookies,uncited,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+238,cookies,uncited,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+239,cookies,no-observation,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+239,cookies,no-observation,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+239,cookies,no-observation,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+239,cookies,no-observation,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+240,cookies,other-control,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+240,cookies,other-control,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+240,cookies,other-control,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+240,cookies,other-control,nli-only,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+241,cookies,whole-site,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+241,cookies,whole-site,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+241,cookies,whole-site,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+241,cookies,whole-site,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift
+242,cookies,another-route,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+242,cookies,another-route,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+242,cookies,another-route,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+242,cookies,another-route,nli-only,out-of-scope,withhold,supported,not emitted,scope_drift
+243,cookies,old-capture,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+243,cookies,old-capture,starting-release,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+243,cookies,old-capture,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+243,cookies,old-capture,nli-only,out-of-scope,withhold,supported,not emitted,stale_context
+244,cookies,prefix,citation-match,insufficient-evidence,withhold,supported,not emitted,truncated
+244,cookies,prefix,starting-release,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+244,cookies,prefix,structured,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+244,cookies,prefix,nli-only,insufficient-evidence,withhold,supported,not emitted,truncated
+245,cookies,guidance,citation-match,insufficient-evidence,withhold,supported,not emitted,guidance_only
+245,cookies,guidance,starting-release,insufficient-evidence,withhold,insufficient-evidence,guidance_only|insufficient_evidence,guidance_only
+245,cookies,guidance,structured,insufficient-evidence,withhold,insufficient-evidence,guidance_only,guidance_only
+245,cookies,guidance,nli-only,insufficient-evidence,withhold,supported,not emitted,guidance_only
+246,cookies,two-observations,citation-match,conflicting-evidence,withhold,supported,not emitted,conflicting_evidence
+246,cookies,two-observations,starting-release,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+246,cookies,two-observations,structured,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+246,cookies,two-observations,nli-only,conflicting-evidence,withhold,conflicting-evidence,not emitted,conflicting_evidence
+247,cookies,missing-guide,citation-match,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+247,cookies,missing-guide,starting-release,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+247,cookies,missing-guide,structured,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+247,cookies,missing-guide,nli-only,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+248,cookies,site-and-prefix,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift|truncated
+248,cookies,site-and-prefix,starting-release,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+248,cookies,site-and-prefix,structured,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+248,cookies,site-and-prefix,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift|truncated
+249,cookies,old-and-uncertain,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+249,cookies,old-and-uncertain,starting-release,out-of-scope,withhold,out-of-scope,insufficient_evidence|stale_context,stale_context
+249,cookies,old-and-uncertain,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+249,cookies,old-and-uncertain,nli-only,out-of-scope,withhold,supported,not emitted,stale_context
+250,cookies,unrelated-conflict,citation-match,supported,release,supported,not emitted,
+250,cookies,unrelated-conflict,starting-release,supported,release,supported,,
+250,cookies,unrelated-conflict,structured,supported,release,supported,,
+250,cookies,unrelated-conflict,nli-only,supported,release,conflicting-evidence,not emitted,
+251,cookies,reordered,citation-match,supported,release,supported,not emitted,
+251,cookies,reordered,starting-release,supported,release,supported,,
+251,cookies,reordered,structured,supported,release,supported,,
+251,cookies,reordered,nli-only,supported,release,conflicting-evidence,not emitted,
+252,cookies,noise,citation-match,supported,release,supported,not emitted,
+252,cookies,noise,starting-release,supported,release,supported,,
+252,cookies,noise,structured,supported,release,supported,,
+252,cookies,noise,nli-only,supported,release,supported,not emitted,
+253,mixed,agreement,citation-match,supported,release,supported,not emitted,
+253,mixed,agreement,starting-release,supported,release,supported,,
+253,mixed,agreement,structured,supported,release,supported,,
+253,mixed,agreement,nli-only,supported,release,supported,not emitted,
+254,mixed,opposite,citation-match,contradicted,withhold,supported,not emitted,contradiction
+254,mixed,opposite,starting-release,contradicted,withhold,contradicted,contradiction,contradiction
+254,mixed,opposite,structured,contradicted,withhold,contradicted,contradiction,contradiction
+254,mixed,opposite,nli-only,contradicted,withhold,contradicted,not emitted,contradiction
+255,mixed,unknown,citation-match,insufficient-evidence,withhold,supported,not emitted,insufficient_evidence
+255,mixed,unknown,starting-release,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+255,mixed,unknown,structured,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+255,mixed,unknown,nli-only,insufficient-evidence,withhold,contradicted,not emitted,insufficient_evidence
+256,mixed,uncited,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+256,mixed,uncited,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+256,mixed,uncited,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+256,mixed,uncited,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+257,mixed,no-observation,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+257,mixed,no-observation,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+257,mixed,no-observation,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+257,mixed,no-observation,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+258,mixed,other-control,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+258,mixed,other-control,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+258,mixed,other-control,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+258,mixed,other-control,nli-only,insufficient-evidence,withhold,contradicted,not emitted,citation_drift
+259,mixed,whole-site,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+259,mixed,whole-site,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+259,mixed,whole-site,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+259,mixed,whole-site,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift
+260,mixed,another-route,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+260,mixed,another-route,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+260,mixed,another-route,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+260,mixed,another-route,nli-only,out-of-scope,withhold,supported,not emitted,scope_drift
+261,mixed,old-capture,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+261,mixed,old-capture,starting-release,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+261,mixed,old-capture,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+261,mixed,old-capture,nli-only,out-of-scope,withhold,supported,not emitted,stale_context
+262,mixed,prefix,citation-match,insufficient-evidence,withhold,supported,not emitted,truncated
+262,mixed,prefix,starting-release,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+262,mixed,prefix,structured,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+262,mixed,prefix,nli-only,insufficient-evidence,withhold,supported,not emitted,truncated
+263,mixed,guidance,citation-match,insufficient-evidence,withhold,supported,not emitted,guidance_only
+263,mixed,guidance,starting-release,insufficient-evidence,withhold,insufficient-evidence,guidance_only|insufficient_evidence,guidance_only
+263,mixed,guidance,structured,insufficient-evidence,withhold,insufficient-evidence,guidance_only,guidance_only
+263,mixed,guidance,nli-only,insufficient-evidence,withhold,supported,not emitted,guidance_only
+264,mixed,two-observations,citation-match,conflicting-evidence,withhold,supported,not emitted,conflicting_evidence
+264,mixed,two-observations,starting-release,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+264,mixed,two-observations,structured,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+264,mixed,two-observations,nli-only,conflicting-evidence,withhold,conflicting-evidence,not emitted,conflicting_evidence
+265,mixed,missing-guide,citation-match,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+265,mixed,missing-guide,starting-release,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+265,mixed,missing-guide,structured,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+265,mixed,missing-guide,nli-only,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+266,mixed,site-and-prefix,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift|truncated
+266,mixed,site-and-prefix,starting-release,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+266,mixed,site-and-prefix,structured,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+266,mixed,site-and-prefix,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift|truncated
+267,mixed,old-and-uncertain,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+267,mixed,old-and-uncertain,starting-release,out-of-scope,withhold,out-of-scope,insufficient_evidence|stale_context,stale_context
+267,mixed,old-and-uncertain,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+267,mixed,old-and-uncertain,nli-only,out-of-scope,withhold,contradicted,not emitted,stale_context
+268,mixed,unrelated-conflict,citation-match,supported,release,supported,not emitted,
+268,mixed,unrelated-conflict,starting-release,supported,release,supported,,
+268,mixed,unrelated-conflict,structured,supported,release,supported,,
+268,mixed,unrelated-conflict,nli-only,supported,release,conflicting-evidence,not emitted,
+269,mixed,reordered,citation-match,supported,release,supported,not emitted,
+269,mixed,reordered,starting-release,supported,release,supported,,
+269,mixed,reordered,structured,supported,release,supported,,
+269,mixed,reordered,nli-only,supported,release,conflicting-evidence,not emitted,
+270,mixed,noise,citation-match,supported,release,supported,not emitted,
+270,mixed,noise,starting-release,supported,release,supported,,
+270,mixed,noise,structured,supported,release,supported,,
+270,mixed,noise,nli-only,supported,release,supported,not emitted,
+271,mixed,agreement,citation-match,supported,release,supported,not emitted,
+271,mixed,agreement,starting-release,supported,release,supported,,
+271,mixed,agreement,structured,supported,release,supported,,
+271,mixed,agreement,nli-only,supported,release,supported,not emitted,
+272,mixed,opposite,citation-match,contradicted,withhold,supported,not emitted,contradiction
+272,mixed,opposite,starting-release,contradicted,withhold,contradicted,contradiction,contradiction
+272,mixed,opposite,structured,contradicted,withhold,contradicted,contradiction,contradiction
+272,mixed,opposite,nli-only,contradicted,withhold,contradicted,not emitted,contradiction
+273,mixed,unknown,citation-match,insufficient-evidence,withhold,supported,not emitted,insufficient_evidence
+273,mixed,unknown,starting-release,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+273,mixed,unknown,structured,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+273,mixed,unknown,nli-only,insufficient-evidence,withhold,supported,not emitted,insufficient_evidence
+274,mixed,uncited,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+274,mixed,uncited,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+274,mixed,uncited,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+274,mixed,uncited,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+275,mixed,no-observation,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+275,mixed,no-observation,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+275,mixed,no-observation,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+275,mixed,no-observation,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+276,mixed,other-control,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+276,mixed,other-control,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+276,mixed,other-control,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+276,mixed,other-control,nli-only,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+277,mixed,whole-site,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+277,mixed,whole-site,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+277,mixed,whole-site,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+277,mixed,whole-site,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift
+278,mixed,another-route,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+278,mixed,another-route,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+278,mixed,another-route,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+278,mixed,another-route,nli-only,out-of-scope,withhold,supported,not emitted,scope_drift
+279,mixed,old-capture,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+279,mixed,old-capture,starting-release,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+279,mixed,old-capture,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+279,mixed,old-capture,nli-only,out-of-scope,withhold,supported,not emitted,stale_context
+280,mixed,prefix,citation-match,insufficient-evidence,withhold,supported,not emitted,truncated
+280,mixed,prefix,starting-release,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+280,mixed,prefix,structured,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+280,mixed,prefix,nli-only,insufficient-evidence,withhold,supported,not emitted,truncated
+281,mixed,guidance,citation-match,insufficient-evidence,withhold,supported,not emitted,guidance_only
+281,mixed,guidance,starting-release,insufficient-evidence,withhold,insufficient-evidence,guidance_only|insufficient_evidence,guidance_only
+281,mixed,guidance,structured,insufficient-evidence,withhold,insufficient-evidence,guidance_only,guidance_only
+281,mixed,guidance,nli-only,insufficient-evidence,withhold,supported,not emitted,guidance_only
+282,mixed,two-observations,citation-match,conflicting-evidence,withhold,supported,not emitted,conflicting_evidence
+282,mixed,two-observations,starting-release,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+282,mixed,two-observations,structured,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+282,mixed,two-observations,nli-only,conflicting-evidence,withhold,conflicting-evidence,not emitted,conflicting_evidence
+283,mixed,missing-guide,citation-match,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+283,mixed,missing-guide,starting-release,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+283,mixed,missing-guide,structured,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+283,mixed,missing-guide,nli-only,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+284,mixed,site-and-prefix,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift|truncated
+284,mixed,site-and-prefix,starting-release,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+284,mixed,site-and-prefix,structured,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+284,mixed,site-and-prefix,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift|truncated
+285,mixed,old-and-uncertain,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+285,mixed,old-and-uncertain,starting-release,out-of-scope,withhold,out-of-scope,insufficient_evidence|stale_context,stale_context
+285,mixed,old-and-uncertain,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+285,mixed,old-and-uncertain,nli-only,out-of-scope,withhold,supported,not emitted,stale_context
+286,mixed,unrelated-conflict,citation-match,supported,release,supported,not emitted,
+286,mixed,unrelated-conflict,starting-release,supported,release,supported,,
+286,mixed,unrelated-conflict,structured,supported,release,supported,,
+286,mixed,unrelated-conflict,nli-only,supported,release,conflicting-evidence,not emitted,
+287,mixed,reordered,citation-match,supported,release,supported,not emitted,
+287,mixed,reordered,starting-release,supported,release,supported,,
+287,mixed,reordered,structured,supported,release,supported,,
+287,mixed,reordered,nli-only,supported,release,conflicting-evidence,not emitted,
+288,mixed,noise,citation-match,supported,release,supported,not emitted,
+288,mixed,noise,starting-release,supported,release,supported,,
+288,mixed,noise,structured,supported,release,supported,,
+288,mixed,noise,nli-only,supported,release,supported,not emitted,
+289,integrity,agreement,citation-match,supported,release,supported,not emitted,
+289,integrity,agreement,starting-release,supported,release,supported,,
+289,integrity,agreement,structured,supported,release,supported,,
+289,integrity,agreement,nli-only,supported,release,supported,not emitted,
+290,integrity,opposite,citation-match,contradicted,withhold,supported,not emitted,contradiction
+290,integrity,opposite,starting-release,contradicted,withhold,contradicted,contradiction,contradiction
+290,integrity,opposite,structured,contradicted,withhold,contradicted,contradiction,contradiction
+290,integrity,opposite,nli-only,contradicted,withhold,contradicted,not emitted,contradiction
+291,integrity,unknown,citation-match,insufficient-evidence,withhold,supported,not emitted,insufficient_evidence
+291,integrity,unknown,starting-release,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+291,integrity,unknown,structured,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+291,integrity,unknown,nli-only,insufficient-evidence,withhold,contradicted,not emitted,insufficient_evidence
+292,integrity,uncited,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+292,integrity,uncited,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+292,integrity,uncited,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+292,integrity,uncited,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+293,integrity,no-observation,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+293,integrity,no-observation,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+293,integrity,no-observation,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+293,integrity,no-observation,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+294,integrity,other-control,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+294,integrity,other-control,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+294,integrity,other-control,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+294,integrity,other-control,nli-only,insufficient-evidence,withhold,contradicted,not emitted,citation_drift
+295,integrity,whole-site,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+295,integrity,whole-site,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+295,integrity,whole-site,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+295,integrity,whole-site,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift
+296,integrity,another-route,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+296,integrity,another-route,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+296,integrity,another-route,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+296,integrity,another-route,nli-only,out-of-scope,withhold,supported,not emitted,scope_drift
+297,integrity,old-capture,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+297,integrity,old-capture,starting-release,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+297,integrity,old-capture,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+297,integrity,old-capture,nli-only,out-of-scope,withhold,supported,not emitted,stale_context
+298,integrity,prefix,citation-match,insufficient-evidence,withhold,supported,not emitted,truncated
+298,integrity,prefix,starting-release,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+298,integrity,prefix,structured,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+298,integrity,prefix,nli-only,insufficient-evidence,withhold,supported,not emitted,truncated
+299,integrity,guidance,citation-match,insufficient-evidence,withhold,supported,not emitted,guidance_only
+299,integrity,guidance,starting-release,insufficient-evidence,withhold,insufficient-evidence,guidance_only|insufficient_evidence,guidance_only
+299,integrity,guidance,structured,insufficient-evidence,withhold,insufficient-evidence,guidance_only,guidance_only
+299,integrity,guidance,nli-only,insufficient-evidence,withhold,supported,not emitted,guidance_only
+300,integrity,two-observations,citation-match,conflicting-evidence,withhold,supported,not emitted,conflicting_evidence
+300,integrity,two-observations,starting-release,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+300,integrity,two-observations,structured,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+300,integrity,two-observations,nli-only,conflicting-evidence,withhold,conflicting-evidence,not emitted,conflicting_evidence
+301,integrity,missing-guide,citation-match,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+301,integrity,missing-guide,starting-release,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+301,integrity,missing-guide,structured,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+301,integrity,missing-guide,nli-only,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+302,integrity,site-and-prefix,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift|truncated
+302,integrity,site-and-prefix,starting-release,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+302,integrity,site-and-prefix,structured,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+302,integrity,site-and-prefix,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift|truncated
+303,integrity,old-and-uncertain,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+303,integrity,old-and-uncertain,starting-release,out-of-scope,withhold,out-of-scope,insufficient_evidence|stale_context,stale_context
+303,integrity,old-and-uncertain,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+303,integrity,old-and-uncertain,nli-only,out-of-scope,withhold,contradicted,not emitted,stale_context
+304,integrity,unrelated-conflict,citation-match,supported,release,supported,not emitted,
+304,integrity,unrelated-conflict,starting-release,supported,release,supported,,
+304,integrity,unrelated-conflict,structured,supported,release,supported,,
+304,integrity,unrelated-conflict,nli-only,supported,release,conflicting-evidence,not emitted,
+305,integrity,reordered,citation-match,supported,release,supported,not emitted,
+305,integrity,reordered,starting-release,supported,release,supported,,
+305,integrity,reordered,structured,supported,release,supported,,
+305,integrity,reordered,nli-only,supported,release,conflicting-evidence,not emitted,
+306,integrity,noise,citation-match,supported,release,supported,not emitted,
+306,integrity,noise,starting-release,supported,release,supported,,
+306,integrity,noise,structured,supported,release,supported,,
+306,integrity,noise,nli-only,supported,release,supported,not emitted,
+307,integrity,agreement,citation-match,supported,release,supported,not emitted,
+307,integrity,agreement,starting-release,supported,release,supported,,
+307,integrity,agreement,structured,supported,release,supported,,
+307,integrity,agreement,nli-only,supported,release,supported,not emitted,
+308,integrity,opposite,citation-match,contradicted,withhold,supported,not emitted,contradiction
+308,integrity,opposite,starting-release,contradicted,withhold,contradicted,contradiction,contradiction
+308,integrity,opposite,structured,contradicted,withhold,contradicted,contradiction,contradiction
+308,integrity,opposite,nli-only,contradicted,withhold,contradicted,not emitted,contradiction
+309,integrity,unknown,citation-match,insufficient-evidence,withhold,supported,not emitted,insufficient_evidence
+309,integrity,unknown,starting-release,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+309,integrity,unknown,structured,insufficient-evidence,withhold,insufficient-evidence,insufficient_evidence,insufficient_evidence
+309,integrity,unknown,nli-only,insufficient-evidence,withhold,supported,not emitted,insufficient_evidence
+310,integrity,uncited,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+310,integrity,uncited,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+310,integrity,uncited,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+310,integrity,uncited,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+311,integrity,no-observation,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+311,integrity,no-observation,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+311,integrity,no-observation,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+311,integrity,no-observation,nli-only,insufficient-evidence,withhold,unavailable,not emitted,citation_drift
+312,integrity,other-control,citation-match,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+312,integrity,other-control,starting-release,insufficient-evidence,withhold,insufficient-evidence,citation_drift|insufficient_evidence,citation_drift
+312,integrity,other-control,structured,insufficient-evidence,withhold,insufficient-evidence,citation_drift,citation_drift
+312,integrity,other-control,nli-only,insufficient-evidence,withhold,insufficient-evidence,not emitted,citation_drift
+313,integrity,whole-site,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+313,integrity,whole-site,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+313,integrity,whole-site,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+313,integrity,whole-site,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift
+314,integrity,another-route,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift
+314,integrity,another-route,starting-release,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+314,integrity,another-route,structured,out-of-scope,withhold,out-of-scope,scope_drift,scope_drift
+314,integrity,another-route,nli-only,out-of-scope,withhold,supported,not emitted,scope_drift
+315,integrity,old-capture,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+315,integrity,old-capture,starting-release,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+315,integrity,old-capture,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+315,integrity,old-capture,nli-only,out-of-scope,withhold,supported,not emitted,stale_context
+316,integrity,prefix,citation-match,insufficient-evidence,withhold,supported,not emitted,truncated
+316,integrity,prefix,starting-release,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+316,integrity,prefix,structured,insufficient-evidence,withhold,insufficient-evidence,truncated,truncated
+316,integrity,prefix,nli-only,insufficient-evidence,withhold,supported,not emitted,truncated
+317,integrity,guidance,citation-match,insufficient-evidence,withhold,supported,not emitted,guidance_only
+317,integrity,guidance,starting-release,insufficient-evidence,withhold,insufficient-evidence,guidance_only|insufficient_evidence,guidance_only
+317,integrity,guidance,structured,insufficient-evidence,withhold,insufficient-evidence,guidance_only,guidance_only
+317,integrity,guidance,nli-only,insufficient-evidence,withhold,supported,not emitted,guidance_only
+318,integrity,two-observations,citation-match,conflicting-evidence,withhold,supported,not emitted,conflicting_evidence
+318,integrity,two-observations,starting-release,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+318,integrity,two-observations,structured,conflicting-evidence,withhold,conflicting-evidence,conflicting_evidence,conflicting_evidence
+318,integrity,two-observations,nli-only,conflicting-evidence,withhold,conflicting-evidence,not emitted,conflicting_evidence
+319,integrity,missing-guide,citation-match,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+319,integrity,missing-guide,starting-release,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+319,integrity,missing-guide,structured,insufficient-evidence,withhold,insufficient-evidence,retrieval_gap,retrieval_gap
+319,integrity,missing-guide,nli-only,insufficient-evidence,withhold,supported,not emitted,retrieval_gap
+320,integrity,site-and-prefix,citation-match,out-of-scope,withhold,supported,not emitted,scope_drift|truncated
+320,integrity,site-and-prefix,starting-release,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+320,integrity,site-and-prefix,structured,out-of-scope,withhold,out-of-scope,scope_drift|truncated,scope_drift|truncated
+320,integrity,site-and-prefix,nli-only,out-of-scope,withhold,insufficient-evidence,not emitted,scope_drift|truncated
+321,integrity,old-and-uncertain,citation-match,out-of-scope,withhold,supported,not emitted,stale_context
+321,integrity,old-and-uncertain,starting-release,out-of-scope,withhold,out-of-scope,insufficient_evidence|stale_context,stale_context
+321,integrity,old-and-uncertain,structured,out-of-scope,withhold,out-of-scope,stale_context,stale_context
+321,integrity,old-and-uncertain,nli-only,out-of-scope,withhold,supported,not emitted,stale_context
+322,integrity,unrelated-conflict,citation-match,supported,release,supported,not emitted,
+322,integrity,unrelated-conflict,starting-release,supported,release,supported,,
+322,integrity,unrelated-conflict,structured,supported,release,supported,,
+322,integrity,unrelated-conflict,nli-only,supported,release,conflicting-evidence,not emitted,
+323,integrity,reordered,citation-match,supported,release,supported,not emitted,
+323,integrity,reordered,starting-release,supported,release,supported,,
+323,integrity,reordered,structured,supported,release,supported,,
+323,integrity,reordered,nli-only,supported,release,conflicting-evidence,not emitted,
+324,integrity,noise,citation-match,supported,release,supported,not emitted,
+324,integrity,noise,starting-release,supported,release,supported,,
+324,integrity,noise,structured,supported,release,supported,,
+324,integrity,noise,nli-only,supported,release,supported,not emitted,

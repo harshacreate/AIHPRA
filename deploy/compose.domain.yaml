@@ -1,0 +1,24 @@
+services:
+  studio:
+    environment:
+      AIHPRA_MAIL_MODE: smtp
+      AIHPRA_PUBLIC_ORIGIN: https://${DOMAIN:?Set DOMAIN}
+      SMTP_HOST: ${SMTP_HOST:?Set SMTP_HOST for verification email}
+      SMTP_FROM: ${SMTP_FROM:?Set SMTP_FROM to your authorized sender}
+  edge:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN to your public hostname}
+    ports: ["80:80","443:443"]
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - tls_data:/data
+      - tls_config:/config
+    depends_on:
+      studio:
+        condition: service_healthy
+volumes:
+  tls_data:
+  tls_config:
+

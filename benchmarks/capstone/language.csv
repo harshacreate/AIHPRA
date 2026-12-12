@@ -1,0 +1,19 @@
+split,group,expected,passage,label,score,truncated
+development,upload receipt,entailment,1,entailment,0.9567,False
+development,upload receipt,contradiction,1,contradiction,0.9992,False
+development,upload receipt,neutral,1,contradiction,0.9913,False
+development,recovery ticket,entailment,1,contradiction,0.7955,False
+development,recovery ticket,contradiction,1,neutral,0.5338,False
+development,recovery ticket,neutral,1,neutral,0.898,False
+test,frame boundary,entailment,1,entailment,0.9865,False
+test,frame boundary,contradiction,1,contradiction,0.9746,False
+test,frame boundary,neutral,1,neutral,0.948,False
+test,cookie issue,entailment,1,entailment,0.9205,False
+test,cookie issue,contradiction,1,contradiction,0.9986,False
+test,cookie issue,neutral,1,contradiction,0.9954,False
+test,transport route,entailment,1,entailment,0.9832,False
+test,transport route,contradiction,1,contradiction,0.9977,False
+test,transport route,neutral,1,contradiction,0.9895,False
+test,asset pin,entailment,1,neutral,0.5294,False
+test,asset pin,contradiction,1,neutral,0.6333,False
+test,asset pin,neutral,1,neutral,0.9983,False

@@ -1,0 +1,171 @@
+{
+  "version": "assurance-pilot/1",
+  "labelSource": "Author-labeled synthetic cases. This pilot has no independent human labels.",
+  "frozenDecision": "Calibration selects greatest decisive coverage with zero observed accepted-case errors, ties prefer the lower threshold. If no nonempty acceptable subset exists, abstain on all. Evaluation families are opened after threshold selection.",
+  "calibration": [
+    [
+      "cookie",
+      "Every cookie returned in the response carried Secure.",
+      "All returned cookies carried Secure.",
+      "entailment"
+    ],
+    [
+      "cookie",
+      "The response issued two cookies and only one was Secure.",
+      "Both cookies had the Secure attribute.",
+      "contradiction"
+    ],
+    [
+      "cookie",
+      "The response issued a cookie.",
+      "The cookie was HttpOnly.",
+      "neutral"
+    ],
+    [
+      "frame",
+      "The only frame policy was DENY.",
+      "A frame policy was declared.",
+      "entailment"
+    ],
+    [
+      "frame",
+      "No frame policy was declared.",
+      "The page declared a frame policy.",
+      "contradiction"
+    ],
+    [
+      "frame",
+      "The response had a frame policy.",
+      "The route requires sign-in.",
+      "neutral"
+    ],
+    [
+      "mime",
+      "The server included X-Content-Type-Options: nosniff.",
+      "The server declared nosniff.",
+      "entailment"
+    ],
+    [
+      "mime",
+      "The only document omitted X-Content-Type-Options.",
+      "The document declared nosniff.",
+      "contradiction"
+    ],
+    [
+      "mime",
+      "The response is HTML.",
+      "The server uses nosniff.",
+      "neutral"
+    ]
+  ],
+  "evaluation": [
+    [
+      "transport",
+      "The final connection to the service used HTTPS.",
+      "The final connection was encrypted.",
+      "entailment"
+    ],
+    [
+      "transport",
+      "The service was reached over plain HTTP.",
+      "The final connection used HTTPS.",
+      "contradiction"
+    ],
+    [
+      "transport",
+      "The final connection used HTTPS.",
+      "The certificate uses a particular key size.",
+      "neutral"
+    ],
+    [
+      "policy",
+      "Only a report-only policy was present. There was no enforcing policy.",
+      "An enforcing policy was present.",
+      "contradiction"
+    ],
+    [
+      "policy",
+      "The response contained an enforcing Content-Security-Policy header.",
+      "An enforcing policy was delivered.",
+      "entailment"
+    ],
+    [
+      "policy",
+      "A Content-Security-Policy field was present on this response.",
+      "Every response enforces the same policy.",
+      "neutral"
+    ],
+    [
+      "resources",
+      "No external script in the observed HTML had an integrity attribute.",
+      "All three external scripts in this document declared integrity.",
+      "contradiction"
+    ],
+    [
+      "resources",
+      "All three external scripts had an integrity attribute.",
+      "Each observed external script declared an integrity attribute.",
+      "entailment"
+    ],
+    [
+      "resources",
+      "The script element contains an integrity attribute.",
+      "The script content matched the digest.",
+      "neutral"
+    ]
+  ],
+  "queries": [
+    [
+      "encrypted connection protocol on the final hop",
+      "tls"
+    ],
+    [
+      "minimum age for future secure transport",
+      "hsts"
+    ],
+    [
+      "restrict which scripts a document may load",
+      "csp"
+    ],
+    [
+      "embedding pages in another frame",
+      "framing"
+    ],
+    [
+      "prevent guessing a file MIME type",
+      "nosniff"
+    ],
+    [
+      "sending the referring address to other sites",
+      "referrer"
+    ],
+    [
+      "browser cookie secure attribute",
+      "cookies"
+    ],
+    [
+      "insecure HTTP content in an encrypted page",
+      "mixed"
+    ],
+    [
+      "external script integrity metadata",
+      "integrity"
+    ],
+    [
+      "monitoring violations without enforcing a policy",
+      "monitor-policy"
+    ],
+    [
+      "host-only cookies and subdomains",
+      "cookie-domain"
+    ],
+    [
+      "comparable capture context after a 404",
+      "route-context"
+    ],
+    [
+      "cross-origin response allowlist",
+      "cors-observation"
+    ]
+  ]
+}

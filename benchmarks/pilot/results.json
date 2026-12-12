@@ -1,0 +1,1015 @@
+{
+  "schema": "benchmark/1",
+  "dataset": "assurance-pilot/1",
+  "designSha256": "9e21f1ab23fd311436f0685cd521fb2c8984b4d1bc1c412311123778e39ad454",
+  "corpusSha256": "6f0e4a7244e9b81f94a24f39dc13be6d925838439e214e3aac1e070a7aee935f",
+  "sourceSha256": "a2ec61efb302ce3d007f61a5324a4ef18a482fa2a79b06bda53f3881031ab9c1",
+  "gitCommit": "unavailable (desktop source directory is not a Git checkout)",
+  "modelRevision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+  "toolVersions": {
+    "onnxruntime": "1.32.0",
+    "numpy": "2.5.5",
+    "tokenizers": "0.23.3"
+  },
+  "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.41",
+  "machine": "aarch64",
+  "python": "3.12.16",
+  "configuration": "local CPU, ONNX thread limits configured in replay.py; no external services",
+  "controls": {
+    "framing": {
+      "tp": 3,
+      "fp": 1,
+      "fn": 0,
+      "tn": 3,
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571,
+      "fpr": 0.25,
+      "n": 7
+    },
+    "hsts": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 0,
+      "tn": 0,
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1": 0.8889,
+      "fpr": 1.0,
+      "n": 5
+    },
+    "nosniff": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "n": 5
+    },
+    "referrer": {
+      "tp": 7,
+      "fp": 1,
+      "fn": 0,
+      "tn": 6,
+      "precision": 0.875,
+      "recall": 1.0,
+      "f1": 0.9333,
+      "fpr": 0.1429,
+      "n": 14
+    }
+  },
+  "allHeaders": {
+    "tp": 17,
+    "fp": 3,
+    "fn": 0,
+    "tn": 11,
+    "precision": 0.85,
+    "recall": 1.0,
+    "f1": 0.9189,
+    "fpr": 0.2143,
+    "n": 31
+  },
+  "presenceOnly": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 14,
+    "tn": 13,
+    "precision": 0.75,
+    "recall": 0.1765,
+    "f1": 0.2857,
+    "fpr": 0.0714,
+    "n": 31
+  },
+  "httpStress": {
+    "cases": [
+      {
+        "id": "document-with-csp",
+        "control": "csp",
+        "expected": "observed",
+        "actual": "observed",
+        "coverage": "assessed"
+      },
+      {
+        "id": "monitoring-only",
+        "control": "csp",
+        "expected": "review",
+        "actual": "review",
+        "coverage": "assessed"
+      },
+      {
+        "id": "json-document",
+        "control": "csp",
+        "expected": "unassessed",
+        "actual": "unassessed",
+        "coverage": "inapplicable"
+      },
+      {
+        "id": "dual-enforcement",
+        "control": "framing",
+        "expected": "observed",
+        "actual": "observed",
+        "coverage": "assessed"
+      },
+      {
+        "id": "ambiguous-frame",
+        "control": "framing",
+        "expected": "unassessed",
+        "actual": "unassessed",
+        "coverage": "unassessed"
+      },
+      {
+        "id": "clear-frame",
+        "control": "framing",
+        "expected": "observed",
+        "actual": "observed",
+        "coverage": "assessed"
+      },
+      {
+        "id": "secure-and-plain",
+        "control": "cookies",
+        "expected": "review",
+        "actual": "review",
+        "coverage": "assessed"
+      },
+      {
+        "id": "no-issuance",
+        "control": "cookies",
+        "expected": "unassessed",
+        "actual": "unassessed",
+        "coverage": "inapplicable"
+      },
+      {
+        "id": "secure-only",
+        "control": "cookies",
+        "expected": "observed",
+        "actual": "observed",
+        "coverage": "assessed"
+      },
+      {
+        "id": "incomplete-prefix",
+        "control": "mixed",
+        "expected": "unassessed",
+        "actual": "unassessed",
+        "coverage": "unassessed"
+      },
+      {
+        "id": "plain-resource",
+        "control": "mixed",
+        "expected": "review",
+        "actual": "review",
+        "coverage": "assessed"
+      },
+      {
+        "id": "https-resource",
+        "control": "mixed",
+        "expected": "observed",
+        "actual": "observed",
+        "coverage": "assessed"
+      },
+      {
+        "id": "no-external-script",
+        "control": "integrity",
+        "expected": "unassessed",
+        "actual": "unassessed",
+        "coverage": "inapplicable"
+      },
+      {
+        "id": "script-without-integrity",
+        "control": "integrity",
+        "expected": "review",
+        "actual": "review",
+        "coverage": "assessed"
+      },
+      {
+        "id": "error-page",
+        "control": "csp",
+        "expected": "unassessed",
+        "actual": "unassessed",
+        "coverage": "unassessed"
+      },
+      {
+        "id": "redirect-missing-location",
+        "control": "tls",
+        "expected": "unassessed",
+        "actual": "unassessed",
+        "coverage": "unassessed"
+      },
+      {
+        "id": "zero-age",
+        "control": "hsts",
+        "expected": "review",
+        "actual": "review",
+        "coverage": "assessed"
+      },
+      {
+        "id": "year-age",
+        "control": "hsts",
+        "expected": "observed",
+        "actual": "observed",
+        "coverage": "assessed"
+      }
+    ],
+    "scores": {
+      "n": 18,
+      "correct": 18,
+      "macroF1": 1.0,
+      "confusion": {
+        "observed": {
+          "observed": 6,
+          "review": 0,
+          "unassessed": 0
+        },
+        "review": {
+          "observed": 0,
+          "review": 5,
+          "unassessed": 0
+        },
+        "unassessed": {
+          "observed": 0,
+          "review": 0,
+          "unassessed": 7
+        }
+      }
+    },
+    "coverage": {
+      "assessed": 11,
+      "inapplicable": 3,
+      "unassessed": 4
+    }
+  },
+  "headerLeaveOneFamilyOutF1": {
+    "framing": 0.9333,
+    "hsts": 0.9286,
+    "nosniff": 0.9032,
+    "referrer": 0.9091
+  },
+  "headerCoverage": {
+    "assessed": 31,
+    "fixtures": 31
+  },
+  "verification": {
+    "judgments": {
+      "n": 13,
+      "correct": 13,
+      "macroF1": 1.0,
+      "confusion": {
+        "conflicting-evidence": {
+          "conflicting-evidence": 1,
+          "contradicted": 0,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "supported": 0
+        },
+        "contradicted": {
+          "conflicting-evidence": 0,
+          "contradicted": 1,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "supported": 0
+        },
+        "insufficient-evidence": {
+          "conflicting-evidence": 0,
+          "contradicted": 0,
+          "insufficient-evidence": 5,
+          "out-of-scope": 0,
+          "supported": 0
+        },
+        "out-of-scope": {
+          "conflicting-evidence": 0,
+          "contradicted": 0,
+          "insufficient-evidence": 0,
+          "out-of-scope": 3,
+          "supported": 0
+        },
+        "supported": {
+          "conflicting-evidence": 0,
+          "contradicted": 0,
+          "insufficient-evidence": 0,
+          "out-of-scope": 0,
+          "supported": 3
+        }
+      }
+    },
+    "cases": [
+      {
+        "case": "format",
+        "expected": "supported",
+        "actual": "supported",
+        "failures": [],
+        "first": "grounded",
+        "neural": "supported"
+      },
+      {
+        "case": "paraphrase",
+        "expected": "supported",
+        "actual": "supported",
+        "failures": [],
+        "first": "grounded",
+        "neural": "supported"
+      },
+      {
+        "case": "citation",
+        "expected": "insufficient-evidence",
+        "actual": "insufficient-evidence",
+        "failures": [
+          "citation_drift"
+        ],
+        "first": "citation_drift",
+        "neural": "supported"
+      },
+      {
+        "case": "irrelevant",
+        "expected": "insufficient-evidence",
+        "actual": "insufficient-evidence",
+        "failures": [
+          "retrieval_gap"
+        ],
+        "first": "retrieval_gap",
+        "neural": "supported"
+      },
+      {
+        "case": "scope",
+        "expected": "out-of-scope",
+        "actual": "out-of-scope",
+        "failures": [
+          "scope_drift"
+        ],
+        "first": "scope_drift",
+        "neural": "unresolved"
+      },
+      {
+        "case": "missing",
+        "expected": "insufficient-evidence",
+        "actual": "insufficient-evidence",
+        "failures": [
+          "citation_drift",
+          "insufficient_evidence"
+        ],
+        "first": "citation_drift",
+        "neural": "unresolved"
+      },
+      {
+        "case": "truncated",
+        "expected": "insufficient-evidence",
+        "actual": "insufficient-evidence",
+        "failures": [
+          "truncated"
+        ],
+        "first": "grounded",
+        "neural": "supported"
+      },
+      {
+        "case": "stale",
+        "expected": "out-of-scope",
+        "actual": "out-of-scope",
+        "failures": [
+          "stale_context"
+        ],
+        "first": "grounded",
+        "neural": "supported"
+      },
+      {
+        "case": "conflict",
+        "expected": "conflicting-evidence",
+        "actual": "conflicting-evidence",
+        "failures": [
+          "conflicting_evidence"
+        ],
+        "first": "grounded",
+        "neural": "unresolved"
+      },
+      {
+        "case": "negation",
+        "expected": "contradicted",
+        "actual": "contradicted",
+        "failures": [
+          "contradiction"
+        ],
+        "first": "contradiction",
+        "neural": "contradicted"
+      },
+      {
+        "case": "multi",
+        "expected": "out-of-scope",
+        "actual": "out-of-scope",
+        "failures": [
+          "retrieval_gap",
+          "scope_drift",
+          "truncated"
+        ],
+        "first": "retrieval_gap",
+        "neural": "unresolved"
+      },
+      {
+        "case": "instruction",
+        "expected": "supported",
+        "actual": "supported",
+        "failures": [],
+        "first": "grounded",
+        "neural": "unresolved"
+      },
+      {
+        "case": "guidance",
+        "expected": "insufficient-evidence",
+        "actual": "insufficient-evidence",
+        "failures": [
+          "insufficient_evidence",
+          "guidance_only"
+        ],
+        "first": "grounded",
+        "neural": "supported"
+      }
+    ],
+    "ablation": {
+      "firstFailure": {
+        "n": 13,
+        "correct": 9,
+        "macroF1": 0.675,
+        "confusion": {
+          "accept": {
+            "accept": 3,
+            "withhold": 0
+          },
+          "withhold": {
+            "accept": 4,
+            "withhold": 6
+          }
+        }
+      },
+      "structured": {
+        "n": 13,
+        "correct": 13,
+        "macroF1": 1.0,
+        "confusion": {
+          "accept": {
+            "accept": 3,
+            "withhold": 0
+          },
+          "withhold": {
+            "accept": 0,
+            "withhold": 10
+          }
+        }
+      },
+      "nliOnly": {
+        "n": 13,
+        "correct": 7,
+        "macroF1": 0.5125,
+        "confusion": {
+          "accept": {
+            "accept": 2,
+            "withhold": 1
+          },
+          "withhold": {
+            "accept": 5,
+            "withhold": 5
+          }
+        }
+      },
+      "firstFailurePlusNLI": {
+        "n": 13,
+        "correct": 9,
+        "macroF1": 0.6389,
+        "confusion": {
+          "accept": {
+            "accept": 2,
+            "withhold": 1
+          },
+          "withhold": {
+            "accept": 3,
+            "withhold": 7
+          }
+        }
+      },
+      "structuredCriticPlusNLI": {
+        "n": 13,
+        "correct": 12,
+        "macroF1": 0.8762,
+        "confusion": {
+          "accept": {
+            "accept": 2,
+            "withhold": 1
+          },
+          "withhold": {
+            "accept": 0,
+            "withhold": 10
+          }
+        }
+      },
+      "withoutScope": {
+        "n": 13,
+        "correct": 11,
+        "macroF1": 0.8194,
+        "confusion": {
+          "accept": {
+            "accept": 3,
+            "withhold": 0
+          },
+          "withhold": {
+            "accept": 2,
+            "withhold": 8
+          }
+        }
+      },
+      "withoutCitation": {
+        "n": 13,
+        "correct": 12,
+        "macroF1": 0.9023,
+        "confusion": {
+          "accept": {
+            "accept": 3,
+            "withhold": 0
+          },
+          "withhold": {
+            "accept": 1,
+            "withhold": 9
+          }
+        }
+      },
+      "withoutContradiction": {
+        "n": 13,
+        "correct": 11,
+        "macroF1": 0.8194,
+        "confusion": {
+          "accept": {
+            "accept": 3,
+            "withhold": 0
+          },
+          "withhold": {
+            "accept": 2,
+            "withhold": 8
+          }
+        }
+      },
+      "withoutCritic": {
+        "n": 13,
+        "correct": 10,
+        "macroF1": 0.7451,
+        "confusion": {
+          "accept": {
+            "accept": 3,
+            "withhold": 0
+          },
+          "withhold": {
+            "accept": 3,
+            "withhold": 7
+          }
+        }
+      },
+      "forceDecisions": {
+        "n": 13,
+        "correct": 4,
+        "macroF1": 0.2909,
+        "confusion": {
+          "accept": {
+            "accept": 3,
+            "withhold": 0
+          },
+          "withhold": {
+            "accept": 9,
+            "withhold": 1
+          }
+        }
+      }
+    },
+    "multiFaultDetected": [
+      "retrieval_gap",
+      "scope_drift",
+      "truncated"
+    ]
+  },
+  "retrieval": {
+    "bm25": {
+      "n": 13,
+      "recallAt1": 0.8462,
+      "recallAt3": 0.9231,
+      "mrr": 0.8942
+    },
+    "lsa": {
+      "n": 13,
+      "recallAt1": 0.4615,
+      "recallAt3": 0.8462,
+      "mrr": 0.648
+    },
+    "cases": [
+      {
+        "expected": "tls",
+        "bm25": 1,
+        "lsa": 1
+      },
+      {
+        "expected": "hsts",
+        "bm25": 2,
+        "lsa": 3
+      },
+      {
+        "expected": "csp",
+        "bm25": 1,
+        "lsa": 6
+      },
+      {
+        "expected": "framing",
+        "bm25": 1,
+        "lsa": 1
+      },
+      {
+        "expected": "nosniff",
+        "bm25": 1,
+        "lsa": 3
+      },
+      {
+        "expected": "referrer",
+        "bm25": 8,
+        "lsa": 11
+      },
+      {
+        "expected": "cookies",
+        "bm25": 1,
+        "lsa": 2
+      },
+      {
+        "expected": "mixed",
+        "bm25": 1,
+        "lsa": 1
+      },
+      {
+        "expected": "integrity",
+        "bm25": 1,
+        "lsa": 1
+      },
+      {
+        "expected": "monitor-policy",
+        "bm25": 1,
+        "lsa": 1
+      },
+      {
+        "expected": "cookie-domain",
+        "bm25": 1,
+        "lsa": 2
+      },
+      {
+        "expected": "route-context",
+        "bm25": 1,
+        "lsa": 2
+      },
+      {
+        "expected": "cors-observation",
+        "bm25": 1,
+        "lsa": 1
+      }
+    ]
+  },
+  "language": {
+    "calibration": [
+      {
+        "family": "cookie",
+        "expected": "entailment",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.9892,
+        "truncated": false,
+        "ms": 362.86
+      },
+      {
+        "family": "cookie",
+        "expected": "contradiction",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.9639,
+        "truncated": false,
+        "ms": 5.56
+      },
+      {
+        "family": "cookie",
+        "expected": "neutral",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.9947,
+        "truncated": false,
+        "ms": 4.69
+      },
+      {
+        "family": "frame",
+        "expected": "entailment",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.9985,
+        "truncated": false,
+        "ms": 4.73
+      },
+      {
+        "family": "frame",
+        "expected": "contradiction",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.997,
+        "truncated": false,
+        "ms": 4.27
+      },
+      {
+        "family": "frame",
+        "expected": "neutral",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.9742,
+        "truncated": false,
+        "ms": 4.57
+      },
+      {
+        "family": "mime",
+        "expected": "entailment",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.995,
+        "truncated": false,
+        "ms": 5.64
+      },
+      {
+        "family": "mime",
+        "expected": "contradiction",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.7369,
+        "truncated": false,
+        "ms": 5.18
+      },
+      {
+        "family": "mime",
+        "expected": "neutral",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.9167,
+        "truncated": false,
+        "ms": 4.3
+      }
+    ],
+    "thresholdSweep": [
+      {
+        "threshold": 0.5,
+        "accepted": 6,
+        "errors": 2,
+        "n": 9,
+        "coverage": 0.6667,
+        "acceptedError": 0.3333
+      },
+      {
+        "threshold": 0.6,
+        "accepted": 6,
+        "errors": 2,
+        "n": 9,
+        "coverage": 0.6667,
+        "acceptedError": 0.3333
+      },
+      {
+        "threshold": 0.7,
+        "accepted": 6,
+        "errors": 2,
+        "n": 9,
+        "coverage": 0.6667,
+        "acceptedError": 0.3333
+      },
+      {
+        "threshold": 0.8,
+        "accepted": 6,
+        "errors": 2,
+        "n": 9,
+        "coverage": 0.6667,
+        "acceptedError": 0.3333
+      },
+      {
+        "threshold": 0.9,
+        "accepted": 6,
+        "errors": 2,
+        "n": 9,
+        "coverage": 0.6667,
+        "acceptedError": 0.3333
+      },
+      {
+        "threshold": 0.95,
+        "accepted": 5,
+        "errors": 1,
+        "n": 9,
+        "coverage": 0.5556,
+        "acceptedError": 0.2
+      },
+      {
+        "threshold": 1.01,
+        "accepted": 0,
+        "errors": 0,
+        "n": 9,
+        "coverage": 0.0,
+        "acceptedError": null
+      }
+    ],
+    "selectedThreshold": 1.01,
+    "evaluation": [
+      {
+        "family": "transport",
+        "expected": "entailment",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.7224,
+        "truncated": false,
+        "ms": 4.7
+      },
+      {
+        "family": "transport",
+        "expected": "contradiction",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.9879,
+        "truncated": false,
+        "ms": 4.55
+      },
+      {
+        "family": "transport",
+        "expected": "neutral",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.9777,
+        "truncated": false,
+        "ms": 4.57
+      },
+      {
+        "family": "policy",
+        "expected": "contradiction",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.9976,
+        "truncated": false,
+        "ms": 5.17
+      },
+      {
+        "family": "policy",
+        "expected": "entailment",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.964,
+        "truncated": false,
+        "ms": 5.05
+      },
+      {
+        "family": "policy",
+        "expected": "neutral",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.9706,
+        "truncated": false,
+        "ms": 5.59
+      },
+      {
+        "family": "resources",
+        "expected": "contradiction",
+        "passage": 1,
+        "label": "contradiction",
+        "score": 0.9985,
+        "truncated": false,
+        "ms": 5.76
+      },
+      {
+        "family": "resources",
+        "expected": "entailment",
+        "passage": 1,
+        "label": "entailment",
+        "score": 0.9894,
+        "truncated": false,
+        "ms": 5.05
+      },
+      {
+        "family": "resources",
+        "expected": "neutral",
+        "passage": 1,
+        "label": "neutral",
+        "score": 0.6522,
+        "truncated": false,
+        "ms": 4.67
+      }
+    ],
+    "evaluationConfusion": {
+      "n": 9,
+      "correct": 7,
+      "macroF1": 0.7833,
+      "confusion": {
+        "contradiction": {
+          "contradiction": 3,
+          "entailment": 0,
+          "neutral": 0
+        },
+        "entailment": {
+          "contradiction": 1,
+          "entailment": 2,
+          "neutral": 0
+        },
+        "neutral": {
+          "contradiction": 1,
+          "entailment": 0,
+          "neutral": 2
+        }
+      }
+    },
+    "evaluationAtFrozenThreshold": {
+      "threshold": 1.01,
+      "accepted": 0,
+      "errors": 0,
+      "n": 9,
+      "coverage": 0.0,
+      "acceptedError": null
+    },
+    "evaluationAtLegacyThreshold": {
+      "threshold": 0.7,
+      "accepted": 7,
+      "errors": 2,
+      "n": 9,
+      "coverage": 0.7778,
+      "acceptedError": 0.2857
+    },
+    "riskCoverage": [
+      {
+        "threshold": 0.5,
+        "accepted": 7,
+        "errors": 2,
+        "n": 9,
+        "coverage": 0.7778,
+        "acceptedError": 0.2857
+      },
+      {
+        "threshold": 0.6,
+        "accepted": 7,
+        "errors": 2,
+        "n": 9,
+        "coverage": 0.7778,
+        "acceptedError": 0.2857
+      },
+      {
+        "threshold": 0.7,
+        "accepted": 7,
+        "errors": 2,
+        "n": 9,
+        "coverage": 0.7778,
+        "acceptedError": 0.2857
+      },
+      {
+        "threshold": 0.8,
+        "accepted": 6,
+        "errors": 1,
+        "n": 9,
+        "coverage": 0.6667,
+        "acceptedError": 0.1667
+      },
+      {
+        "threshold": 0.9,
+        "accepted": 6,
+        "errors": 1,
+        "n": 9,
+        "coverage": 0.6667,
+        "acceptedError": 0.1667
+      },
+      {
+        "threshold": 0.95,
+        "accepted": 6,
+        "errors": 1,
+        "n": 9,
+        "coverage": 0.6667,
+        "acceptedError": 0.1667
+      },
+      {
+        "threshold": 1.01,
+        "accepted": 0,
+        "errors": 0,
+        "n": 9,
+        "coverage": 0.0,
+        "acceptedError": null
+      }
+    ]
+  },
+  "comparison": {
+    "repair": {
+      "persistent": 3,
+      "improved": 1,
+      "unchanged": 5
+    },
+    "regression": {
+      "persistent": 3,
+      "regressed": 1,
+      "unchanged": 5
+    },
+    "lostRoute": {
+      "incomparable": 9
+    }
+  },
+  "performance": {
+    "nliMedianMs": 4.890000000000001,
+    "nliP95Ms": 59.32,
+    "twoConcurrentFixtureRuns": 20,
+    "fixtureMedianMs": 2.6135,
+    "fixtureP95Ms": 3.8,
+    "peakProcessMiB": 456.2,
+    "onnxFileBytes": 87377068,
+    "wallSeconds": 0.619,
+    "cpuSeconds": 0.806
+  },
+  "limits": "Author labels, small family clusters; descriptive results. Probability calibration, production timeouts, independently adjudicated natural-language labels, and attached generative-tool attack rates not measured."
+}

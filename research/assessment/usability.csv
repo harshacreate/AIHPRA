@@ -1,0 +1,1 @@
+participant,condition,browser_os,task,attempt,completion,decision,seconds,prompts,confusing_step,barrier_id,fix_version,retest_outcome

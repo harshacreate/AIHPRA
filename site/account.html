@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f7f7fa" />
+    <title>Sign in · AIHPRA</title>
+    <link rel="icon" href="/assets/mark.svg" />
+    <link rel="stylesheet" href="/assets/studio.css" />
+    <link rel="stylesheet" href="/assets/account.css" />
+    <script type="module" src="/assets/account.mjs"></script>
+  </head>
+  <body class="account-page">
+    <header class="account-bar">
+      <a class="brand" href="/account"
+        ><img src="/assets/mark.svg" alt="" /><span class="brand-name"
+          >AIHPRA<span class="brand-sub">Security Assurance Studio</span></span
+        ></a
+      ><span class="access-mode" id="access-mode"></span>
+    </header>
+    <main class="access-grid">
+      <section class="access-art" aria-label="Halluscope">
+        <div class="sculpt">
+          <canvas
+            role="img"
+            aria-label="Violet three-dimensional filament knot"
+          ></canvas>
+        </div>
+        <button class="motion" aria-label="Pause sculpture"></button>
+        <div class="art-caption">
+          <span class="hero-tag">FLAGSHIP MODULE</span>
+          <h2>Halluscope</h2>
+          <p>Trace a security finding back to the response that produced it.</p>
+        </div>
+      </section>
+      <section class="access-panel" aria-labelledby="access-title">
+        <div id="account-view" aria-live="polite">
+          <h1 id="access-title">Opening your workspace…</h1>
+        </div>
+      </section>
+    </main>
+    <noscript>Enable JavaScript to create an account or sign in.</noscript>
+  </body>
+</html>

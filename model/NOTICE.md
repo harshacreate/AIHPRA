@@ -1,0 +1,2 @@
+The ONNX graph, tokenizer and model configuration come from [cross-encoder/nli-deberta-v3-xsmall](https://huggingface.co/cross-encoder/nli-deberta-v3-xsmall/tree/a150876415327c80daeff35ca6f68f5ed8cf5c24). The publisher identifies the model license as Apache 2.0. The included graph is the publisher’s model_qint8_arm64.onnx, renamed model.onnx. AIHPRA runs inference with ONNX Runtime and does not train these weights. SHA256SUMS records the included artifacts. See LICENSE.txt.
+

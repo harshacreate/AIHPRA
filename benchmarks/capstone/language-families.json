@@ -1,0 +1,67 @@
+{
+  "version": "language-groups/1",
+  "provenance": "Original AI-assisted teaching examples. One author assigned entailment, contradiction and neutral before scoring. Family is the split unit. Case order follows these three labels. Unequal realism and small family counts limit inference.",
+  "selection": "On development only, choose the most permissive of 0.70, 0.80, 0.90, 0.95 with zero wrongly accepted cases and some coverage, else abstain. Compare on disjoint test families. Never tune the runtime threshold from test results.",
+  "families": [
+    [
+      "development",
+      "upload receipt",
+      "The service discarded the uploaded file after inspection.",
+      [
+        "Inspection finished and the service deleted the uploaded bytes.",
+        "The service preserved every uploaded byte after inspection.",
+        "The upload form accepts documents up to one megabyte."
+      ]
+    ],
+    [
+      "development",
+      "recovery ticket",
+      "Each recovery ticket can be redeemed once.",
+      [
+        "Redeeming a ticket consumes it permanently.",
+        "A ticket may be reused several times.",
+        "New tickets expire after fifteen minutes."
+      ]
+    ],
+    [
+      "test",
+      "frame boundary",
+      "Other sites were permitted to embed the help page.",
+      [
+        "The help page allowed framing by any external site.",
+        "The help page prohibited framing by every external site.",
+        "The help page links to an external guide."
+      ]
+    ],
+    [
+      "test",
+      "cookie issue",
+      "The captured response issued a cookie without the Secure attribute.",
+      [
+        "One newly issued cookie lacked the Secure flag.",
+        "Every cookie issued by the captured response included the Secure flag.",
+        "The captured response contained a session identifier in its body."
+      ]
+    ],
+    [
+      "test",
+      "transport route",
+      "The final document was delivered over plain HTTP.",
+      [
+        "The browser received the last document over an unencrypted HTTP connection.",
+        "The last document arrived over a verified HTTPS connection.",
+        "The first request received a redirect."
+      ]
+    ],
+    [
+      "test",
+      "asset pin",
+      "The external script included digest metadata.",
+      [
+        "An integrity digest appeared on the script from the external host.",
+        "The external script tag had no integrity attribute.",
+        "The external script loaded successfully."
+      ]
+    ]
+  ]
+}

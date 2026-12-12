@@ -1,0 +1,27 @@
+{
+  "schema": "family-faults/1",
+  "source": "Frozen application-groups.json test partition. Its eight judgment labels predate this study. These supplementary exact fault sets are curator-authored from the response configuration and claimLink intervention before running this four-way family comparison. They are synthetic, not independent human labels.",
+  "cases": {
+    "knowledge-widget/widget": [
+      "scope_drift",
+      "stale_context"
+    ],
+    "knowledge-widget/embed-archive": [],
+    "shopping-receipt/receipt": [
+      "scope_drift"
+    ],
+    "shopping-receipt/readback": [
+      "inapplicable"
+    ],
+    "photography-index/slide": [
+      "truncated"
+    ],
+    "photography-index/gallery": [],
+    "asset-catalog/catalog": [
+      "contradiction"
+    ],
+    "asset-catalog/withdrawn": [
+      "insufficient_evidence"
+    ]
+  }
+}

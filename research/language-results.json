@@ -1,0 +1,136 @@
+{
+  "model": "cross-encoder/nli-deberta-v3-xsmall",
+  "revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+  "cases": 18,
+  "correct": 16,
+  "macroF1": 0.886,
+  "threshold": 0.7,
+  "belowThreshold": 0,
+  "confusion": {
+    "entailment": {
+      "entailment": 6,
+      "contradiction": 0,
+      "neutral": 0
+    },
+    "contradiction": {
+      "entailment": 0,
+      "contradiction": 6,
+      "neutral": 0
+    },
+    "neutral": {
+      "entailment": 0,
+      "contradiction": 2,
+      "neutral": 4
+    }
+  },
+  "results": [
+    {
+      "id": "B01",
+      "expected": "entailment",
+      "predicted": "entailment",
+      "score": 0.9866
+    },
+    {
+      "id": "B02",
+      "expected": "contradiction",
+      "predicted": "contradiction",
+      "score": 0.9981
+    },
+    {
+      "id": "B03",
+      "expected": "neutral",
+      "predicted": "contradiction",
+      "score": 0.9109
+    },
+    {
+      "id": "B04",
+      "expected": "entailment",
+      "predicted": "entailment",
+      "score": 0.8987
+    },
+    {
+      "id": "B05",
+      "expected": "contradiction",
+      "predicted": "contradiction",
+      "score": 0.995
+    },
+    {
+      "id": "B06",
+      "expected": "neutral",
+      "predicted": "neutral",
+      "score": 0.995
+    },
+    {
+      "id": "B07",
+      "expected": "contradiction",
+      "predicted": "contradiction",
+      "score": 0.9969
+    },
+    {
+      "id": "B08",
+      "expected": "entailment",
+      "predicted": "entailment",
+      "score": 0.9632
+    },
+    {
+      "id": "B09",
+      "expected": "neutral",
+      "predicted": "neutral",
+      "score": 0.9925
+    },
+    {
+      "id": "B10",
+      "expected": "contradiction",
+      "predicted": "contradiction",
+      "score": 0.9996
+    },
+    {
+      "id": "B11",
+      "expected": "entailment",
+      "predicted": "entailment",
+      "score": 0.9782
+    },
+    {
+      "id": "B12",
+      "expected": "neutral",
+      "predicted": "contradiction",
+      "score": 0.9503
+    },
+    {
+      "id": "B13",
+      "expected": "entailment",
+      "predicted": "entailment",
+      "score": 0.9477
+    },
+    {
+      "id": "B14",
+      "expected": "contradiction",
+      "predicted": "contradiction",
+      "score": 0.9967
+    },
+    {
+      "id": "B15",
+      "expected": "neutral",
+      "predicted": "neutral",
+      "score": 0.9733
+    },
+    {
+      "id": "B16",
+      "expected": "entailment",
+      "predicted": "entailment",
+      "score": 0.961
+    },
+    {
+      "id": "B17",
+      "expected": "contradiction",
+      "predicted": "contradiction",
+      "score": 0.9933
+    },
+    {
+      "id": "B18",
+      "expected": "neutral",
+      "predicted": "neutral",
+      "score": 0.997
+    }
+  ]
+}

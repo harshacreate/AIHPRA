@@ -1,0 +1,45 @@
+{
+  "name": "evidence-review",
+  "displayName": "AIHPRA Evidence Review",
+  "description": "Open a private AIHPRA source review at its candidate line.",
+  "publisher": "aihpra",
+  "version": "1.0.2",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "main": "./extension.cjs",
+  "activationEvents": [
+    "onUri"
+  ],
+  "categories": [
+    "Other"
+  ],
+  "contributes": {
+    "configuration": {
+      "title": "AIHPRA",
+      "properties": {
+        "aihpra.trustedOrigins": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "http://127.0.0.1:8713",
+            "http://localhost:8713"
+          ],
+          "description": "Exact AIHPRA origins allowed for encrypted editor handoffs. Public deployments must use HTTPS.",
+          "scope": "application"
+        }
+      }
+    }
+  },
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  }
+}

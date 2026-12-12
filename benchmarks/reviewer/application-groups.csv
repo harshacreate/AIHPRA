@@ -1,0 +1,13 @@
+family,split,route,expected,actual,judgment,linkedExpected,linkedActual
+release-notes,development,/notes,present,present,supported,supported,supported
+release-notes,development,/policy,missing,missing,supported,out-of-scope,out-of-scope
+font-library,development,/fonts,present,present,supported,supported,supported
+font-library,development,/main.css,missing,missing,supported,insufficient-evidence,insufficient-evidence
+knowledge-widget,test,/widget,present,present,supported,out-of-scope,out-of-scope
+knowledge-widget,test,/embed-archive,missing,missing,supported,supported,supported
+shopping-receipt,test,/receipt,missing,missing,supported,out-of-scope,out-of-scope
+shopping-receipt,test,/readback,unknown,unknown,insufficient-evidence,insufficient-evidence,insufficient-evidence
+photography-index,test,/slide,unknown,unknown,insufficient-evidence,insufficient-evidence,insufficient-evidence
+photography-index,test,/gallery,present,present,supported,supported,supported
+asset-catalog,test,/catalog,missing,missing,supported,contradicted,contradicted
+asset-catalog,test,/withdrawn,unknown,unknown,insufficient-evidence,insufficient-evidence,insufficient-evidence

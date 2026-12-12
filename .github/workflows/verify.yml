@@ -1,0 +1,26 @@
+name: Verify assurance workflows
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: sh scripts/verify.sh
+      - run: sh scripts/evaluate.sh
+      - name: Compare all regenerated reviewer case tables with the frozen Docker reference
+        run: python3 scripts/case_parity.py benchmarks/reviewer benchmark-runs/latest
+      - name: Replay the paired challenge and nine-control transitions
+        run: sh scripts/evaluate_distinction.sh
+      - name: Check distinction case tables
+        run: python3 scripts/case_parity.py benchmarks/distinction/docker benchmark-runs/distinction transitions.csv paired.csv family-holdout.csv
+      - name: Reproduce submission v2 fresh partial-capture measurements
+        run: |
+          sh scripts/evaluate_submission.sh
+          python3 scripts/case_parity.py benchmarks/submission-v2 benchmark-runs/submission-v2 fresh-cases.csv
+      - name: Rehearse offline field study commands with temporary synthetic records
+        run: |
+          docker compose up -d --build --wait
+          python3 scripts/rehearse_fieldwork.py

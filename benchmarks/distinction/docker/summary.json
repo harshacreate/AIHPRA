@@ -1,0 +1,128 @@
+{
+  "schema": "distinction/1",
+  "designSha256": "528d5b9bb9dec5b6a8544de0bef26aa0a8cd93c60165bf2f4a1a9b03c4cdd517",
+  "challengeSha256": "5d5f6c11bc2cea7aa7ceda8785c672e16d0caaeb47e52a8854feb710e8b84441",
+  "transitions": {
+    "cases": 45,
+    "matches": 45,
+    "repairs": 9,
+    "missedRepairs": [
+      "tls-repair"
+    ],
+    "eligibleRepairs": 8,
+    "missedEligibleRepairs": [],
+    "nonRepairs": 36,
+    "falseImprovements": [],
+    "states": {
+      "incomparable": 20,
+      "persistent": 9,
+      "improved": 8,
+      "regressed": 8
+    }
+  },
+  "challenge": {
+    "citation-match": {
+      "cases": 324,
+      "unsupportedAccepted": 198,
+      "unsupportedDenominator": 252,
+      "supportedRetained": 72,
+      "supportedDenominator": 72,
+      "abstained": 54,
+      "unavailable": 0,
+      "judgmentsCorrect": 126,
+      "exactFaults": null,
+      "faultDenominator": 0
+    },
+    "nli-only": {
+      "cases": 324,
+      "unsupportedAccepted": 109,
+      "unsupportedDenominator": 252,
+      "supportedRetained": 36,
+      "supportedDenominator": 72,
+      "abstained": 93,
+      "unavailable": 36,
+      "judgmentsCorrect": 75,
+      "exactFaults": null,
+      "faultDenominator": 0
+    },
+    "starting-release": {
+      "cases": 324,
+      "unsupportedAccepted": 0,
+      "unsupportedDenominator": 252,
+      "supportedRetained": 72,
+      "supportedDenominator": 72,
+      "abstained": 234,
+      "unavailable": 0,
+      "judgmentsCorrect": 324,
+      "exactFaults": 252,
+      "faultDenominator": 324
+    },
+    "structured": {
+      "cases": 324,
+      "unsupportedAccepted": 0,
+      "unsupportedDenominator": 252,
+      "supportedRetained": 72,
+      "supportedDenominator": 72,
+      "abstained": 234,
+      "unavailable": 0,
+      "judgmentsCorrect": 324,
+      "exactFaults": 324,
+      "faultDenominator": 324
+    }
+  },
+  "syntheticFamilyHoldout": {
+    "citation-match": {
+      "cases": 8,
+      "unsupportedAccepted": 6,
+      "unsupportedDenominator": 6,
+      "supportedRetained": 2,
+      "supportedDenominator": 2,
+      "abstained": 0,
+      "unavailable": 0,
+      "judgmentsCorrect": 2,
+      "exactFaults": null,
+      "faultDenominator": 0
+    },
+    "nli-only": {
+      "cases": 8,
+      "unsupportedAccepted": 3,
+      "unsupportedDenominator": 6,
+      "supportedRetained": 2,
+      "supportedDenominator": 2,
+      "abstained": 1,
+      "unavailable": 0,
+      "judgmentsCorrect": 3,
+      "exactFaults": null,
+      "faultDenominator": 0
+    },
+    "starting-release": {
+      "cases": 8,
+      "unsupportedAccepted": 0,
+      "unsupportedDenominator": 6,
+      "supportedRetained": 2,
+      "supportedDenominator": 2,
+      "abstained": 5,
+      "unavailable": 0,
+      "judgmentsCorrect": 8,
+      "exactFaults": 5,
+      "faultDenominator": 8
+    },
+    "structured": {
+      "cases": 8,
+      "unsupportedAccepted": 0,
+      "unsupportedDenominator": 6,
+      "supportedRetained": 2,
+      "supportedDenominator": 2,
+      "abstained": 5,
+      "unavailable": 0,
+      "judgmentsCorrect": 8,
+      "exactFaults": 7,
+      "faultDenominator": 8
+    }
+  },
+  "heldOutField": {
+    "status": "awaiting enrollment",
+    "apps": 0,
+    "cases": 0
+  }
+}

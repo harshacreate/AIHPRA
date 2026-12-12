@@ -1,0 +1,143 @@
+{
+  "version": "partial-response/2",
+  "source": "Twelve new authored HTTP fixtures. Expectations fixed before the implementation change. The photography-index case was used for debugging and is excluded. This set tests designed boundaries, not field generalization.",
+  "defaults": {
+    "scheme": "https",
+    "media": "text/html",
+    "status": 200,
+    "headers": []
+  },
+  "cases": [
+    {
+      "id": "semester-catalog",
+      "control": "mixed",
+      "complete": false,
+      "body": "<picture><source src='https://media.example/field.webp'></picture>",
+      "value": "unknown",
+      "faults": [
+        "truncated"
+      ],
+      "judgment": "insufficient-evidence"
+    },
+    {
+      "id": "incident-handbook",
+      "control": "integrity",
+      "complete": false,
+      "body": "<article>Page one</article>",
+      "value": "unknown",
+      "faults": [
+        "truncated"
+      ],
+      "judgment": "insufficient-evidence"
+    },
+    {
+      "id": "classroom-audio",
+      "control": "mixed",
+      "complete": false,
+      "body": "<audio src='http://media.example/lesson.ogg'></audio>",
+      "value": "missing",
+      "faults": [],
+      "judgment": "supported"
+    },
+    {
+      "id": "course-theme",
+      "control": "integrity",
+      "complete": false,
+      "body": "<link rel='stylesheet' href='https://media.example/theme.css'>",
+      "value": "missing",
+      "faults": [],
+      "judgment": "supported"
+    },
+    {
+      "id": "news-wire",
+      "control": "nosniff",
+      "complete": false,
+      "body": "<article>News</article>",
+      "headers": [
+        [
+          "X-Content-Type-Options",
+          "nosniff"
+        ]
+      ],
+      "value": "present",
+      "faults": [],
+      "judgment": "supported"
+    },
+    {
+      "id": "assignment-feed",
+      "control": "mixed",
+      "complete": false,
+      "body": "{}",
+      "media": "application/json",
+      "value": "unknown",
+      "faults": [
+        "inapplicable"
+      ],
+      "judgment": "insufficient-evidence"
+    },
+    {
+      "id": "redirect-note",
+      "control": "mixed",
+      "complete": false,
+      "body": "<p>Moved</p>",
+      "status": 302,
+      "value": "unknown",
+      "faults": [
+        "insufficient_evidence"
+      ],
+      "judgment": "insufficient-evidence"
+    },
+    {
+      "id": "http-notice",
+      "control": "mixed",
+      "complete": false,
+      "body": "<p>Notice</p>",
+      "scheme": "http",
+      "value": "unknown",
+      "faults": [
+        "insufficient_evidence"
+      ],
+      "judgment": "insufficient-evidence"
+    },
+    {
+      "id": "tour-video",
+      "control": "mixed",
+      "complete": true,
+      "body": "<video src='https://media.example/tour.mp4'></video>",
+      "value": "present",
+      "faults": [],
+      "judgment": "supported"
+    },
+    {
+      "id": "simple-guide",
+      "control": "integrity",
+      "complete": true,
+      "body": "<article>Read here</article>",
+      "value": "unknown",
+      "faults": [
+        "inapplicable"
+      ],
+      "judgment": "insufficient-evidence"
+    },
+    {
+      "id": "art-styles",
+      "control": "integrity",
+      "complete": false,
+      "body": "<link rel='stylesheet' href='https://media.example/style.css' integrity='sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='>",
+      "value": "unknown",
+      "faults": [
+        "truncated"
+      ],
+      "judgment": "insufficient-evidence"
+    },
+    {
+      "id": "office-script",
+      "control": "integrity",
+      "complete": true,
+      "body": "<script src='https://media.example/calendar.js' integrity='sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='></script>",
+      "value": "present",
+      "faults": [],
+      "judgment": "supported"
+    }
+  ]
+}
