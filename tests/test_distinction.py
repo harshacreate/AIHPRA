@@ -19,6 +19,30 @@ class DistinctionTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "12.*nli.*outcome"):
                 case_parity.compare_table(base / "one.csv", base / "two.csv")
 
+    def test_runner_scores_preserve_labels_and_decision_thresholds(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            reference = Path(tmp) / "language.csv"
+            actual = Path(tmp) / "result.csv"
+
+            def write(path, score, label="entailment"):
+                path.write_text(f"label,score\n{label},{score}\n")
+
+            write(reference, "0.9865")
+            write(actual, "0.9869")
+            with self.assertRaisesRegex(ValueError, "score"):
+                case_parity.compare_table(reference, actual)
+            case_parity.compare_table(reference, actual, cross_platform=True)
+            for score, label in [("0.9900", "entailment"), ("0.9865", "neutral"),
+                                 ("nan", "entailment")]:
+                write(actual, score, label)
+                with self.assertRaises(ValueError):
+                    case_parity.compare_table(reference, actual, cross_platform=True)
+            for cutoff in (0.70, 0.80, 0.90, 0.95):
+                write(reference, cutoff)
+                write(actual, cutoff - 0.0001)
+                with self.assertRaisesRegex(ValueError, "score"):
+                    case_parity.compare_table(reference, actual, cross_platform=True)
+
     def test_comparison_protocol(self):
         rows = study.transitions()
         self.assertEqual(len({r["control"] for r in rows}), 9)
