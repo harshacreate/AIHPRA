@@ -4,4 +4,5 @@ title: "AIHPRA Security Assurance Studio"
 type: software
 version: 1.0.0-research-draft
 authors:
-  - name: "AIHPRA contributors"
+  - family-names: "Malepati"
+    given-names: "Sree Harsha"

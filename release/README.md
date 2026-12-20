@@ -1,6 +1,6 @@
 # Release preparation
 
-This directory contains drafts only. No external publication or account access has been performed.
+This directory contains drafts for a formal release. Separate dataset, container and preprint deposits require approval and appropriate account permissions.
 
 Before release, confirm rights and authorship, review the archive for private material, run the documented tests and record the exact Git revision. GitHub, Hugging Face, Zenodo and a container registry require appropriate account permissions. Preprint services may require endorsement or registration. Obtain explicit approval before any upload, submission or paid action.
 

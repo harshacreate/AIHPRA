@@ -27,7 +27,7 @@ The work demonstrates an implemented and reproducible application-specific metho
 
 The local Compose stack built and reached healthy status on Apple Silicon. All 129 Python tests passed in the final container, and all six JavaScript tests passed locally. The research dashboard was checked in WebKit, including matrix, sensitivity, theme and example behavior. The dataset regenerated exactly and the experiment outputs, chart and Python SBOM matched the frozen artifacts. The IEEE-style draft compiled with Tectonic and BibTeX. The TeX engine reported font substitution and line-fitting warnings.
 
-See REPRODUCIBILITY.md and docs/DEVSECOPS.md for commands and scope. No hosted CI run, independent field study, external security assessment or publication has occurred.
+See REPRODUCIBILITY.md and docs/DEVSECOPS.md for commands and scope. GitHub Actions reports hosted CI status. Independent field study and external security assessment remain outstanding.
 
 ## Limitations and next work
 
@@ -35,4 +35,4 @@ The source costs and reliability are synthetic assumptions. Five test families p
 
 The literature review is abstract-level and needs full-text verification. No third-party implementation was incorporated into the new study. Rights for inherited assets, the proposed license and authorship require review. The manuscript is an unsubmitted draft.
 
-The original local project was preserved. Work is on the local research-evidence-v1 branch in the attached worktree. No remote changes, uploads, submissions or paid services were made.
+The original local project was preserved. The source, synthetic data and draft materials are maintained together in this repository. No separate preprint submission, dataset deposit or paid service is part of this release.

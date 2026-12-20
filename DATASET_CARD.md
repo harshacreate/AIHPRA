@@ -20,4 +20,4 @@ The data contains no real users, credentials or operational payloads. Family sep
 
 ## Distribution
 
-The generated data is proposed for release under CC0 1.0 where the project owner has the rights to dedicate it. See [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Obtain owner approval before external distribution. No dataset has been uploaded.
+The generated data is proposed for release under CC0 1.0 where the project owner has the rights to dedicate it. See [CC0](https://creativecommons.org/publicdomain/zero/1.0/). A separate dataset deposit requires rights-holder approval.

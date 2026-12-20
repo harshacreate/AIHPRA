@@ -10,9 +10,9 @@
 | 6 Experiment | Complete for pilot | Frozen results, repeated splits, sensitivity, ablation, bootstrap and profile |
 | 7 Interface | Complete for study scope | Read-only dashboard with comparison, matrix, example traces, theme and export |
 | 8 Deployment | Verified locally | Compose built and started on Apple Silicon. Static container checks and a Python SBOM are included |
-| 9 Reproducibility | Complete for pilot | REPRODUCIBILITY.md and CI configuration. GitHub-hosted CI has not run |
+| 9 Reproducibility | Complete for pilot | REPRODUCIBILITY.md and CI configuration. Check GitHub Actions for hosted results |
 | 10 Manuscript | Draft | IEEE-style LaTeX and compiled PDF. Authorship and independent review remain |
 | 11 Portfolio | Draft | CV, statement, proposal, outreach, scholarship, 55 defense questions and demonstration scripts |
 | 12 Verification | Local checks complete | 129 Python tests and six JavaScript tests passed. See FINAL_RESEARCH_REPORT.md. Independent validation and publication remain open |
 
-No external publication or paid service was used. Licensing and authorship require owner review before release.
+No separate manuscript submission or paid service was used. Licensing and authorship require owner review before a formal release.
