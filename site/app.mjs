@@ -48,6 +48,7 @@ const navigation = [
       ["agents", "Agent directory", "agents"],
       ["method", "Methodology", "book"],
       ["benchmarks", "Benchmarks", "flask"],
+      ["/research/evidence-budget", "Research dashboard", "flask"],
     ],
   ],
 ];
@@ -190,7 +191,7 @@ function shell(page) {
     navigation
       .map(
         ([group, links]) =>
-          `<nav class="navgroup" aria-label="${group}"><p class="navcap">${group}</p>${links.map(([path, name, ic]) => `<a href="#${path}" class="navlink ${current === path ? "current" : ""}" ${current === path ? 'aria-current="page"' : ""}>${icon(ic, 17)}${name}</a>`).join("")}</nav>`,
+          `<nav class="navgroup" aria-label="${group}"><p class="navcap">${group}</p>${links.map(([path, name, ic]) => `<a href="${path.startsWith("/") ? path : "#" + path}" class="navlink ${current === path ? "current" : ""}" ${current === path ? 'aria-current="page"' : ""}>${icon(ic, 17)}${name}</a>`).join("")}</nav>`,
       )
       .join("") +
     `<div class="sidefoot"><span class="workspace-mark">${icon("cube", 17)}</span><div><strong class="account-email" title="${esc(account.email)}">${esc(account.email)}</strong><button class="textlink signout" id="signout">Sign out</button><span class="feedback" id="signout-error" role="status"></span></div></div>`;

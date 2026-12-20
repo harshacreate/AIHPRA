@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="338" viewBox="0 0 660 338" role="img" aria-label="Decision coverage by method">
+<rect width="100%" height="100%" fill="#f6f8fc"/>
+<g font-family="system-ui,sans-serif" fill="#17243a">
+<text x="16" y="26" font-size="17" font-weight="700">Held-out decision coverage</text>
+<text x="16" y="63" font-size="13">Fixed order</text>
+<rect x="205" y="45" width="350" height="24" rx="4" fill="#dce4ef"/>
+<rect x="205" y="45" width="322.00" height="24" rx="4" fill="#2463a8"/>
+<text x="565" y="63" font-size="13">92.0%</text>
+<text x="16" y="111" font-size="13">Trained static</text>
+<rect x="205" y="93" width="350" height="24" rx="4" fill="#dce4ef"/>
+<rect x="205" y="93" width="344.75" height="24" rx="4" fill="#2463a8"/>
+<text x="565" y="111" font-size="13">98.5%</text>
+<text x="16" y="159" font-size="13">Naive Bayes</text>
+<rect x="205" y="141" width="350" height="24" rx="4" fill="#dce4ef"/>
+<rect x="205" y="141" width="344.75" height="24" rx="4" fill="#2463a8"/>
+<text x="565" y="159" font-size="13">98.5%</text>
+<text x="16" y="207" font-size="13">Adaptive</text>
+<rect x="205" y="189" width="350" height="24" rx="4" fill="#dce4ef"/>
+<rect x="205" y="189" width="329.00" height="24" rx="4" fill="#2463a8"/>
+<text x="565" y="207" font-size="13">94.0%</text>
+<text x="16" y="255" font-size="13">No regime</text>
+<rect x="205" y="237" width="350" height="24" rx="4" fill="#dce4ef"/>
+<rect x="205" y="237" width="336.00" height="24" rx="4" fill="#2463a8"/>
+<text x="565" y="255" font-size="13">96.0%</text>
+<text x="16" y="303" font-size="13">Full consensus</text>
+<rect x="205" y="285" width="350" height="24" rx="4" fill="#dce4ef"/>
+<rect x="205" y="285" width="323.75" height="24" rx="4" fill="#2463a8"/>
+<text x="565" y="303" font-size="13">92.5%</text>
+</g></svg>

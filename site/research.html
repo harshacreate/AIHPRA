@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evidence budget research | AIHPRA</title>
+  <link rel="stylesheet" href="/assets/research.css">
+  <script type="module" src="/assets/research.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to research</a>
+  <header>
+    <a class="brand" href="/">AIHPRA <span>Research studio</span></a>
+    <button id="theme" type="button">Change theme</button>
+  </header>
+  <main id="main">
+    <p class="eyebrow">Research / Evidence budget v1.0</p>
+    <h1>Evidence selection under a budget</h1>
+    <p class="intro">Compare offline policies that inspect recorded observations. All cases are synthetic and grouped by family before evaluation.</p>
+    <p id="status" role="status">Loading frozen results…</p>
+    <noscript>Enable JavaScript to view the interactive results.</noscript>
+    <div id="content" hidden>
+      <section aria-labelledby="comparison-title">
+        <div class="section-head">
+          <div><p class="eyebrow">Held-out test families</p><h2 id="comparison-title">Policy comparison</h2></div>
+          <a href="/api/research/evidence-budget" download="aihpra-evidence-budget-results.json">Export results JSON</a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption>Coverage is the share of cases with a decision. Loss includes wrong decisions, abstentions and query cost.</caption>
+            <thead><tr><th scope="col">Policy</th><th scope="col">Coverage</th><th scope="col">Wrong</th><th scope="col">Mean cost</th><th scope="col">Mean loss</th></tr></thead>
+            <tbody id="policies"></tbody>
+          </table>
+        </div>
+      </section>
+      <section aria-labelledby="matrix-title">
+        <p class="eyebrow">Decision quality</p>
+        <h2 id="matrix-title">Confusion matrix</h2>
+        <label>Policy <select id="policy"></select></label>
+        <div class="table-wrap">
+          <table>
+            <caption>Counts by true claim and decision, including abstentions.</caption>
+            <thead><tr><th scope="col">Truth</th><th scope="col">Support</th><th scope="col">Refute</th><th scope="col">Abstain</th></tr></thead>
+            <tbody id="matrix"></tbody>
+          </table>
+        </div>
+        <p id="metrics" aria-live="polite"></p>
+      </section>
+      <section aria-labelledby="examples-title">
+        <p class="eyebrow">Decision explorer</p>
+        <h2 id="examples-title">Inspect adaptive decisions</h2>
+        <p>Examples include the first case for each decision and up to 20 errors. Scores are heuristic estimates.</p>
+        <label>Example case <select id="example"></select></label>
+        <p id="explanation" aria-live="polite"></p>
+      </section>
+      <section aria-labelledby="sensitivity-title">
+        <p class="eyebrow">Exploratory sensitivity</p>
+        <h2 id="sensitivity-title">Budget and confidence</h2>
+        <div class="filters">
+          <label>Query budget <select id="budget"><option>0</option><option>1</option><option>3</option><option selected>5</option><option>7</option></select></label>
+          <label>Confidence threshold <select id="confidence"><option value="0.80">0.80</option><option value="0.90" selected>0.90</option><option value="0.95">0.95</option></select></label>
+        </div>
+        <p id="sensitivity" aria-live="polite"></p>
+      </section>
+      <section aria-labelledby="limits-title">
+        <p class="eyebrow">Interpretation</p>
+        <h2 id="limits-title">What this study cannot show</h2>
+        <p>Synthetic families do not establish performance on independent applications. The full-consensus policy uses all sources and has a larger budget. Threshold sensitivity is exploratory.</p>
+        <p id="interval"></p>
+        <h3>Adaptive decision errors</h3>
+        <ul id="errors"></ul>
+      </section>
+    </div>
+    <button id="retry" type="button" hidden>Retry loading</button>
+  </main>
+</body>
+</html>

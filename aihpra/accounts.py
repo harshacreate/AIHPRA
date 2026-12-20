@@ -77,7 +77,9 @@ def init_schema():
     conn.execute("PRAGMA journal_mode=WAL")
     conn.executescript(SCHEMA)
     from .workspace import initialize
+    from .migrations import migrate
     initialize(conn)
+    migrate(conn)
 
 
 def install(app):
@@ -203,7 +205,7 @@ def current_session():
     return (
         db()
         .execute(
-            """SELECT u.id,u.email,s.workspace FROM sessions s JOIN users u ON u.id=s.user_id
+            """SELECT u.id,u.email,u.role,s.workspace FROM sessions s JOIN users u ON u.id=s.user_id
                         WHERE s.digest=? AND s.expires>?""",
             (digest(cookie), int(time.time())),
         )
@@ -224,7 +226,10 @@ def protect():
         if origin not in allowed:
             return jsonify(error="This request must come from the studio."), 403
     if (
-        request.endpoint in ("health", "consume", "assets", "atlas_demo")
+        request.endpoint in (
+            "health", "consume", "assets", "atlas_demo",
+            "research_dashboard", "research_results",
+        )
         or request.blueprint == "accounts"
     ):
         return None
@@ -239,6 +244,9 @@ def protect():
             binding.encode(), g.account["workspace"].encode()
         ):
             return jsonify(error="Your account session changed. Sign in again."), 401
+        from .migrations import role_allows
+        if not role_allows(g.account["role"], request.method):
+            return jsonify(error="Your role cannot submit workspace requests."), 403
 
 
 def error(message, code):
@@ -295,7 +303,7 @@ def status():
     user = current_session()
     preview = current_app.config["MAIL_MODE"] == "preview"
     return jsonify(
-        user={"email": user["email"], "workspace": user["workspace"]} if user else None,
+        user={"email": user["email"], "workspace": user["workspace"], "role": user["role"]} if user else None,
         minimumPasswordLength=minimum_password_length(),
         previewInbox=current_app.config["MAIL_PREVIEW_URL"] if preview else None,
     )

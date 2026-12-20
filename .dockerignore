@@ -55,3 +55,17 @@
 !scripts/fieldwork.py
 !scripts/profile_local.py
 !scripts/review_study.py
+!experiments/
+!experiments/*.py
+!datasets/
+!datasets/aihpra-research-v1.0/
+!datasets/aihpra-research-v1.0/*.jsonl
+!datasets/aihpra-research-v1.0/quality.json
+!scripts/generate_evidence_budget.py
+!scripts/validate_evidence_budget.py
+!scripts/build_sbom.py
+!scripts/check_secret_patterns.py
+!benchmarks/evidence-budget-v1/
+!benchmarks/evidence-budget-v1/results.json
+!benchmarks/evidence-budget-v1/coverage.svg
+!benchmarks/evidence-budget-v1/environment.json

@@ -1,0 +1,107 @@
+{
+  "dataset": "AIHPRA Research Benchmark v1.0",
+  "generator_seed": 20261220,
+  "quality": "Exact regeneration and disjoint families verified.",
+  "split_seed": 17,
+  "splits": {
+    "test": {
+      "families": 5,
+      "outcomes": {
+        "archive": {
+          "+": 61,
+          "-": 47,
+          "?": 92
+        },
+        "primary": {
+          "+": 74,
+          "-": 48,
+          "?": 78
+        },
+        "replica": {
+          "+": 60,
+          "-": 50,
+          "?": 90
+        },
+        "review": {
+          "+": 99,
+          "-": 81,
+          "?": 20
+        }
+      },
+      "regimes": {
+        "edge": 80,
+        "legacy": 80,
+        "service": 40
+      },
+      "rows": 200,
+      "sha256": "d7e9569e77161b34766733f5c55750dfc6ffc966356e7735d9560ae994855f47",
+      "support_labels": 108
+    },
+    "train": {
+      "families": 20,
+      "outcomes": {
+        "archive": {
+          "+": 213,
+          "-": 212,
+          "?": 375
+        },
+        "primary": {
+          "+": 217,
+          "-": 236,
+          "?": 347
+        },
+        "replica": {
+          "+": 248,
+          "-": 225,
+          "?": 327
+        },
+        "review": {
+          "+": 368,
+          "-": 337,
+          "?": 95
+        }
+      },
+      "regimes": {
+        "edge": 200,
+        "legacy": 280,
+        "service": 320
+      },
+      "rows": 800,
+      "sha256": "c3ead389613c671409709e1ba80f40149091f8e54cd81b818e0a70671bf07df9",
+      "support_labels": 409
+    },
+    "validation": {
+      "families": 5,
+      "outcomes": {
+        "archive": {
+          "+": 63,
+          "-": 52,
+          "?": 85
+        },
+        "primary": {
+          "+": 69,
+          "-": 54,
+          "?": 77
+        },
+        "replica": {
+          "+": 67,
+          "-": 44,
+          "?": 89
+        },
+        "review": {
+          "+": 99,
+          "-": 84,
+          "?": 17
+        }
+      },
+      "regimes": {
+        "edge": 120,
+        "legacy": 40,
+        "service": 40
+      },
+      "rows": 200,
+      "sha256": "12663437f5fe7adae67820b0c4cf8c68813c337fcaffc284814ff9f7ae61e79c",
+      "support_labels": 106
+    }
+  }
+}

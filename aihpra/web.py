@@ -78,6 +78,20 @@ def guide():
     return send_from_directory(ROOT / "site", "demo.html")
 
 
+@app.get("/research/evidence-budget")
+def research_dashboard():
+    return send_from_directory(ROOT / "site", "research.html")
+
+
+@app.get("/api/research/evidence-budget")
+def research_results():
+    try:
+        report = json.loads((ROOT / "benchmarks/evidence-budget-v1/results.json").read_text())
+    except (OSError, ValueError):
+        return fail("The frozen research results are unavailable.", 503)
+    return jsonify(report)
+
+
 @lru_cache(maxsize=1)
 def atlas_steps() -> tuple[dict, ...]:
     """Run the bundled examples once per process. Expose only public facts."""
