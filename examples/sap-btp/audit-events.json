@@ -1,0 +1,26 @@
+[
+  {
+    "UUID": "00000000-0000-4000-8000-000000000001",
+    "Category": "audit.security-events",
+    "Time": "2026-12-01T08:00:00Z",
+    "Message": "Synthetic security event"
+  },
+  {
+    "UUID": "00000000-0000-4000-8000-000000000002",
+    "Category": "audit.configuration",
+    "Time": "2026-12-01T08:05:00Z",
+    "Message": "Synthetic configuration event"
+  },
+  {
+    "UUID": "00000000-0000-4000-8000-000000000003",
+    "Category": "audit.data-access",
+    "Time": "2026-12-01T08:10:00Z",
+    "Message": "Synthetic access event"
+  },
+  {
+    "UUID": "00000000-0000-4000-8000-000000000001",
+    "Category": "audit.security-events",
+    "Time": "2026-12-01T08:00:00Z",
+    "Message": "Synthetic security event"
+  }
+]

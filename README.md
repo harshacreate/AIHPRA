@@ -14,6 +14,12 @@ What it does
 
 [View a release comparison](docs/screenshots/release-comparison.png)
 
+## SAP BTP audit evidence
+
+The [English/German portfolio guide](docs/SAP_BTP_AUDIT.md) describes the
+offline audit-export summarizer and its synthetic demo. It does not connect to
+a live SAP tenant.
+
 Run locally
 -----------
 
