@@ -1,0 +1,32 @@
+name: Verify research artifact
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+      - name: Install pinned dependencies
+        run: |
+          python3 -m venv /tmp/aihpra-venv
+          /tmp/aihpra-venv/bin/python -m pip install -r requirements.txt
+      - name: Verify research and controls
+        run: |
+          export PATH="/tmp/aihpra-venv/bin:$PATH"
+          python -m unittest discover -s tests -p 'test_evidence_budget.py'
+          python -m unittest discover -s tests -p 'test_research_supply_chain.py'
+          python -m scripts.validate_evidence_budget --output /tmp/quality.json
+          cmp datasets/aihpra-research-v1.0/quality.json /tmp/quality.json
+          python -m experiments.run_evidence_budget --output /tmp/aihpra-results
+          cmp benchmarks/evidence-budget-v1/results.json /tmp/aihpra-results/results.json
+          cmp benchmarks/evidence-budget-v1/coverage.svg /tmp/aihpra-results/coverage.svg
+          python -m experiments.render_manuscript_table
+          git diff --exit-code -- paper/results-table.tex paper/loss-figure.tex
+          python -m scripts.check_container_config
+          python -m scripts.check_secret_patterns --base HEAD^
+          node --check site/research.mjs
+          node --check site/app.mjs

@@ -1,0 +1,16 @@
+\begin{figure}[t]
+\centering
+\input{loss-figure.tex}
+\caption{Mean weighted loss on the primary synthetic test split. Lower is better.}
+\label{fig:loss}
+\end{figure}
+\subsection{Decision quality}
+The adaptive policy supported 103 true claims, refuted one true claim, and abstained on four true claims. It correctly refuted 84 false claims and abstained on eight false claims. The static policy supported 106 true claims, correctly refuted 91 false claims and abstained on three cases. No wrong static decisions were observed in this split. Abstentions count as missed support in the reported recall and false-negative rate.
+
+Adaptive support F1 was 0.9763 and the Brier score was approximately 0.0105. Static support F1 was approximately 0.9907 and the Brier score was approximately 0.0045. Scores are evaluated on all cases, including abstentions. A high ranking score in this generator does not establish confidence calibration in a new environment.
+
+\subsection{Repeated splits and sensitivity}
+Across split seeds 17, 29, 43, 71 and 101, the relative ordering of adaptive and static loss varied. These splits reuse the same cases and therefore provide sensitivity analysis rather than independent replication. At budget five, thresholds 0.80 and 0.90 yielded the same primary adaptive coverage of 94 percent. At threshold 0.95, coverage was 93 percent.
+
+\subsection{Error inspection}
+The adaptive error was a true claim refuted after a single misleading replica observation. The score was approximately 0.019. This example shows how a confidently wrong estimate can pass the policy's stopping rule. It is one case and does not establish the prevalence of such errors outside the generator.

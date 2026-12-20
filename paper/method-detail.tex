@@ -1,0 +1,17 @@
+\subsection{State and observations}
+Represent each source as unqueried or as one of three outcomes. An outcome of $+$ means the recorded value agrees with the claim, $-$ means it disagrees and $?$ means the record failed the scope contract. A matching record can still be incorrect. The state $h$ records which sources have been queried and their outcomes. The environment regime is available before querying. The policy never sees the latent truth during a test decision.
+
+\subsection{Stopping and query selection}
+Let $b$ denote the remaining budget and $c_j$ the cost of source $j$. The policy considers abstention at cost 1. A support or refute action requires at least 12 matching training cases, a single observed sign and an estimated probability meeting the 0.90 confidence threshold in the corresponding direction. Conflicting signs exclude a decisive action. For a permitted support action the estimated loss is $12(1-\hat p)$ and for refutation it is $12\hat p$.
+
+For an unqueried source with $c_j \le b$, the recursion evaluates
+\begin{equation}
+Q_j(h,b) = 0.035c_j + \sum_{o \in \{+,-,?\}} \hat q_j(o\mid h) V(h_{j,o},b-c_j).
+\end{equation}
+Here $V$ is the minimum available estimated loss and $\hat q_j$ uses additive smoothing of the three outcome counts. The policy takes the minimum among available stopping and query options. This finite recursion terminates because each query consumes positive budget and cannot repeat a source.
+
+\subsection{Assumptions}
+The source costs are primary 2, replica 1, archive 1 and review 3. The model assumes these costs are comparable across cases. Regime-specific conditional estimates are used when sufficiently populated. Otherwise, matching cases are pooled across regimes. Sparse conditional states and correlated sources can produce misleading confidence. The decision threshold is a policy parameter without a coverage guarantee.
+
+\subsection{Statistical baseline}
+Categorical naive Bayes estimates class priors and source outcome likelihoods from training cases with add-one smoothing. It assumes outcomes are conditionally independent given the claim label. The baseline queries sources in the training-selected static order and stops when its posterior and observed sign meet the same confidence threshold. It abstains on conflicting signs or when the budget is exhausted. The model was added after the initial test results were inspected, so this comparison is exploratory.

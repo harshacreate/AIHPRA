@@ -3,6 +3,14 @@ AIHPRA Security Assurance Studio
 
 AIHPRA helps developers check web security findings against HTTP responses and compare two releases. It is my final year cybersecurity project.
 
+## Research extension
+
+The [offline evidence-budget study](research/RESEARCH_GAPS.md) evaluates how a reviewer selects scoped observations. The [synthetic benchmark](DATASET_CARD.md) contains 1,200 cases. On the primary 200-case test, the trained static policy had lower weighted loss than the adaptive policy. Independent validation remains necessary.
+
+Open the Research dashboard in the studio or visit /research/evidence-budget. See [reproduction instructions](REPRODUCIBILITY.md), the [architecture decisions](docs/ARCHITECTURE-RESEARCH.md), the [manuscript draft](paper/main.tex) and the [defense materials](portfolio/DEMONSTRATION.md).
+
+![Research dashboard with synthetic policy comparisons](docs/figures/evidence-budget-dashboard.png)
+
 If a page disappears after an update, there is no response to confirm that the original issue was fixed. AIHPRA keeps that finding open and shows the evidence behind the decision.
 
 What it does

@@ -1,0 +1,17 @@
+name: Research or evidence issue
+description: Report a reproducibility or methodology concern using synthetic examples
+body:
+  - type: textarea
+    attributes:
+      label: Observation
+      description: Include the study version and the smallest synthetic example.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: Do not include credentials, private captures or sensitive reports.

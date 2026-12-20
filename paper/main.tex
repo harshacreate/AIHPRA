@@ -1,0 +1,76 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\title{Budgeted Review of Scoped Security Evidence\\An Exploratory Synthetic Study}
+\author{\IEEEauthorblockN{AIHPRA Research Project}
+\IEEEauthorblockA{Author list and affiliations require verification before submission}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Security reviewers may need to decide whether a claim is supported when observations differ in scope, capture and availability. We study a finite-budget policy that selects recorded evidence or abstains using empirical conditional estimates. On a synthetic family-held-out test set of 200 cases, the adaptive policy decided 94.0\% of cases with one error. A trained static source order decided 98.5\% with no errors and achieved lower weighted loss. The result does not establish superiority of adaptation. The study provides a reproducible protocol and identifies limitations of synthetic evidence.
+\end{abstract}
+\begin{IEEEkeywords}
+security assurance, evidence review, selective classification, reproducibility
+\end{IEEEkeywords}
+\section{Introduction}
+A security finding can be plausible while its supporting record refers to a different context or an older capture. AIHPRA checks claims against scoped observations and compares releases. This study examines the narrower problem of choosing among already recorded observations under a cost constraint. It does not collect evidence from live systems.
+\section{Related Work}
+Claim verification datasets distinguish supporting, refuting and insufficient evidence \cite{paper00,paper01}. Contrastive evidence can expose sensitivity to changes in evidence \cite{paper02}. Citation evaluation and retrieval-augmented evaluation address related questions about attribution \cite{paper04,paper05,paper06}.
+
+Selective classification studies prediction with a reject option \cite{paper13,paper14,paper15}. Calibration research examines whether confidence corresponds to observed correctness \cite{paper16,paper17}. Risk control provides related statistical tools under explicit assumptions \cite{paper18}. The smoothed estimates used here provide no formal risk guarantee.
+
+Web-security measurement has documented inconsistencies in security behavior \cite{paper19,paper20,paper21}. These studies motivate careful context binding. The literature does not establish a priority claim for this particular combination of scope checks and budgeted review.
+\section{Research Problem}
+For a claim about a specified capture, which records should a reviewer inspect before deciding or abstaining? A record is usable only if it is an observation with matching scope and capture, is complete and contains a Boolean value. Usability does not guarantee correctness.
+\section{Method}
+Let $y \in \{0,1\}$ denote claim truth and $h$ the observed source outcomes. For matching training histories, the estimated support probability is
+\begin{equation}
+\hat p(y=1\mid h) = \frac{1+n_1(h)}{2+n(h)}.
+\end{equation}
+The estimator falls back to pooled cases when a regime-specific cell has fewer than 12 cases. At each state, a finite-horizon recursion compares abstention, permitted decisions and further queries. A decision requires one observed sign, adequate estimated confidence and no sign conflict. Query expectations use smoothed outcome frequencies. These estimates are heuristic.
+\begin{equation}
+L = 12 I_{\mathrm{wrong}} + I_{\mathrm{abstain}} + 0.035 C,
+\end{equation}
+where $C$ is total source cost. The default budget is 5 and the confidence threshold is 0.90. The costs are assumptions, not measured operational costs.
+\input{method-detail.tex}
+\section{System Architecture}
+The generator produces grouped JSONL splits. Training estimates the policy and a static source order. The evaluator writes frozen results consumed by a read-only dashboard.
+\begin{figure}[t]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(75,25)
+\put(0,14){\framebox(20,9){Generator}}
+\put(20,18){\vector(1,0){6}}
+\put(26,14){\framebox(20,9){Splits}}
+\put(46,18){\vector(1,0){6}}
+\put(52,14){\framebox(23,9){Evaluation}}
+\put(63,14){\vector(0,-1){5}}
+\put(52,0){\framebox(23,9){Dashboard}}
+\end{picture}
+\caption{Offline experiment and read-only presentation.}
+\end{figure}
+\section{Dataset}
+AIHPRA Research Benchmark v1.0 contains 1,200 synthetic cases in 30 families. The 800 training, 200 validation and 200 test cases use disjoint families. Source availability and errors vary across three regimes. Shared failures induce dependence between sources. Labels derive from generated latent truth.
+\section{Experimental Setup}
+We compare a fixed order, a training-selected static order, categorical naive Bayes, the adaptive policy, a no-regime ablation and full consensus. The naive Bayes baseline was added after inspecting the initial pilot results and is exploratory. Full consensus uses 7 cost units, exceeding the default budget. We report coverage, decided errors, support metrics, calibration, ranking metrics and weighted loss. A paired bootstrap resamples the five test families 2,000 times. Repeated split seeds reuse the same cases.
+\section{Results}
+\input{results-table.tex}
+The adaptive-minus-static loss difference was 0.10535. The descriptive 95\% family-bootstrap interval was [0.0157, 0.25825]. The small number of families limits interpretation. The static policy performed better on the chosen loss in this pilot.
+\input{results-detail.tex}
+\section{Ablation and Sensitivity}
+The no-regime policy achieved 96.0\% coverage with no wrong decisions. At confidence 0.90, adaptive coverage was 38.0\%, 90.0\%, 94.0\% and 93.5\% at budgets 1, 3, 5 and 7 respectively. More budget did not monotonically improve coverage. Full results include other thresholds and repeated splits.
+\section{Discussion}
+A source order selected on training data is a strong comparator in this setting. The adaptive policy's local estimates and assumed costs can lead to decisions that fail to improve the aggregate objective. One held-out adaptive error involved a misleading usable replica observation. We do not infer performance on production systems from the generator.
+\section{Limitations and Ethics}
+Synthetic families share the same generating process. The experiment does not include independent expert annotation, deployment measurements or human review costs. The estimates are not formal guarantees. No real credentials, personal records or external targets were used. Any future collection should require authorization and appropriate privacy review.
+\section{Reproducibility}
+The repository contains the generator, split seeds, quality report, policies and experiment runner. The protocol and commands are in REPRODUCIBILITY.md. The recorded profile is hardware dependent.
+\section{Future Work}
+A preregistered evaluation on independently labeled authorized captures could test whether adaptive selection helps when source costs and dependencies differ. Compare against static policies trained on the same data and report negative results.
+\section{Conclusion}
+The study demonstrates a reproducible way to evaluate budgeted evidence review. Adaptation did not improve on the trained static baseline in the primary synthetic test. Further validation is needed before making operational claims.
+\bibliographystyle{IEEEtran}
+\bibliography{../research/references}
+\end{document}
