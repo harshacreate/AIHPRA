@@ -2,11 +2,23 @@
 
 Did a developer fix a security issue, or did the page disappear? AIHPRA compares HTTP responses across two releases. When the original page is missing, it keeps the finding open for review.
 
+[Open the browser demo](https://aihpra.pages.dev/) · [Compare sample releases](https://aihpra.pages.dev/#report) · [Watch the three-minute walkthrough](https://harshacreate.github.io/harshacreate/#research) · [Read the research note](RESEARCH_NOTE.md)
+
+## ICSACS 2026 · Paper 246
+
+**AIHPRA: Evidence-Led Multi-Agent Assessment for Web Application Security**
+
+Harsha S. Malepati, Sayed K. Musharaf, Sameer Basha, Saifullah A and P. Aileen Chris
+
+Presented 18 December 2026. Accepted for the proceedings, publication pending.
+
+Of **45 constructed comparisons**, the method recognized **8 of 9 repairs** and marked **0 of 36** other cases as fixed. It deferred 20 decisions, including one real repair. The sample report is a fictional illustration. [See how the outcomes overlap and what remains unverified](RESEARCH_NOTE.md#conference-study).
+
 ## My contribution
 
 For my final-year project at HITS Chennai, I studied how missing routes, partial responses and changes of origin affect that decision. I presented the work at ICSACS 2026 as first and corresponding author. The [contribution register](CONTRIBUTION_REGISTER.md) identifies the sources of the code and data and describes where AI tools assisted the work.
 
-## What the tests showed
+## Separate claim verification benchmark
 
 In a separate [claim verification benchmark](BENCHMARK_RESULTS.md), the structured checks accepted all **72 supported claims** and none of the **252 unsupported claims**. Matching the citation alone let 198 unsupported claims through.
 

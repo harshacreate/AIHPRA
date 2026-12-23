@@ -3,6 +3,12 @@ Contribution register
 
 This register records provenance, not grades. Repository ownership and commit metadata do not establish who designed or wrote a feature. Keep signed declarations and drafts private. Use the [confirmation form](research/assessment/contribution-confirmation.md) to add dated evidence.
 
+## Research and presentation
+
+The [conference study](RESEARCH_NOTE.md#conference-study) was presented by Harsha S. Malepati, first and corresponding author, at ICSACS 2026 on 18 December. His final-year project examines how missing evidence changes repair decisions. The paper was coauthored. The public research note, website and narrated walkthrough were prepared with AI assistance. The walkthrough uses a synthetic voice.
+
+The table below separates academic contributions from code attribution and distinguishes demonstrated evidence from proposed checks.
+
 | Artifact | Supported origin | Verification and remaining work |
 |---|---|---|
 | Project selection and scope | The student identified AIHPRA as the final-year project, chose a public portfolio and requested the review. | Confirm the approved title, actual role and supervisor requirements. No personal coding credit is inferred. |
