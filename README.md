@@ -1,17 +1,22 @@
-AIHPRA Security Assurance Studio
-===============================
+# AIHPRA Security Assurance Studio
 
-AIHPRA helps developers check web security findings against HTTP responses and compare two releases. It is my final year cybersecurity project.
+Did a developer fix a security issue, or did the page disappear? AIHPRA compares HTTP responses across two releases. When the original page is missing, it keeps the finding open for review.
 
-## Research extension
+## My contribution
 
-The [offline evidence-budget study](research/RESEARCH_GAPS.md) evaluates how a reviewer selects scoped observations. The [synthetic benchmark](DATASET_CARD.md) contains 1,200 cases. On the primary 200-case test, the trained static policy had lower weighted loss than the adaptive policy. Independent validation remains necessary.
+For my final-year project at HITS Chennai, I studied how missing routes, partial responses and changes of origin affect that decision. I presented the work at ICSACS 2026 as first and corresponding author. The [contribution register](CONTRIBUTION_REGISTER.md) identifies the sources of the code and data and describes where AI tools assisted the work.
 
-Open the Research dashboard in the studio or visit /research/evidence-budget. See [reproduction instructions](REPRODUCIBILITY.md), the [architecture decisions](docs/ARCHITECTURE-RESEARCH.md), the [manuscript draft](paper/main.tex) and the [defense materials](portfolio/DEMONSTRATION.md).
+## What the tests showed
 
-![Research dashboard with synthetic policy comparisons](docs/figures/evidence-budget-dashboard.png)
+In a separate [claim verification benchmark](BENCHMARK_RESULTS.md), the structured checks accepted all **72 supported claims** and none of the **252 unsupported claims**. Matching the citation alone let 198 unsupported claims through.
 
-If a page disappears after an update, there is no response to confirm that the original issue was fixed. AIHPRA keeps that finding open and shows the evidence behind the decision.
+### Limitations
+
+The 324 cases were written for this study. They measure how the checks handle known examples. Independent evaluation on other applications is still pending.
+
+[Inspect the results](benchmarks/reviewer/judgments.csv) · [See the comparison tests](tests/test_review_boundaries.py) · [Run locally](#run-locally)
+
+![Release comparison showing one improved control, three that still need review and five unchanged](docs/screenshots/release-comparison.png)
 
 What it does
 ------------
@@ -20,7 +25,13 @@ What it does
 - Shows which observations support a finding and where evidence is missing.
 - Compares two releases to show improvements, regressions and findings that need another check.
 
-[View a release comparison](docs/screenshots/release-comparison.png)
+## Research extension
+
+The [offline evidence-budget study](research/RESEARCH_GAPS.md) evaluates how a reviewer selects scoped observations. The [synthetic benchmark](DATASET_CARD.md) contains 1,200 cases. On the primary 200-case test, the trained static policy had lower weighted loss than the adaptive policy. Independent validation remains necessary.
+
+Open the Research dashboard in the studio or visit /research/evidence-budget. See [reproduction instructions](REPRODUCIBILITY.md), the [architecture decisions](docs/ARCHITECTURE-RESEARCH.md), the [manuscript draft](paper/main.tex) and the [defense materials](portfolio/DEMONSTRATION.md).
+
+[Research dashboard with synthetic policy comparisons](docs/figures/evidence-budget-dashboard.png)
 
 ## SAP BTP audit evidence
 
