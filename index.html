@@ -1,0 +1,506 @@
+<!doctype html><html lang="en" data-accounts="on"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src 'self' https://aihpra.pages.dev/robots.txt https://identitytoolkit.googleapis.com/v1/ https://firestore.googleapis.com/v1/projects/aihpra-studio/databases/(default)/documents/reports/; frame-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'; worker-src 'none'"><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIHPR (AIHPRA) | Website Security Review for HTML and Headers</title><meta name="description" content="AIHPR (AIHPRA) checks HTML and HTTP security headers in your browser. See how issues affect visitors, get practical fixes and save encrypted reports for free.">
+  <meta property="og:site_name" content="AIHPR">
+  <meta name="google-site-verification" content="0J7vXDWneBgUwlrs0k24rQEzjIh3dHHHpNMmmoR97Q4" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"AIHPR","alternateName":["AIHPRA","AI-powered holisticopic research agent for web application"],"url":"https://aihpra.pages.dev/"}</script>
+  <link rel="canonical" href="https://aihpra.pages.dev/"><meta property="og:url" content="https://aihpra.pages.dev/">
+  <meta property="og:type" content="website"><meta property="og:title" content="AIHPR (AIHPRA) | Website Security Review for HTML and Headers"><meta property="og:description" content="AIHPR (AIHPRA) checks HTML and HTTP security headers in your browser. See how issues affect visitors, get practical fixes and save encrypted reports for free.">
+  <meta property="og:image" content="https://aihpra.pages.dev/preview.png"><meta property="og:image:alt" content="AIHPR website review with a blue glass shield and check mark.">
+  <meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="/AIHPRA/mark.svg">
+  <link rel="preload" href="/AIHPRA/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/AIHPRA/style.css"><script defer src="/AIHPRA/app.js"></script></head>
+  <body><a class="skip" href="#main">Skip to content</a>
+  <header><div class="top wrap"><a class="brand" href="/AIHPRA/"><img width="34" height="34" src="/AIHPRA/mark.svg" alt="">AIHPR</a>
+  <nav aria-label="Main"><a href="/AIHPRA/#workspace">Assessment</a><a href="/AIHPRA/#changes">Changes</a><a href="/AIHPRA/#halluscope">Halluscope</a><a href="/AIHPRA/#report">Sample<span class="nav-long"> report</span></a><a class="nav-long" href="/AIHPRA/#research">How it works</a><a href="/AIHPRA/risk-v2/">Risk research</a></nav>
+  <div class="account-menu enhanced-only"><button type="button" id="open-file"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 2h9l5 5v15H4V2h2Zm8 0v6h6M8 12h8m-8 4h6"/></svg> Open report</button><button type="button" id="account" class="compact" hidden><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21v-2a8 5 0 0 1 16 0v2"/></svg> <span>Sign in</span></button><button id="logout" type="button" hidden>Sign out</button></div></div></header>
+  <main id="main" tabindex="-1"><section class="studio" id="workspace" aria-labelledby="workspace-title">
+  <div class="mast">
+    <div class="wrap studio-title">
+      <div class="headline">
+        <p class="eyebrow"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 3.8 5v6c0 5 3.3 8.8 8.2 11 4.9-2.2 8.2-6 8.2-11V5L12 2Zm-3.4 9.8 2.2 2.2 4.8-5"/></svg> Web application security</p>
+        <h1 id="workspace-title">Review your website<span>.</span></h1>
+        <p class="lede">
+          Check HTML and response headers in your browser. Get AI feedback on links and image
+          descriptions, then compare fixes.
+        </p>
+      </div>
+      <div class="glass shield-art" aria-hidden="true">
+        <img src="/AIHPRA/optics.webp" width="1254" height="1254" alt="" fetchpriority="high" />
+      </div>
+    </div>
+  </div>
+  <noscript
+    ><p class="wrap">
+      Enable JavaScript for the private review. The sample comparison below is available without it.
+    </p></noscript
+  >
+  <div class="wrap workspace-grid" inert>
+    <section class="sheet input-sheet" aria-labelledby="new-review">
+      <div class="tray sheet-head">
+        <h2 id="new-review">New assessment</h2>
+        <button id="example" type="button" class="example"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M7 4 20 12 7 20Z"/></svg> Try an example</button>
+      </div>
+      <div class="modes" role="group" aria-label="What do you want to review?">
+        <button type="button" id="html-mode" aria-pressed="true"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> HTML</button>
+        <button type="button" id="headers-mode" aria-pressed="false">
+          <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></svg> Response headers
+        </button>
+      </div>
+      <div id="pinned" class="tray" hidden>
+        <span id="base-note"></span
+        ><button type="button" id="unpin" class="subtle">End comparison</button>
+      </div>
+      <div class="tray input-label">
+        <div class="line-label">
+          <label id="source-label" for="source">Your HTML</label>
+          <button
+            type="button"
+            id="where"
+            aria-label="Where do I find this?"
+            title="Where do I find this?"
+          >
+            <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM9 9a3 3 0 1 1 4.4 2.6c-1.2.7-1.4 1-1.4 2.4M12 17h.01"/></svg>
+          </button>
+        </div>
+        <button id="import" type="button"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 18V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v1M3 19l3-8h16l-3 8a2 2 0 0 1-2 1H5a2 2 0 0 1-2-2"/></svg> Open file</button>
+      </div>
+      <p id="help" hidden></p>
+      <div class="editor">
+        <div class="code-lines" aria-hidden="true" id="lines">1</div>
+        <textarea
+          id="source"
+          rows="8"
+          spellcheck="false"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          translate="no"
+          data-gramm="false"
+          aria-describedby="input-note"
+          placeholder="Paste your HTML here or drop a file…"
+        ></textarea>
+        <div class="tray code-footer">
+          <span id="length">0 / 65,536 characters</span>
+          <button id="clear-live" type="button"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg> Clear</button>
+        </div>
+      </div>
+      <p id="input-note">
+        <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg>
+        <span>Input stays in this tab. Remove passwords, cookies and personal data first.</span>
+      </p>
+      <p id="error" role="alert"></p>
+      <p id="file-state" role="status"></p>
+      <button id="run-live" class="primary large" type="button">Run assessment <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+    </section>
+    <aside class="side-column" aria-label="Review guidance">
+      <section class="sheet guide" aria-labelledby="guide-title">
+        <div class="tray sheet-head">
+          <h2 id="guide-title">What we check</h2>
+          <span id="stage" class="tag">6 checks</span>
+        </div>
+        <ul id="scope">
+          <li><details name="scope"><summary><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h18v14H3zM3 9h18m-14 5h4m4 0h1"/></svg>Form submission</summary><p>A password form using GET can put private information into URLs and browser history. Set method=&quot;post&quot; on password forms and use HTTPS for the whole sign-in flow.</p></details></li><li><details name="scope"><summary><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M15 3a6 6 0 1 1-1.9 11.7L10 18H7v3H3v-4l6.3-6.3A6 6 0 0 1 15 3Zm2 5h.1"/></svg>Password manager support</summary><p>Correct field purposes help people use unique passwords without retyping them. Use autocomplete=&quot;current-password&quot; for sign-in or &quot;new-password&quot; for sign-up.</p></details></li><li><details name="scope"><summary><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 4H4v16h16V4H9Zm0 6-2 2 2 2m6-4 2 2-2 2"/></svg>Embedded content</summary><p>Embedded pages can ask for capabilities the surrounding page does not need. Add a sandbox to embedded frames. Grant only capabilities you have reviewed.</p></details></li><li><details name="scope"><summary><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h9l9 9-9 9-9-9zM8 8h.1"/></svg>Form field labels</summary><p>Without a label, someone using assistive technology may enter information in the wrong field. Give each visible input a matching label and id, or a descriptive accessible name.</p></details></li><li><details name="scope"><summary><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h16v16H4ZM4 16l5-5 5 5m-2-2 3-3 5 5M15 8h.1"/></svg>Image descriptions</summary><p>Visitors who cannot see an image may miss instructions or the purpose of a control. Use meaningful alt text for informative images and alt=&quot;&quot; for purely decorative images.</p></details></li><li><details name="scope"><summary><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2q-8 10 0 20 8-10 0-20"/></svg>Page language</summary><p>Screen readers use the page language to pronounce names and instructions. Set the correct lang attribute on the html element.</p></details></li>
+        </ul>
+        <template id="header-list"><li><details name="scope"><summary><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 3.8 5v6c0 5 3.3 8.8 8.2 11 4.9-2.2 8.2-6 8.2-11V5L12 2Zm-3.4 9.8 2.2 2.2 4.8-5"/></svg>Content Security Policy</summary><p>A resource policy helps browsers limit where scripts and other page content can come from. Plan a default-src or script-src policy for your application. Test it in report-only mode first, then enforce it.</p></details></li><li><details name="scope"><summary><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg>HTTPS preference</summary><p>A positive HTTPS lifetime tells returning browsers to keep using encrypted connections. After confirming reliable HTTPS and renewal, start with a short positive Strict-Transport-Security max-age.</p></details></li><li><details name="scope"><summary><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 4H4v16h16V4H9Zm0 6-2 2 2 2m6-4 2 2-2 2"/></svg>Framing policy</summary><p>An explicit framing rule controls which sites may place your interface inside their own pages. Set frame-ancestors 'none' if you do not need embedding, or list only approved parents.</p></details></li><li><details name="scope"><summary><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 2h9l5 5v15H4V2h2Zm8 0v6h6M8 12h8m-8 4h6"/></svg>Content type handling</summary><p>Browsers should follow the declared content type for scripts and styles. Send the correct Content-Type and set X-Content-Type-Options to nosniff.</p></details></li><li><details name="scope"><summary><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2q-8 10 0 20 8-10 0-20"/></svg>Referrer privacy</summary><p>Outgoing navigation can share details of the page a person visited. Choose a Referrer-Policy that limits what other sites receive, such as no-referrer.</p></details></li><li><details name="scope"><summary><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21v-2a8 5 0 0 1 16 0v2"/></svg>Device permissions</summary><p>An explicit permissions policy helps limit access to hardware features. Disable unused capabilities such as the camera, microphone or location in Permissions-Policy.</p></details></li></template>
+        <p id="limits">
+          Only the markup you provide is reviewed. No scripts run and no website is contacted.
+        </p>
+      </section>
+      <section class="ask sheet" aria-labelledby="guide-heading">
+        <div class="tray">
+          <h2 id="guide-heading"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m10 4 2.6 6.4L19 13l-6.4 2.6L10 22l-2.6-6.4L1 13l6.4-2.6zM19 2v6m-3-3h6"/></svg> Ask AIHPR</h2>
+          <button class="small-action" type="button" id="suggest">Try a question</button>
+        </div>
+        <div class="ask-row">
+          <input
+            id="question"
+            type="search"
+            maxlength="180"
+            aria-label="Ask about a check or report"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="What does CSP mean?"
+          /><button type="button" id="ask" aria-label="Ask AIHPR"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M21 3 3 10l7.8 3.2L14 21 21 3Zm-10.2 10.2L21 3"/></svg></button>
+        </div>
+        <div id="answer" role="status" aria-atomic="true"></div>
+      </section>
+    </aside>
+  </div>
+</section>
+
+<section class="wrap results" id="results" aria-labelledby="result-title" hidden>
+  <div class="tray">
+    <div>
+      <p class="eyebrow" id="receipt"></p>
+      <h2 id="result-title" tabindex="-1"></h2>
+    </div>
+    <div class="result-actions">
+      <button class="compact" id="edit">Back to editor</button
+      ><button class="compact" id="compare"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 7h16l-4-4m4 14H4l4 4"/></svg> Compare changes</button
+      ><button class="compact" id="print-review">Print report</button
+      ><button class="primary" id="save">Encrypt &amp; save</button>
+    </div>
+  </div>
+  <p role="status" id="summary"></p>
+  <section id="ai-panel" aria-label="Local AI reviewers" hidden></section>
+  <section class="comparison" aria-labelledby="delta-title" id="delta" hidden>
+    <h3 id="delta-title">Changes since the first review</h3>
+    <p id="change-summary"></p>
+    <ul id="differences"></ul>
+    <button class="subtle" id="end-compare">End comparison</button>
+  </section>
+  <div class="stats" id="stats" role="group" aria-label="Filter checks"></div>
+  <div class="evidence-grid">
+    <div id="cards"></div>
+    <aside class="sheet" id="preview-box" aria-labelledby="preview-title">
+      <h3 id="preview-title">Page preview</h3>
+      <p>Text and layout only. Scripts, remote images, styles and form actions are left out.</p>
+      <div id="preview" tabindex="0" role="region" aria-label="Simplified preview"></div>
+    </aside>
+  </div>
+  <p class="limitations">
+    Only the supplied text was reviewed. An observed setting may still need testing. Server
+    behavior, account permissions and availability were not tested.
+  </p>
+</section>
+<section id="changes" class="wrap revisions" tabindex="-1" aria-labelledby="rev-heading">
+  <div class="tray">
+    <div>
+      <p class="eyebrow"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 7h16l-4-4m4 14H4l4 4"/></svg> AIHPRA 2.0</p>
+      <h2 id="rev-heading">Review changes</h2>
+      <p>
+        Compare files or open a Git report to trace the impact of a change and check a saved
+        response.
+      </p>
+    </div>
+    <button id="rev-clear" class="compact" hidden>Clear changes</button>
+  </div>
+  <div class="rev-body" inert>
+    <div class="rev-setup sheet">
+      <div class="rev-options">
+        <label for="rev-mode">Review type</label
+        ><select id="rev-mode">
+          <option value="html">HTML files</option>
+          <option value="git">Git report</option>
+          <option value="lock">npm lockfiles</option>
+        </select>
+      </div>
+      <div class="rev-actions">
+        <button id="rev-before" class="compact"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 18V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v1M3 19l3-8h16l-3 8a2 2 0 0 1-2 1H5a2 2 0 0 1-2-2"/></svg> Before</button
+        ><button id="rev-after" class="compact"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 18V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v1M3 19l3-8h16l-3 8a2 2 0 0 1-2 1H5a2 2 0 0 1-2-2"/></svg> After</button
+        ><button id="rev-demo" class="primary">Try example <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+      </div>
+      <p id="rev-help">
+        Choose the original and revised HTML files, up to 64 KB each. Both stay in this tab.
+      </p>
+    </div>
+    <p id="rev-message" role="status"></p>
+    <div id="rev-report" hidden>
+      <div class="rev-band">
+        <div>
+          <p id="rev-origin"></p>
+          <h3 id="rev-decision" tabindex="-1"></h3>
+        </div>
+        <div id="rev-metrics"></div>
+      </div>
+      <div id="rev-work">
+        <div id="rev-impact"></div>
+        <div class="rev-toolbar">
+          <div id="rev-search"></div>
+          <label
+            >Show
+            <select id="rev-filter">
+              <option value="all">All checks</option>
+              <option value="review">Flagged</option>
+              <option value="observed">Observed</option>
+              <option value="context">No evidence</option>
+            </select></label
+          >
+          <label
+            >Flag
+            <select id="rev-policy">
+              <option value="all">All concerns</option>
+              <option value="new">New concerns only</option>
+            </select></label
+          >
+          <button class="subtle" id="rev-export">Download summary</button>
+        </div>
+        <div class="rev-grid">
+          <div>
+            <div id="rev-list"></div>
+            <div class="rev-nav" id="rev-pager" hidden>
+              <button id="rev-back" class="compact">Previous</button><span id="rev-page"></span
+              ><button id="rev-next" class="compact">Next</button>
+            </div>
+          </div>
+          <div id="rev-detail"></div>
+        </div>
+        <details class="rev-lab">
+          <summary>Review activity in this tab</summary>
+          <ol id="rev-history"></ol>
+        </details>
+      </div>
+    </div>
+    <details class="rev-lab" id="validation">
+      <summary>Research results on public project files</summary>
+      <p>
+        We checked nine public HTML files from nine open-source projects. The page language rule
+        matched eight explicit root tags and reported one missing root as unassessed. All five HTML
+        examples from W3C ACT rule b5c3f8 matched their published outcomes.
+      </p>
+      <h3>Did a real release change the result?</h3>
+      <p>
+        We compared two archived AIHPR releases across six header checks. The newer release added a
+        five-minute HTTPS policy. Halluscope matched all 12 recorded outcomes and rejected 12
+        reversed claims and 12 claims tied to the wrong release. Those 24 challenges were
+        deliberately altered for this test.
+      </p>
+      <h3>How often did AI make a suggestion?</h3>
+      <p>
+        The first version classified 3 of 46 eligible labels in our development sample. The revised
+        version classified 11. We used this sample during development, so we also tested fresh
+        files.
+      </p>
+      <p>
+        Across eight new project files, both versions reviewed the same 123 eligible labels.
+        Decisions rose from 7 to 18. The other 105 needed human judgment. This measures coverage,
+        not accuracy.
+      </p>
+      <p>
+        On nine applicable examples from the proposed W3C link description rule, the reviewer
+        flagged two expected failures. It made no single decision on the other seven. These results
+        measure markup, header records and English wording. They cannot establish application
+        security, accessibility compliance or independent validation.
+      </p>
+    </details>
+    <details class="rev-lab">
+      <summary>Test Halluscope with synthetic claims</summary>
+      <p>
+        Run 36 built-in cases covering agreement, conflicts, stale evidence and missing citations.
+        This checks the rules on examples. It does not measure real-world accuracy.
+      </p>
+      <button id="rev-test" class="compact">Run benchmark</button>
+      <p id="rev-score" role="status"></p>
+      <div id="rev-study"></div>
+    </details>
+  </div>
+</section>
+<section class="wrap hs" id="halluscope" tabindex="-1" aria-labelledby="hs-title">
+  <div class="tray">
+    <div>
+      <p class="eyebrow"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M17.5 10.5a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM16 16l5 5m-14-11 2.5 2.5L14 8"/></svg> Evidence check</p>
+      <h2 id="hs-title">Halluscope</h2>
+      <p>
+        Does a claim match your report? Change the claim or its scope to see the verdict update.
+      </p>
+    </div>
+    <a class="subtle" href="#workspace">Start an assessment <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+  </div>
+  <div class="hs-grid sheet" inert>
+    <div class="hs-controls">
+      <label
+        >Evidence source<select id="hs-source">
+          <option value="example">Example · HTML</option>
+        </select></label
+      >
+      <label
+        >Check<select id="hs-check">
+          <option>Image descriptions</option>
+        </select></label
+      >
+      <label
+        >Claim<select id="hs-claim">
+          <option value="present">Setting observed</option>
+          <option value="missing">Flagged for review</option>
+          <option value="unknown">No evidence</option>
+        </select></label
+      >
+      <label
+        >Scope<select id="hs-scope">
+          <option value="response">This submission</option>
+          <option value="site">Entire website</option>
+        </select></label
+      >
+      <div class="hs-buttons">
+        <button id="hs-flip" class="primary"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 7h16l-4-4m4 14H4l4 4"/></svg> Try opposite claim</button>
+        <button id="hs-reset" class="compact">Reset</button>
+      </div>
+    </div>
+    <div class="hs-readout">
+      <div role="status" aria-atomic="true">
+        <p class="hs-label">Verdict</p>
+        <h3 id="hs-verdict">Checking evidence…</h3>
+        <p id="hs-why">The example uses a single HTML page.</p>
+        <dl>
+          <div>
+            <dt>Claim</dt>
+            <dd id="hs-stated">Setting observed</dd>
+          </div>
+          <div>
+            <dt>Record</dt>
+            <dd id="hs-record">Flagged for review</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="hs-reference">
+        <span id="hs-reference">Example · HTML</span
+        ><button id="hs-line" class="compact" hidden>Show line</button>
+      </div>
+    </div>
+  </div>
+  <div class="hs-files" inert>
+    <button id="hs-open" class="subtle"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 18V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v1M3 19l3-8h16l-3 8a2 2 0 0 1-2 1H5a2 2 0 0 1-2-2"/></svg> Open JSON trace</button>
+    <button class="subtle" id="hs-example">Download example</button>
+    <span id="hs-message" role="status">Up to 64 KB. Read only in this tab.</span>
+  </div>
+  <p class="hs-note">
+    Halluscope compares recorded outcomes. It cannot verify the original source of a record or
+    certify a website.
+  </p>
+</section>
+<dialog id="panel" aria-labelledby="panel-title">
+  <div class="tray">
+    <h2 id="panel-title">Your account</h2>
+    <button type="button" class="compact" id="close-panel" aria-label="Close dialog">✕</button>
+  </div>
+  <div id="panel-body"></div>
+  <p id="panel-message" role="status" aria-atomic="true"></p>
+</dialog>
+<section class="report" id="report" tabindex="-1" aria-labelledby="report-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Simulated example · No live assessment</p>
+        <h2 id="report-title">Sample report</h2>
+      </div>
+      <div class="tools">
+        <button id="reset" type="button"><span aria-hidden="true">↺</span> Reset sample</button>
+        <button id="print" type="button">
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <path d="M6 8V3h12v5M6 18H3V8h18v10h-3M6 14h12v7H6zM16 11h2" /></svg
+          >Print summary
+        </button>
+      </div>
+    </div>
+    <p class="intro">
+      Compare the fictional Lumen Library releases, then open a finding to see what changed.
+    </p>
+    <noscript
+      >All sample findings appear below with both releases. Enable JavaScript for filtering, or use
+      your browser’s Print command.</noscript
+    >
+    <div class="controls">
+      <div role="group" aria-label="Sample release" class="switch">
+        <button data-release="before" aria-pressed="false">Before</button>
+        <button data-release="after" aria-pressed="true">After</button>
+      </div>
+      <div class="filters" role="group" aria-label="Filter by priority">
+        <button data-priority="all" aria-pressed="true">All priorities</button>
+        <button data-priority="high" aria-pressed="false">High</button>
+        <button data-priority="medium" aria-pressed="false">Medium</button>
+        <button data-priority="low" aria-pressed="false">Low</button>
+      </div>
+      <button id="open-only" type="button" aria-pressed="false">
+        <span aria-hidden="true">✓</span>Open only
+      </button>
+    </div>
+    <div class="result-line">
+      <p role="status" aria-atomic="true" id="count"></p>
+      <span>Illustrative data</span>
+    </div>
+    <div id="entries"><article class="finding" id="account-page" data-level="high">
+ <details open>
+ <summary><span class="level"><b aria-hidden="true">▮▮▮</b>High</span><span class="subject">Account page script policy</span><span class="state"></span></summary>
+ <div class="detail">
+ <div class="observation before" data-state="Open"><h3>Before</h3><p>The account page loaded. Its response lacked a rule that tells the browser which scripts can run.</p></div>
+ <div class="observation after" data-state="Unverified"><h3>After · Unverified</h3><p>The page returned a missing-page message. The earlier warning disappeared, but the account page itself could not be checked.</p></div>
+ <div><h3>Why it matters</h3><p>A missing page tells us nothing about the protections on the original page.</p></div>
+ <div><h3>Suggested improvement</h3><p>Confirm whether the page moved. Review the same account page when it is available and compare its script policy.</p></div></div>
+ </details></article><article class="finding" id="reading-list" data-level="medium">
+ <details >
+ <summary><span class="level"><b aria-hidden="true">▮▮</b>Medium</span><span class="subject">Reading list can be cached</span><span class="state"></span></summary>
+ <div class="detail">
+ <div class="observation before" data-state="Open"><h3>Before</h3><p>The personal reading list allowed the browser to keep a copy.</p></div>
+ <div class="observation after" data-state="Open"><h3>After · Open</h3><p>The same reading list still allows a cached copy. The issue remains open.</p></div>
+ <div><h3>Why it matters</h3><p>A later visitor on a shared computer might see someone else’s reading history.</p></div>
+ <div><h3>Suggested improvement</h3><p>Ask the site owner to prevent storage of private views and confirm the result on a shared-device test profile.</p></div></div>
+ </details></article><article class="finding" id="catalogue" data-level="low">
+ <details >
+ <summary><span class="level"><b aria-hidden="true">▮</b>Low</span><span class="subject">Catalogue opens in other pages</span><span class="state"></span></summary>
+ <div class="detail">
+ <div class="observation before" data-state="Open"><h3>Before</h3><p>Other pages could display the catalogue inside a frame.</p></div>
+ <div class="observation after" data-state="Resolved"><h3>After · Resolved</h3><p>The same catalogue now tells browsers to block framing by other sites. That addresses this sample finding.</p></div>
+ <div><h3>Why it matters</h3><p>A framed catalogue can look like part of a different site, confusing readers about who operates it.</p></div>
+ <div><h3>Suggested improvement</h3><p>Confirm intended integrations with the library team and retain the framing restriction in future releases.</p></div></div>
+ </details></article></div>
+    <div hidden id="empty">
+      <h3>No sample findings match these filters.</h3>
+      <p>Show all priorities or include resolved findings.</p>
+      <button id="clear">Clear filters</button>
+    </div>
+    <div class="print-only"><section><h3>Account page script policy · High priority</h3><p><b>Before · Open.</b> The account page loaded. Its response lacked a rule that tells the browser which scripts can run.</p><p><b>After · Unverified.</b> The page returned a missing-page message. The earlier warning disappeared, but the account page itself could not be checked.</p><p><b>Next step.</b> Confirm whether the page moved. Review the same account page when it is available and compare its script policy.</p></section><section><h3>Reading list can be cached · Medium priority</h3><p><b>Before · Open.</b> The personal reading list allowed the browser to keep a copy.</p><p><b>After · Open.</b> The same reading list still allows a cached copy. The issue remains open.</p><p><b>Next step.</b> Ask the site owner to prevent storage of private views and confirm the result on a shared-device test profile.</p></section><section><h3>Catalogue opens in other pages · Low priority</h3><p><b>Before · Open.</b> Other pages could display the catalogue inside a frame.</p><p><b>After · Resolved.</b> The same catalogue now tells browsers to block framing by other sites. That addresses this sample finding.</p><p><b>Next step.</b> Confirm intended integrations with the library team and retain the framing restriction in future releases.</p></section></div><p class="print-only">
+      Fictional example. This summary includes every sample finding for both releases. No website
+      was assessed.
+    </p>
+  </div>
+</section>
+<section class="research wrap" id="research" tabindex="-1" aria-labelledby="research-title">
+  <p class="eyebrow"><span class="rule"></span>How it works</p>
+  <div class="research-heading">
+    <div>
+      <h2 id="research-title">From a page to a fix</h2>
+      <p class="lede">
+        <strong>AIHPR</strong>, also known as AIHPRA, stands for AI-powered holisticopic research
+        agent for web application. Two local AI reviewers check link wording and image descriptions
+        when you run an HTML assessment. Its guide matches questions to reviewed explanations.
+        Twelve rule-based checks cover HTML and HTTP headers.
+      </p>
+      <a class="sample-link" href="#report">Explore sample report <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+    </div>
+    <div class="glass lens-art" aria-hidden="true">
+      <img loading="lazy" src="/AIHPRA/optics.webp" alt="" width="1254" height="1254" />
+    </div>
+  </div>
+  <ol class="method" aria-label="Assessment steps">
+    <li>
+      <h3>Choose the evidence</h3>
+      <p>
+        Copy HTML from your editor or response headers from your browser’s Network tab. Use the
+        example to try either one.
+      </p>
+    </li>
+    <li>
+      <h3>Review the results</h3>
+      <p>
+        Open a check to see its impact, the relevant line when available and a suggested change. The
+        preview never runs your code.
+      </p>
+    </li>
+    <li>
+      <h3>Verify your changes</h3>
+      <p>
+        Select Compare changes and run the revised version. Missing evidence stays visible. Verify
+        the behavior on your own site.
+      </p>
+    </li>
+  </ol>
+  <div class="notes">
+    <h3>Keep a private copy</h3>
+    <p>
+      Guest reviews need no account. Download an encrypted report or sign in to keep your latest
+      report across devices. Your code and preview stay out of the report. Save the separate
+      passphrase somewhere safe. A login reset cannot recover it.
+    </p>
+  </div>
+</section>
+</main>
+  <section class="wrap research"><h2>AIHPRA 2.0 risk research</h2><p>Explore the public-data experiment, model explanations and interactive review queue.</p><a href="/AIHPRA/risk-v2/">Open the research dashboard</a></section><footer><div class="wrap"><strong>AIHPR <span aria-hidden="true">/</span> Web application security</strong><nav aria-label="Policies and contact"><a href="/AIHPRA/#research">Guide</a><a href="/AIHPRA/policies/#privacy">Privacy</a><a href="/AIHPRA/policies/#cookies">Cookies</a><a href="/AIHPRA/policies/#terms">Terms</a><a href="/AIHPRA/policies/#contact">Contact</a></nav></div></footer>
+  </body></html>

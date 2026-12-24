@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src 'self' https://aihpra.pages.dev/robots.txt https://identitytoolkit.googleapis.com/v1/ https://firestore.googleapis.com/v1/projects/aihpra-studio/databases/(default)/documents/reports/; frame-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'; worker-src 'none'"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>AIHPRA 2.0 · Risk research</title>
+<link rel="stylesheet" href="./risk.css">
+<script type="module" src="./risk.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to research</a>
+<header><div class="bar"><a class="brand" href="/AIHPRA/">◈ AIHPRA <span>Research</span></a><nav aria-label="Research sections"><a href="#results">Results</a><a href="#explore">Explore</a><a href="#priority">Prioritise</a><a href="#limits">Limits</a></nav></div></header>
+<main id="main">
+<section class="hero">
+<p class="eyebrow">AIHPRA 2.0 / Research prototype</p>
+<h1>Cybersecurity risk,<br>with evidence in view.</h1>
+<p class="lead">Explore a time-separated vulnerability study, inspect how a model reaches its prediction and test an evidence-aware review queue.</p>
+<div class="tags"><span>Public data</span><span>Explainable model</span><span>Frozen snapshot</span></div>
+</section>
+<p id="load-status" role="status">Loading frozen research results. If this message persists, enable JavaScript and open this directory through a local web server, then reload.</p>
+<section id="results" class="panel">
+<p class="eyebrow">01 / Evaluation</p><h2>Held-out results</h2>
+<p>Prediction target · addition to the CISA Known Exploited Vulnerabilities catalog within 180 days. Catalog addition is a delayed proxy. In the May 2, 2024 test snapshot, 33 of 239,774 CVEs were added to the catalog within 180 days. At validation-selected thresholds, each of the three methods detected 0 of 33 additions and had 41 false positives.</p>
+<div id="stats" class="stats"></div>
+<div class="table-wrap"><table><caption>Test set comparison, thresholds selected on validation data</caption>
+<thead><tr><th>Method</th><th>Avg. precision</th><th>ROC AUC</th><th>Precision</th><th>Recall</th><th>FP / FN</th></tr></thead><tbody id="metrics"></tbody></table></div>
+<p class="note">Rare events make accuracy misleading. A high ROC AUC can coexist with zero detected positives at the selected threshold. The trend model has no demonstrated improvement over the baseline here.</p>
+</section>
+<section id="explore" class="panel">
+<p class="eyebrow">02 / Interactive evidence</p><h2>Explore the risk space</h2>
+<p>Drag the plot to rotate it, or use the rotation buttons. Select a point or choose a CVE below. The visual sample is deliberately selected and is not representative.</p>
+<div class="explorer"><div class="plot"><canvas id="plot" width="720" height="440" aria-label="Rotatable three-dimensional plot of current score, score change and model probability. Use the example selector for accessible details." role="img"></canvas>
+<div class="plot-controls"><button id="left" type="button">Rotate left</button><button id="right" type="button">Rotate right</button><button id="reset" type="button">Reset view</button></div>
+<p class="note">Axes · current EPSS, 30-day log-odds change, predicted catalog inclusion. Green marks a later catalog addition.</p></div>
+<div class="detail"><label for="example">Example CVE</label><select id="example"></select><h3 id="example-title">Model explanation</h3><p id="example-info"></p><div id="contributions"></div><p class="note">Contributions add to the model’s log odds. They describe this model, not causal effects.</p></div></div>
+</section>
+<section id="priority" class="panel">
+<p class="eyebrow">03 / Review queue</p><h2>Try a contextual assessment</h2>
+<p>Change the inputs to see the experimental priority index. Unknown exposure or impact produces a range. Check CISA KEV status first; the future-addition estimate applies only to CVEs not already listed.</p>
+<div class="explorer"><form id="controls" class="detail">
+<label for="current">Current EPSS probability (0–1)</label><input id="current" type="number" min="0" max="1" step="any" value="0.2" required>
+<label for="prior">EPSS 30 days earlier (0–1)</label><input id="prior" type="number" min="0" max="1" step="any" value="0.1" required>
+<label for="exposure">Exposure</label><select id="exposure"><option value="">Unknown</option><option value="0">0 · Isolated</option><option value="1">1 · Limited</option><option value="2">2 · Internal</option><option value="3">3 · Broad</option><option value="4" selected>4 · Internet-facing</option></select>
+<label for="impact">Business impact</label><select id="impact"><option value="">Unknown</option><option value="0">0 · Minimal</option><option value="1">1 · Low</option><option value="2" selected>2 · Moderate</option><option value="3">3 · High</option><option value="4">4 · Critical</option></select>
+<label for="known">Already listed in CISA KEV?</label><select id="known"><option value="">Unknown</option><option value="no">No</option><option value="yes">Yes</option></select>
+</form><div class="detail"><p class="eyebrow">Experimental priority index</p><div class="score" id="score">—</div><p id="decision" role="status"></p><p class="note">The 0–100 index is a queue policy, not a probability. Human review remains necessary.</p></div></div>
+</section>
+<section id="limits" class="panel">
+<p class="eyebrow">04 / Research notes</p><h2>What this study can tell us</h2>
+<p>Training, validation and testing use historical FIRST EPSS snapshots and CISA catalog dates. CVEs may recur across dates. The model estimates catalog addition, which differs from exploitation. No asset inventory or real-time threat feed is connected to this page.</p>
+<p>Only a small number of positive events appear in each cohort. Catalog coverage and publication delays can bias results. The contextual index is an unvalidated policy. Independent faculty review is still needed.</p>
+<p>Sources · <a href="https://www.first.org/epss/data">FIRST EPSS data</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV catalog</a> · <a href="https://www.first.org/cvss/v4.0/specification-document">CVSS v4.0</a> · <a href="https://nvlpubs.nist.gov/nistpubs/ir/2021/NIST.IR.8312.pdf">NIST explainability principles</a></p>
+<a href="./results.json">Download frozen results and sample data</a>
+</section>
+</main><footer>AIHPRA · Experimental research interface</footer>
+</body></html>
